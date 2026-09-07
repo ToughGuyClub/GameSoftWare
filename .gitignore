@@ -1,32 +1,54 @@
-# Prerequisites
-*.d
+# Visual Studio / JetBrains local settings and caches
+.vs/
+.idea/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.VC.db
+*.VC.db-shm
+*.VC.db-wal
+*.VC.VC.opendb
+*.sdf
+*.opensdf
+ipch/
 
-# Compiled Object files
-*.slo
-*.lo
-*.o
+# Build output contents (allow bundled runtime DLLs below)
+[Dd]ebug/*
+[Rr]elease/*
+[Rr]elWithDebInfo/*
+[Mm]inSizeRel/*
+
+# Compiler / linker intermediate files
 *.obj
-
-# Precompiled Headers
-*.gch
+*.o
 *.pch
-
-# Compiled Dynamic libraries
-*.so
-*.dylib
-*.dll
-
-# Fortran module files
-*.mod
-*.smod
-
-# Compiled Static libraries
-*.lai
-*.la
-*.a
-*.lib
-
-# Executables
+*.gch
+*.pdb
+*.idb
+*.ilk
+*.ipdb
+*.iobj
+*.res
+*.tlog
+*.lastbuildstate
+*.exe.recipe
 *.exe
-*.out
-*.app
+*.exp
+*.log
+
+# Keep supplied libraries and runtime dependencies needed to build/run.
+# Do not ignore x64/ globally: Dependencies/x64 contains required libraries.
+!/BaseProject_SE/Debug/freeglut.dll
+!/BaseProject_SE/Debug/glew32.dll
+!/BaseProject_SE/Release/freeglut.dll
+!/BaseProject_SE/Release/glew32.dll
+!/BaseProject_SE/x64/Debug/freeglut.dll
+!/BaseProject_SE/x64/Debug/glew32.dll
+!/BaseProject_SE/x64/Release/freeglut.dll
+!/BaseProject_SE/x64/Release/glew32.dll
+
+# OS-generated files
+Thumbs.db
+Desktop.ini
+.DS_Store
