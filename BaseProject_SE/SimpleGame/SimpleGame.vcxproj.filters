@@ -27,6 +27,9 @@
     <ClInclude Include="targetver.h">
       <Filter>헤더 파일</Filter>
     </ClInclude>
+    <ClInclude Include="Isometric.h"><Filter>헤더 파일</Filter></ClInclude>
+    <ClInclude Include="TutorialRenderer.h"><Filter>헤더 파일</Filter></ClInclude>
+    <ClInclude Include="TutorialLevel.h"><Filter>헤더 파일</Filter></ClInclude>
     <ClInclude Include="Renderer.h">
       <Filter>헤더 파일</Filter>
     </ClInclude>
@@ -38,6 +41,8 @@
     <ClCompile Include="SimpleGame.cpp">
       <Filter>소스 파일</Filter>
     </ClCompile>
+    <ClCompile Include="TutorialRenderer.cpp"><Filter>소스 파일</Filter></ClCompile>
+    <ClCompile Include="TutorialLevel.cpp"><Filter>소스 파일</Filter></ClCompile>
     <ClCompile Include="Renderer.cpp">
       <Filter>소스 파일</Filter>
     </ClCompile>

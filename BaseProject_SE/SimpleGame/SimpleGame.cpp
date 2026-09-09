@@ -7,83 +7,79 @@ it under the terms of the What The Hell License. Do it plz.
 This program is distributed in the hope that it will be useful,
 but WITHOUT ANY WARRANTY.
 */
-
 #include "stdafx.h"
+#ifndef NOMINMAX
+#define NOMINMAX
+#endif
+#include <windows.h>
+#include "TutorialLevel.h"
+#include "Dependencies/freeglut.h"
+#include <algorithm>
 #include <iostream>
-#include "Dependencies\glew.h"
-#include "Dependencies\freeglut.h"
 
-#include "Renderer.h"
-
-Renderer *g_Renderer = NULL;
-
-void RenderScene(void)
+namespace
 {
-	glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
-	glClearColor(0.0f, 0.3f, 0.3f, 1.0f);
+    TutorialRenderer renderer;
+    TutorialLevel level;
+    int previousTime = 0;
+    bool closing = false;
+    HWND gameWindow = nullptr;
 
-	// Renderer Test
-	g_Renderer->DrawSolidRect(0, 0, 0, 4, 1, 0, 1, 1);
-
-	glutSwapBuffers();
+    void RenderScene()
+    {
+        level.Draw(renderer);
+        glutSwapBuffers();
+    }
+    void Resize(int width, int height) { renderer.Resize(width, height); }
+    void KeyDown(unsigned char key, int, int) { level.KeyDown(key); }
+    void KeyUp(unsigned char key, int, int) { level.KeyUp(key); }
+    void Close()
+    {
+        closing = true;
+        renderer.Shutdown();
+    }
+    void Tick(int)
+    {
+        if (closing) return;
+        const int now = glutGet(GLUT_ELAPSED_TIME);
+        const float dt = (std::min)((now - previousTime) / 1000.0f, 0.05f);
+        previousTime = now;
+        if (!gameWindow || GetForegroundWindow() == gameWindow)
+            level.Update(dt);
+        else
+            level.ClearInput();
+        glutPostRedisplay();
+        glutTimerFunc(16, Tick, 0);
+    }
 }
 
-void Idle(void)
+int main(int argc, char** argv)
 {
-	RenderScene();
-}
-
-void MouseInput(int button, int state, int x, int y)
-{
-	RenderScene();
-}
-
-void KeyInput(unsigned char key, int x, int y)
-{
-	RenderScene();
-}
-
-void SpecialKeyInput(int key, int x, int y)
-{
-	RenderScene();
-}
-
-int main(int argc, char **argv)
-{
-	// Initialize GL things
-	glutInit(&argc, argv);
-	glutInitDisplayMode(GLUT_DEPTH | GLUT_DOUBLE | GLUT_RGBA);
-	glutInitWindowPosition(0, 0);
-	glutInitWindowSize(500, 500);
-	glutCreateWindow("Game Software Engineering KPU");
-
-	glewInit();
-	if (glewIsSupported("GL_VERSION_3_0"))
-	{
-		std::cout << " GLEW Version is 3.0\n ";
-	}
-	else
-	{
-		std::cout << "GLEW 3.0 not supported\n ";
-	}
-
-	// Initialize Renderer
-	g_Renderer = new Renderer(500, 500);
-	if (!g_Renderer->IsInitialized())
-	{
-		std::cout << "Renderer could not be initialized.. \n";
-	}
-
-	glutDisplayFunc(RenderScene);
-	glutIdleFunc(Idle);
-	glutKeyboardFunc(KeyInput);
-	glutMouseFunc(MouseInput);
-	glutSpecialFunc(SpecialKeyInput);
-
-	glutMainLoop();
-
-	delete g_Renderer;
-
+    glutInit(&argc, argv);
+    glutInitContextVersion(3, 3);
+    glutInitContextProfile(GLUT_COMPATIBILITY_PROFILE);
+    glutInitDisplayMode(GLUT_DOUBLE | GLUT_RGBA);
+    glutInitWindowSize(1280, 800);
+    glutCreateWindow("Ashes - Refuge Seven / Tutorial");
+    gameWindow = GetActiveWindow();
+    glutSetOption(GLUT_ACTION_ON_WINDOW_CLOSE, GLUT_ACTION_GLUTMAINLOOP_RETURNS);
+    glewExperimental = GL_TRUE;
+    GLenum result = glewInit();
+    if (result != GLEW_OK || !GLEW_VERSION_3_3)
+    {
+        std::cerr << "OpenGL 3.3 compatibility support is required. GLEW: "
+            << glewGetErrorString(result) << std::endl;
+        return 1;
+    }
+    if (!renderer.Initialize()) return 1;
+    glutIgnoreKeyRepeat(1);
+    glutDisplayFunc(RenderScene);
+    glutReshapeFunc(Resize);
+    glutKeyboardFunc(KeyDown);
+    glutKeyboardUpFunc(KeyUp);
+    glutCloseFunc(Close);
+    previousTime = glutGet(GLUT_ELAPSED_TIME);
+    glutTimerFunc(16, Tick, 0);
+    glutMainLoop();
     return 0;
 }
-
