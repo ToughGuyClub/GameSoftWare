@@ -19,7 +19,7 @@ but WITHOUT ANY WARRANTY.
 
 namespace
 {
-    TutorialRenderer renderer;
+    Renderer renderer;
     TutorialLevel level;
     int previousTime = 0;
     bool closing = false;
@@ -33,6 +33,12 @@ namespace
     void Resize(int width, int height) { renderer.Resize(width, height); }
     void KeyDown(unsigned char key, int, int) { level.KeyDown(key); }
     void KeyUp(unsigned char key, int, int) { level.KeyUp(key); }
+    void MouseMove(int x,int y) { level.MouseMove(renderer.MouseToScreen(x,y)); }
+    void MouseButton(int button,int state,int x,int y)
+    {
+        MouseMove(x,y);
+        if(button==GLUT_LEFT_BUTTON)level.MouseButton(state==GLUT_DOWN);
+    }
     void Close()
     {
         closing = true;
@@ -55,19 +61,21 @@ namespace
 
 int main(int argc, char** argv)
 {
+    SetConsoleOutputCP(CP_UTF8);
     glutInit(&argc, argv);
     glutInitContextVersion(3, 3);
-    glutInitContextProfile(GLUT_COMPATIBILITY_PROFILE);
+    glutInitContextProfile(GLUT_CORE_PROFILE);
     glutInitDisplayMode(GLUT_DOUBLE | GLUT_RGBA);
     glutInitWindowSize(1280, 800);
-    glutCreateWindow("Ashes - Refuge Seven / Tutorial");
+    glutCreateWindow("Refuge Seven");
     gameWindow = GetActiveWindow();
+    if(gameWindow)SetWindowTextW(gameWindow,L"잿더미 속의 목소리 · 제7 피난처");
     glutSetOption(GLUT_ACTION_ON_WINDOW_CLOSE, GLUT_ACTION_GLUTMAINLOOP_RETURNS);
     glewExperimental = GL_TRUE;
     GLenum result = glewInit();
     if (result != GLEW_OK || !GLEW_VERSION_3_3)
     {
-        std::cerr << "OpenGL 3.3 compatibility support is required. GLEW: "
+        std::cerr << "OpenGL 3.3 지원이 필요합니다. 그래픽 초기화 결과: "
             << glewGetErrorString(result) << std::endl;
         return 1;
     }
@@ -77,6 +85,9 @@ int main(int argc, char** argv)
     glutReshapeFunc(Resize);
     glutKeyboardFunc(KeyDown);
     glutKeyboardUpFunc(KeyUp);
+    glutPassiveMotionFunc(MouseMove);
+    glutMotionFunc(MouseMove);
+    glutMouseFunc(MouseButton);
     glutCloseFunc(Close);
     previousTime = glutGet(GLUT_ELAPSED_TIME);
     glutTimerFunc(16, Tick, 0);

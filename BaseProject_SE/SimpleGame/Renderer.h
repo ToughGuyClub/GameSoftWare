@@ -1,35 +1,61 @@
 #pragma once
-
+#include "Isometric.h"
+#include "Dependencies/glew.h"
 #include <string>
-#include <cstdlib>
-#include <fstream>
-#include <iostream>
+#include <vector>
+#include <memory>
 
-#include "Dependencies\glew.h"
+struct Color
+{
+    float r,g,b,a;
+    Color(float red=1,float green=1,float blue=1,float alpha=1):r(red),g(green),b(blue),a(alpha){}
+    Color Shade(float s) const { return {r*s,g*s,b*s,a}; }
+};
 
+// Single rendering entry point: HDR world -> bloom -> tone mapping -> Korean HUD.
 class Renderer
 {
 public:
-	Renderer(int windowSizeX, int windowSizeY);
-	~Renderer();
-
-	bool IsInitialized();
-	void DrawSolidRect(float x, float y, float z, float size, float r, float g, float b, float a);
-
+    Renderer();
+    ~Renderer();
+    Renderer(const Renderer&)=delete;
+    Renderer& operator=(const Renderer&)=delete;
+    bool Initialize();
+    void Shutdown();
+    void Resize(int width,int height);
+    Vec2 MouseToScreen(int x,int y) const;
+    void Begin(float time=0);
+    void EndWorld();
+    void Flush();
+    void Light(Vec2 position,Color color,float radius,float strength);
+    void Triangle(Vec2 a,Vec2 b,Vec2 c,Color color);
+    void Quad(Vec2 a,Vec2 b,Vec2 c,Vec2 d,Color color);
+    void MaterialQuad(Vec2 a,Vec2 b,Vec2 c,Vec2 d,Color color,int material,float u,float v);
+    void Rect(float x,float y,float w,float h,Color color);
+    void Ellipse(Vec2 p,float rx,float ry,Color color);
+    void Line(Vec2 a,Vec2 b,float width,Color color);
+    void Glow(Vec2 p,float radius,Color color,float intensity=1);
+    void Sprite(Vec2 feet,int direction,int frame,float recoil=0,Color tint=Color());
+    void ZombieSprite(Vec2 feet,int direction,int frame,Color tint=Color());
+    void Text(float x,float y,const std::string& text,Color color,bool large=false);
+    void WrappedText(float x,float y,float width,const std::string& text,Color color,bool large=false);
+    bool SpriteReady() const { return spriteTexture!=0; }
 private:
-	void Initialize(int windowSizeX, int windowSizeY);
-	bool ReadFile(char* filename, std::string *target);
-	void AddShader(GLuint ShaderProgram, const char* pShaderText, GLenum ShaderType);
-	GLuint CompileShaders(char* filenameVS, char* filenameFS);
-	void CreateVertexBufferObjects();
-	void GetGLPosition(float x, float y, float *newX, float *newY);
-
-	bool m_Initialized = false;
-	
-	unsigned int m_WindowSizeX = 0;
-	unsigned int m_WindowSizeY = 0;
-
-	GLuint m_VBORect = 0;
-	GLuint m_SolidRectShader = 0;
+    struct FontState;
+    struct Vertex { float x,y,u,v,r,g,b,a,material; };
+    struct Lamp { float x,y,radius,power; Color color; };
+    std::unique_ptr<FontState> font;
+    std::vector<Vertex> vertices;
+    std::vector<Lamp> lamps;
+    GLuint program=0,postProgram=0,buffer=0,vao=0;
+    GLuint sceneFbo=0,sceneTexture=0,bloomFbo[2]{},bloomTexture[2]{};
+    GLuint spriteTexture=0,zombieTexture=0,currentTexture=0;
+    int textureMode=0;
+    bool world=true;
+    float time=0;
+    int viewportX=0,viewportY=0,viewportW=1280,viewportH=800,windowH=800;
+    void Texture(GLuint texture,int mode);
+    void TexturedQuad(Vec2 p,Vec2 size,float u0,float v0,float u1,float v1,Color color);
+    bool MakeTarget(GLuint& fbo,GLuint& tex,int w,int h);
+    void PostPass(GLuint target,int w,int h,int mode,GLuint input,GLuint bloom,float dx,float dy);
 };
-

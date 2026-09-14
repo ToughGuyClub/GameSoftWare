@@ -1,0 +1,77 @@
+#pragma once
+
+namespace RenderShaders
+{
+const char* vertex=R"GLSL(#version 330 core
+layout(location=0) in vec2 position;
+layout(location=1) in vec2 texcoord;
+layout(location=2) in vec4 color;
+layout(location=3) in float material;
+out vec2 uv;out vec2 pixel;out vec4 tint;flat out int surface;
+void main(){pixel=position;uv=texcoord;tint=color;surface=int(material);
+gl_Position=vec4(position.x/640.-1.,1.-position.y/400.,0,1);}
+)GLSL";
+const char* fragment=R"GLSL(#version 330 core
+in vec2 uv;in vec2 pixel;in vec4 tint;flat in int surface;
+out vec4 frag;
+uniform sampler2D image;uniform int textureMode;uniform int world;
+uniform int lightCount;uniform vec4 lightPos[24];uniform vec4 lightColor[24];
+float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+void main(){
+ vec4 c=tint;
+ if(textureMode>0){vec4 t=texture(image,uv);
+   if(textureMode==2 && t.r>.65 && t.b>.65 && t.g<.38)discard;
+   c*=t;
+ }
+ if(c.a<.01)discard;
+ if(surface==1){
+   vec2 p=uv*vec2(5.,8.);float row=floor(p.y);p.x+=mod(row,2.)*.5;
+   vec2 edge=fract(p);float mortar=step(.035,edge.x)*step(.06,edge.y);
+   float brick=.82+hash(floor(p))*.27;
+   float grain=.91+.18*hash(floor(uv*240.));
+   c.rgb*=mix(.46,brick,mortar)*grain;
+   c.rgb*=mix(.7,1.,smoothstep(0.,.2,uv.y));
+ }else if(surface==2){
+   float rust=step(.65,hash(floor(uv*14.)));
+   c.rgb=mix(c.rgb,c.rgb*vec3(1.3,.65,.35),rust*.6);
+   c.rgb*=.87+.2*sin(uv.x*90.);
+ }else if(surface==3){c.rgb*=.91+.16*hash(floor(uv*180.));}
+ if(world==1 && surface!=4){
+   vec3 illumination=vec3(.62,.71,.82);
+   for(int i=0;i<lightCount;++i){
+     float d=length((pixel-lightPos[i].xy)*vec2(1.,1.35))/lightPos[i].z;
+     float falloff=pow(max(0.,1.-d),2.);
+     illumination+=lightColor[i].rgb*lightPos[i].w*falloff;
+   }
+   c.rgb*=illumination;
+ }
+ frag=c;
+}
+)GLSL";
+const char* postVertex=R"GLSL(#version 330 core
+out vec2 uv;
+void main(){vec2 p=vec2((gl_VertexID<<1)&2,gl_VertexID&2);uv=p;gl_Position=vec4(p*2.-1.,0,1);}
+)GLSL";
+const char* postFragment=R"GLSL(#version 330 core
+in vec2 uv;out vec4 frag;
+uniform sampler2D source;uniform sampler2D bloom;
+uniform int mode;uniform vec2 direction;uniform float time;
+vec3 tone(vec3 x){return clamp((x*(2.51*x+.03))/(x*(2.43*x+.59)+.14),0.,1.);}
+void main(){
+ if(mode==0){vec3 c=texture(source,uv).rgb;float b=max(c.r,max(c.g,c.b));
+   frag=vec4(c*smoothstep(.68,1.35,b),1);return;}
+ if(mode==1){
+   vec3 c=texture(source,uv).rgb*.227027;
+   c+=(texture(source,uv+direction*1.384615).rgb+texture(source,uv-direction*1.384615).rgb)*.316216;
+   c+=(texture(source,uv+direction*3.230769).rgb+texture(source,uv-direction*3.230769).rgb)*.070270;
+   frag=vec4(c,1);return;
+ }
+ vec3 c=texture(source,uv).rgb+texture(bloom,uv).rgb*.48;
+ c=tone(c*1.12);
+ c=mix(vec3(dot(c,vec3(.2126,.7152,.0722))),c,.9);
+ float vig=1.-.28*smoothstep(.25,.74,length(uv-.5));
+ float noise=fract(sin(dot(uv+fract(time*.02),vec2(12.9898,78.233)))*43758.5453)-.5;
+ frag=vec4(c*vig+noise*.006,1);
+}
+)GLSL";
+}
