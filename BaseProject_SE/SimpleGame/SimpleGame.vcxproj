@@ -163,12 +163,20 @@
     <ClInclude Include="Isometric.h" />
     <ClInclude Include="RendererShaders.h" />
     <ClInclude Include="TutorialLevel.h" />
+    <ClInclude Include="PlayerProgress.h" />
+    <ClInclude Include="WorldLayout.h" />
+    <ClInclude Include="RuntimeCache.h" />
     <ClInclude Include="stdafx.h" />
     <ClInclude Include="targetver.h" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Renderer.cpp" />
     <ClCompile Include="TutorialLevel.cpp" />
+    <ClCompile Include="LevelOne.cpp" />
+    <ClCompile Include="LevelOneHud.cpp" />
+    <ClCompile Include="WorldLayout.cpp" />
+    <ClCompile Include="RuntimeCache.cpp" />
+    <ClCompile Include="RendererModels.cpp" />
     <ClCompile Include="SimpleGame.cpp" />
     <ClCompile Include="stdafx.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">Create</PrecompiledHeader>

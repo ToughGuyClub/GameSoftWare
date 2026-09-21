@@ -30,14 +30,27 @@ namespace
         level.Draw(renderer);
         glutSwapBuffers();
     }
-    void Resize(int width, int height) { renderer.Resize(width, height); }
-    void KeyDown(unsigned char key, int, int) { level.KeyDown(key); }
-    void KeyUp(unsigned char key, int, int) { level.KeyUp(key); }
-    void MouseMove(int x,int y) { level.MouseMove(renderer.MouseToScreen(x,y)); }
-    void MouseButton(int button,int state,int x,int y)
+    void Resize(int width, int height)
     {
-        MouseMove(x,y);
-        if(button==GLUT_LEFT_BUTTON)level.MouseButton(state==GLUT_DOWN);
+        renderer.Resize(width, height);
+    }
+    void KeyDown(unsigned char key, int, int)
+    {
+        level.KeyDown(key);
+    }
+    void KeyUp(unsigned char key, int, int)
+    {
+        level.KeyUp(key);
+    }
+    void MouseMove(int x, int y)
+    {
+        level.MouseMove(renderer.MouseToScreen(x, y));
+    }
+    void MouseButton(int button, int state, int x, int y)
+    {
+        MouseMove(x, y);
+        if (button == GLUT_LEFT_BUTTON)
+            level.MouseButton(state == GLUT_DOWN);
     }
     void Close()
     {
@@ -46,7 +59,8 @@ namespace
     }
     void Tick(int)
     {
-        if (closing) return;
+        if (closing)
+            return;
         const int now = glutGet(GLUT_ELAPSED_TIME);
         const float dt = (std::min)((now - previousTime) / 1000.0f, 0.05f);
         previousTime = now;
@@ -69,17 +83,19 @@ int main(int argc, char** argv)
     glutInitWindowSize(1280, 800);
     glutCreateWindow("Refuge Seven");
     gameWindow = GetActiveWindow();
-    if(gameWindow)SetWindowTextW(gameWindow,L"잿더미 속의 목소리 · 제7 피난처");
+    if (gameWindow)
+        SetWindowTextW(gameWindow, L"제1구역 · 폐허 훈련장");
     glutSetOption(GLUT_ACTION_ON_WINDOW_CLOSE, GLUT_ACTION_GLUTMAINLOOP_RETURNS);
     glewExperimental = GL_TRUE;
     GLenum result = glewInit();
     if (result != GLEW_OK || !GLEW_VERSION_3_3)
     {
-        std::cerr << "OpenGL 3.3 지원이 필요합니다. 그래픽 초기화 결과: "
-            << glewGetErrorString(result) << std::endl;
+        std::cerr << "OpenGL 3.3 지원이 필요합니다. 그래픽 초기화 결과: " << glewGetErrorString(result) << std::endl;
         return 1;
     }
-    if (!renderer.Initialize()) return 1;
+    if (!renderer.Initialize())
+        return 1;
+    level.Prepare(renderer);
     glutIgnoreKeyRepeat(1);
     glutDisplayFunc(RenderScene);
     glutReshapeFunc(Resize);

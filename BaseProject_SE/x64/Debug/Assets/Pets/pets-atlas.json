@@ -1,0 +1,194 @@
+{
+  "version": 1,
+  "created": "2026-09-10",
+  "status": "art_resources_only",
+  "imageSize": {
+    "width": 1536,
+    "height": 1024
+  },
+  "grid": {
+    "columns": 4,
+    "rows": 2,
+    "cellWidth": 384,
+    "cellHeight": 512
+  },
+  "coordinateOrigin": "top_left",
+  "frameType": "single_idle_pose_per_direction",
+  "transparency": {
+    "type": "chroma_key",
+    "background": "#FF00FF",
+    "hasAlphaChannel": false,
+    "existingShaderRule": "r > 0.65 && b > 0.65 && g < 0.38",
+    "filteringRecommendation": "nearest; inset UVs by half a texel to avoid adjacent cells"
+  },
+  "directions": [
+    {
+      "direction": "S",
+      "index": 0,
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 384,
+        "height": 512
+      },
+      "uvTopLeft": {
+        "u": 0,
+        "v": 0
+      },
+      "uvBottomRight": {
+        "u": 0.25,
+        "v": 0.5
+      }
+    },
+    {
+      "direction": "SE",
+      "index": 1,
+      "rect": {
+        "x": 384,
+        "y": 0,
+        "width": 384,
+        "height": 512
+      },
+      "uvTopLeft": {
+        "u": 0.25,
+        "v": 0
+      },
+      "uvBottomRight": {
+        "u": 0.5,
+        "v": 0.5
+      }
+    },
+    {
+      "direction": "E",
+      "index": 2,
+      "rect": {
+        "x": 768,
+        "y": 0,
+        "width": 384,
+        "height": 512
+      },
+      "uvTopLeft": {
+        "u": 0.5,
+        "v": 0
+      },
+      "uvBottomRight": {
+        "u": 0.75,
+        "v": 0.5
+      }
+    },
+    {
+      "direction": "NE",
+      "index": 3,
+      "rect": {
+        "x": 1152,
+        "y": 0,
+        "width": 384,
+        "height": 512
+      },
+      "uvTopLeft": {
+        "u": 0.75,
+        "v": 0
+      },
+      "uvBottomRight": {
+        "u": 1,
+        "v": 0.5
+      }
+    },
+    {
+      "direction": "N",
+      "index": 4,
+      "rect": {
+        "x": 0,
+        "y": 512,
+        "width": 384,
+        "height": 512
+      },
+      "uvTopLeft": {
+        "u": 0,
+        "v": 0.5
+      },
+      "uvBottomRight": {
+        "u": 0.25,
+        "v": 1
+      }
+    },
+    {
+      "direction": "NW",
+      "index": 5,
+      "rect": {
+        "x": 384,
+        "y": 512,
+        "width": 384,
+        "height": 512
+      },
+      "uvTopLeft": {
+        "u": 0.25,
+        "v": 0.5
+      },
+      "uvBottomRight": {
+        "u": 0.5,
+        "v": 1
+      }
+    },
+    {
+      "direction": "W",
+      "index": 6,
+      "rect": {
+        "x": 768,
+        "y": 512,
+        "width": 384,
+        "height": 512
+      },
+      "uvTopLeft": {
+        "u": 0.5,
+        "v": 0.5
+      },
+      "uvBottomRight": {
+        "u": 0.75,
+        "v": 1
+      }
+    },
+    {
+      "direction": "SW",
+      "index": 7,
+      "rect": {
+        "x": 1152,
+        "y": 512,
+        "width": 384,
+        "height": 512
+      },
+      "uvTopLeft": {
+        "u": 0.75,
+        "v": 0.5
+      },
+      "uvBottomRight": {
+        "u": 1,
+        "v": 1
+      }
+    }
+  ],
+  "pets": [
+    {
+      "id": "healer",
+      "name": "회복장판형",
+      "file": "healer-directions.png",
+      "intendedAbility": "회복 영역 전개",
+      "accent": "#76EFA0"
+    },
+    {
+      "id": "flamer",
+      "name": "화염방사형",
+      "file": "flamer-directions.png",
+      "intendedAbility": "전방 화염방사",
+      "accent": "#FF8A26"
+    },
+    {
+      "id": "interceptor",
+      "name": "원거리 요격형",
+      "file": "interceptor-directions.png",
+      "intendedAbility": "원거리 표적 요격",
+      "accent": "#64D8FF"
+    }
+  ]
+}
+

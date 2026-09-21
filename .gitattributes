@@ -1,2 +1,5 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+
+# Keep embedded GLSL raw strings stable under clang-format on Windows.
+BaseProject_SE/SimpleGame/RendererShaders.h text eol=lf

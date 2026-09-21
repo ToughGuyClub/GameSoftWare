@@ -4,12 +4,19 @@
 #include <string>
 #include <vector>
 #include <memory>
+#include <array>
+#include <map>
 
 struct Color
 {
-    float r,g,b,a;
-    Color(float red=1,float green=1,float blue=1,float alpha=1):r(red),g(green),b(blue),a(alpha){}
-    Color Shade(float s) const { return {r*s,g*s,b*s,a}; }
+    float r, g, b, a;
+    Color(float red = 1, float green = 1, float blue = 1, float alpha = 1) : r(red), g(green), b(blue), a(alpha)
+    {
+    }
+    Color Shade(float s) const
+    {
+        return {r * s, g * s, b * s, a};
+    }
 };
 
 // Single rendering entry point: HDR world -> bloom -> tone mapping -> Korean HUD.
@@ -18,44 +25,70 @@ class Renderer
 public:
     Renderer();
     ~Renderer();
-    Renderer(const Renderer&)=delete;
-    Renderer& operator=(const Renderer&)=delete;
+    Renderer(const Renderer&) = delete;
+    Renderer& operator=(const Renderer&) = delete;
     bool Initialize();
     void Shutdown();
-    void Resize(int width,int height);
-    Vec2 MouseToScreen(int x,int y) const;
-    void Begin(float time=0);
+    void Resize(int width, int height);
+    Vec2 MouseToScreen(int x, int y) const;
+    void Begin(float time = 0);
     void EndWorld();
     void Flush();
-    void Light(Vec2 position,Color color,float radius,float strength);
-    void Triangle(Vec2 a,Vec2 b,Vec2 c,Color color);
-    void Quad(Vec2 a,Vec2 b,Vec2 c,Vec2 d,Color color);
-    void MaterialQuad(Vec2 a,Vec2 b,Vec2 c,Vec2 d,Color color,int material,float u,float v);
-    void Rect(float x,float y,float w,float h,Color color);
-    void Ellipse(Vec2 p,float rx,float ry,Color color);
-    void Line(Vec2 a,Vec2 b,float width,Color color);
-    void Glow(Vec2 p,float radius,Color color,float intensity=1);
-    void Sprite(Vec2 feet,int direction,int frame,float recoil=0,Color tint=Color());
-    void ZombieSprite(Vec2 feet,int direction,int frame,Color tint=Color());
-    void Text(float x,float y,const std::string& text,Color color,bool large=false);
-    void WrappedText(float x,float y,float width,const std::string& text,Color color,bool large=false);
-    bool SpriteReady() const { return spriteTexture!=0; }
+    void Light(Vec2 position, Color color, float radius, float strength);
+    void Triangle(Vec2 a, Vec2 b, Vec2 c, Color color);
+    void Quad(Vec2 a, Vec2 b, Vec2 c, Vec2 d, Color color);
+    void MaterialQuad(Vec2 a, Vec2 b, Vec2 c, Vec2 d, Color color, int material, float u, float v, float offsetU = 0,
+                      float offsetV = 0);
+    void Rect(float x, float y, float w, float h, Color color);
+    void Ellipse(Vec2 p, float rx, float ry, Color color);
+    void Line(Vec2 a, Vec2 b, float width, Color color);
+    void Glow(Vec2 p, float radius, Color color, float intensity = 1);
+    void Flame(Vec2 base, float width, float height, float phase);
+    void PreparePrism(float w, float d, float h, Color color, int material);
+    void CachedPrism(Vec2 origin, float w, float d, float h, Color color, int material);
+    bool SaveModels();
+    size_t LoadedModelCount() const
+    {
+        return loadedModelCount;
+    }
+    void Sprite(Vec2 feet, int direction, int frame, float recoil = 0, Color tint = Color());
+    void ZombieSprite(Vec2 feet, int direction, int frame, Color tint = Color());
+    void Text(float x, float y, const std::string& text, Color color, bool large = false);
+    void WrappedText(float x, float y, float width, const std::string& text, Color color, bool large = false);
+    bool SpriteReady() const
+    {
+        return spriteTexture != 0;
+    }
+
 private:
     struct FontState;
-    struct Vertex { float x,y,u,v,r,g,b,a,material; };
-    struct Lamp { float x,y,radius,power; Color color; };
+    struct Vertex
+    {
+        float x, y, u, v, r, g, b, a, material;
+    };
+    struct Lamp
+    {
+        float x, y, radius, power;
+        Color color;
+    };
     std::unique_ptr<FontState> font;
     std::vector<Vertex> vertices;
     std::vector<Lamp> lamps;
-    GLuint program=0,postProgram=0,buffer=0,vao=0;
-    GLuint sceneFbo=0,sceneTexture=0,bloomFbo[2]{},bloomTexture[2]{};
-    GLuint spriteTexture=0,zombieTexture=0,currentTexture=0;
-    int textureMode=0;
-    bool world=true;
-    float time=0;
-    int viewportX=0,viewportY=0,viewportW=1280,viewportH=800,windowH=800;
-    void Texture(GLuint texture,int mode);
-    void TexturedQuad(Vec2 p,Vec2 size,float u0,float v0,float u1,float v1,Color color);
-    bool MakeTarget(GLuint& fbo,GLuint& tex,int w,int h);
-    void PostPass(GLuint target,int w,int h,int mode,GLuint input,GLuint bloom,float dx,float dy);
+    using ModelKey = std::array<float, 8>;
+    std::map<ModelKey, std::vector<Vertex>> models;
+    size_t loadedModelCount = 0;
+    bool modelsDirty = false;
+    GLuint program = 0, postProgram = 0, buffer = 0, vao = 0;
+    GLuint sceneFbo = 0, sceneTexture = 0, bloomFbo[2]{}, bloomTexture[2]{};
+    GLuint spriteTexture = 0, zombieTexture = 0, currentTexture = 0;
+    int textureMode = 0;
+    bool world = true;
+    float time = 0;
+    int viewportX = 0, viewportY = 0, viewportW = 1280, viewportH = 800, windowH = 800;
+    void Texture(GLuint texture, int mode);
+    void TexturedQuad(Vec2 p, Vec2 size, float u0, float v0, float u1, float v1, Color color);
+    bool MakeTarget(GLuint& fbo, GLuint& tex, int w, int h);
+    void PostPass(GLuint target, int w, int h, int mode, GLuint input, GLuint bloom, float dx, float dy);
+    const std::vector<Vertex>& PrismModel(float w, float d, float h, Color color, int material);
+    void LoadModels();
 };

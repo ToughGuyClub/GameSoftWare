@@ -48,6 +48,9 @@ ipch/
 !/BaseProject_SE/x64/Release/freeglut.dll
 !/BaseProject_SE/x64/Release/glew32.dll
 
+# Runtime-generated map and model caches
+**/Cache/
+
 # OS-generated files
 Thumbs.db
 Desktop.ini
