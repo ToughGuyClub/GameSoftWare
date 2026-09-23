@@ -1,23 +1,11 @@
 #pragma once
-#include "Isometric.h"
+#include "SceneTypes.h"
 #include "Dependencies/glew.h"
 #include <string>
 #include <vector>
 #include <memory>
 #include <array>
 #include <map>
-
-struct Color
-{
-    float r, g, b, a;
-    Color(float red = 1, float green = 1, float blue = 1, float alpha = 1) : r(red), g(green), b(blue), a(alpha)
-    {
-    }
-    Color Shade(float s) const
-    {
-        return {r * s, g * s, b * s, a};
-    }
-};
 
 // Single rendering entry point: HDR world -> bloom -> tone mapping -> Korean HUD.
 class Renderer
@@ -34,6 +22,9 @@ public:
     void Begin(float time = 0);
     void EndWorld();
     void Flush();
+    void SetClip(ClipRect rectangle);
+    void ResetClip();
+    void SetDrawOffset(Vec2 offset);
     void Light(Vec2 position, Color color, float radius, float strength);
     void Triangle(Vec2 a, Vec2 b, Vec2 c, Color color);
     void Quad(Vec2 a, Vec2 b, Vec2 c, Vec2 d, Color color);
@@ -83,6 +74,9 @@ private:
     GLuint spriteTexture = 0, zombieTexture = 0, currentTexture = 0;
     int textureMode = 0;
     bool world = true;
+    bool clipActive = false;
+    ClipRect currentClip;
+    Vec2 drawOffset;
     float time = 0;
     int viewportX = 0, viewportY = 0, viewportW = 1280, viewportH = 800, windowH = 800;
     void Texture(GLuint texture, int mode);

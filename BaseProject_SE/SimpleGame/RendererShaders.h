@@ -12,13 +12,15 @@ namespace RenderShaders
         out vec2 pixel;
         out vec4 tint;
         flat out int surface;
+        uniform vec2 drawOffset;
         void main()
         {
-            pixel = position;
+            vec2 screen = position + drawOffset;
+            pixel = screen;
             uv = texcoord;
             tint = color;
             surface = int(material);
-            gl_Position = vec4(position.x / 640. - 1., 1. - position.y / 400., 0, 1);
+            gl_Position = vec4(screen.x / 640. - 1., 1. - screen.y / 400., 0, 1);
         }
     )GLSL";
     const char* fragment = R"GLSL(

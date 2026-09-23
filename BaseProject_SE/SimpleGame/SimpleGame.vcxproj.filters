@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup>
     <Filter Include="소스 파일">
@@ -33,6 +33,10 @@
     <ClInclude Include="PlayerProgress.h"><Filter>헤더 파일</Filter></ClInclude>
     <ClInclude Include="WorldLayout.h"><Filter>헤더 파일</Filter></ClInclude>
     <ClInclude Include="RuntimeCache.h"><Filter>헤더 파일</Filter></ClInclude>
+    <ClInclude Include="SceneTypes.h"><Filter>헤더 파일</Filter></ClInclude>
+    <ClInclude Include="Actor.h"><Filter>헤더 파일</Filter></ClInclude>
+    <ClInclude Include="SceneGraph.h"><Filter>헤더 파일</Filter></ClInclude>
+    <ClInclude Include="GameActors.h"><Filter>헤더 파일</Filter></ClInclude>
     <ClInclude Include="Renderer.h">
       <Filter>헤더 파일</Filter>
     </ClInclude>
@@ -50,6 +54,11 @@
     <ClCompile Include="WorldLayout.cpp"><Filter>소스 파일</Filter></ClCompile>
     <ClCompile Include="RuntimeCache.cpp"><Filter>소스 파일</Filter></ClCompile>
     <ClCompile Include="RendererModels.cpp"><Filter>소스 파일</Filter></ClCompile>
+    <ClCompile Include="Actor.cpp"><Filter>소스 파일</Filter></ClCompile>
+    <ClCompile Include="SceneGraph.cpp"><Filter>소스 파일</Filter></ClCompile>
+    <ClCompile Include="SceneGraphRender.cpp"><Filter>소스 파일</Filter></ClCompile>
+    <ClCompile Include="GameActors.cpp"><Filter>소스 파일</Filter></ClCompile>
+    <ClCompile Include="TutorialScene.cpp"><Filter>소스 파일</Filter></ClCompile>
     <ClCompile Include="Renderer.cpp">
       <Filter>소스 파일</Filter>
     </ClCompile>

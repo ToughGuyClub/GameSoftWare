@@ -18,10 +18,7 @@ namespace
 
 TutorialLevel::TutorialLevel(bool freshMap)
 {
-    layout.Initialize(freshMap);
-    BuildWorld();
-    notice = "제1구역 · WASD로 이동하고 가까운 보급품을 E로 획득하세요.";
-    noticeTime = 8;
+    Reset(freshMap);
 }
 
 void TutorialLevel::BuildWorld()
@@ -33,12 +30,13 @@ void TutorialLevel::BuildWorld()
     spawnPoints.clear();
     auto add = [&](Kind kind, Vec2 pos, float w, float d, float h, Color color, bool solid)
     {
-        objects.push_back({kind, pos, w, d, h, color, solid, static_cast<uint32_t>(objects.size() + 1), false});
+        objects.push_back(&scene.Create<PropActor>(ChunkAt(pos), kind, pos, w, d, h, color, solid));
     };
     for (int index = 0; index < WorldLayout::Count; ++index)
     {
         Vec2 p = WorldLayout::Position(index);
         unsigned char tile = layout.At(static_cast<int>(p.x), static_cast<int>(p.y));
+        scene.Create<TileActor>(ChunkAt(p), p, tile == WorldLayout::Water);
         uint32_t variant = Variation(layout.Seed(), index) % 6;
         if (tile == WorldLayout::Wall || tile == WorldLayout::Rubble)
         {
@@ -77,14 +75,15 @@ void TutorialLevel::BuildWorld()
         add(Kind::Medicine, spawnPoints[i], .65f, .5f, 19, Color(.45f, .48f, .36f), false);
     }
     SpawnWave();
-    layout.Distances(player, distances);
+    layout.Distances(PlayerPosition(), distances);
     SelectInteraction();
 }
 
 void TutorialLevel::Prepare(Renderer& r)
 {
-    for (const Object& o : objects)
+    for (const Object* oPtr : objects)
     {
+        const Object& o = *oPtr;
         if (o.kind == Kind::Survivor)
         {
             continue;
@@ -114,9 +113,10 @@ bool TutorialLevel::CanStand(Vec2 p, float radius) const
 void TutorialLevel::SpawnWave()
 {
     int alive = 0;
-    for (const Zombie& z : zombies)
+    for (const Zombie* zPtr : zombies)
     {
-        if (z.hp > 0)
+        const Zombie& z = *zPtr;
+        if (z.hp > 0 && z.ActiveInHierarchy())
         {
             ++alive;
         }
@@ -130,14 +130,15 @@ void TutorialLevel::SpawnWave()
     while (wanted > 0 && attempts++ < spawnPoints.size())
     {
         Vec2 p = spawnPoints[static_cast<size_t>(nextSpawn++) % spawnPoints.size()];
-        if (Length(p - player) < 6 || Length(p - Camp) < 6)
+        if (Length(p - PlayerPosition()) < 6 || Length(p - Camp) < 6)
         {
             continue;
         }
         bool crowded = false;
-        for (const Zombie& z : zombies)
+        for (const Zombie* zPtr : zombies)
         {
-            if (z.hp > 0 && Length(z.pos - p) < 2)
+            const Zombie& z = *zPtr;
+            if (z.hp > 0 && z.ActiveInHierarchy() && Length(z.Position() - p) < 2)
             {
                 crowded = true;
                 break;
@@ -148,7 +149,7 @@ void TutorialLevel::SpawnWave()
             continue;
         }
         float hp = 30.f + (std::min)(wave - 1, 4) * 5.f;
-        zombies.push_back({p, static_cast<float>(nextSpawn % 6), 0, 0, hp, hp});
+        zombies.push_back(&scene.Create<ZombieActor>(dynamicRoot, p, static_cast<float>(nextSpawn % 6), hp));
         --wanted;
     }
 }
@@ -191,7 +192,7 @@ void TutorialLevel::KeyDown(unsigned char key)
         {
             if (confirmNewMap)
             {
-                *this = TutorialLevel(true);
+                Reset(true);
             }
             else
             {
@@ -206,7 +207,16 @@ void TutorialLevel::KeyDown(unsigned char key)
         if (k == 'r')
         {
             health = growth.MaxHealth();
-            player = camera = Camp;
+            playerActor->SetPosition(Camp);
+            camera = Camp;
+            for (Bolt* b : bolts)
+            {
+                b->Destroy();
+            }
+            for (Burst* b : bursts)
+            {
+                b->Destroy();
+            }
             bolts.clear();
             bursts.clear();
             hurtTime = 1;
@@ -287,7 +297,7 @@ void TutorialLevel::Update(float dt)
     noticeTime = (std::max)(0.f, noticeTime - dt);
     moving = false;
     Vec2 direction(static_cast<float>(keys['d']) - keys['a'], static_cast<float>(keys['s']) - keys['w']);
-    if (Length(direction) > .01f)
+    if (playerActor->ActiveInHierarchy() && Length(direction) > .01f)
     {
         direction = direction * (1.f / Length(direction));
         if (!mouseAim)
@@ -297,21 +307,21 @@ void TutorialLevel::Update(float dt)
         Vec2 delta = Isometric::UnprojectGround(direction * (growth.MoveSpeed() * dt));
         // 이동 능력치가 높아져도 얇은 벽을 건너뛰지 않도록 작은 구간으로 나눈다.
         int steps = (std::max)(1, static_cast<int>(std::ceil(Length(delta) / .1f)));
-        Vec2 before = player;
+        Vec2 before = PlayerPosition();
         for (int i = 0; i < steps; ++i)
         {
-            Vec2 next = player + Vec2(delta.x / steps, 0);
+            Vec2 next = PlayerPosition() + Vec2(delta.x / steps, 0);
             if (CanStand(next))
             {
-                player = next;
+                playerActor->SetPosition(next);
             }
-            next = player + Vec2(0, delta.y / steps);
+            next = PlayerPosition() + Vec2(0, delta.y / steps);
             if (CanStand(next))
             {
-                player = next;
+                playerActor->SetPosition(next);
             }
         }
-        float distance = Length(Isometric::Project(player - before));
+        float distance = Length(Isometric::Project(PlayerPosition() - before));
         travelled += distance;
         moving = distance > .001f;
         if (moving)
@@ -319,30 +329,36 @@ void TutorialLevel::Update(float dt)
             stride += dt * 10;
         }
     }
-    camera = camera + (player - camera) * (1 - std::exp(-6.f * dt));
-    if (mouseAim && Length(mouse - Screen(player, 45)) > 5)
+    camera = camera + (PlayerPosition() - camera) * (1 - std::exp(-6.f * dt));
+    if (mouseAim && Length(mouse - Screen(PlayerPosition(), 45)) > 5)
     {
-        facing = (mouse - Screen(player, 45)) * (1.f / Length(mouse - Screen(player, 45)));
+        facing = (mouse - Screen(PlayerPosition(), 45)) * (1.f / Length(mouse - Screen(PlayerPosition(), 45)));
     }
     navigationTime -= dt;
     if (navigationTime <= 0)
     {
-        layout.Distances(player, distances);
+        layout.Distances(PlayerPosition(), distances);
         navigationTime = .3f;
     }
     UpdateCombat(dt);
-    for (Burst& b : bursts)
+    scene.Update(dt);
+    // 씬의 부모 삭제로 함께 제거되는 자식도 비소유 목록에서 먼저 정리한다.
+    auto removeDestroyed = [](auto& actors)
     {
-        b.age += dt;
-    }
-    bursts.erase(std::remove_if(bursts.begin(), bursts.end(),
-                                [](const Burst& b)
-                                {
-                                    return b.age > .65f;
-                                }),
-                 bursts.end());
+        actors.erase(std::remove_if(actors.begin(), actors.end(),
+                                    [](const auto* actor)
+                                    {
+                                        return actor->PendingDestroy();
+                                    }),
+                     actors.end());
+    };
+    removeDestroyed(objects);
+    removeDestroyed(zombies);
+    removeDestroyed(bolts);
+    removeDestroyed(bursts);
     SelectInteraction();
     CheckTraining();
+    scene.FlushDestroyed();
 }
 
 void TutorialLevel::SelectInteraction()
@@ -351,12 +367,12 @@ void TutorialLevel::SelectInteraction()
     float best = 1.6f;
     for (int i = 0; i < static_cast<int>(objects.size()); ++i)
     {
-        const Object& o = objects[i];
-        if (o.collected || (o.kind != Kind::Survivor && o.kind != Kind::Medicine && o.kind != Kind::Cell))
+        const Object& o = *objects[i];
+        if (!o.ActiveInHierarchy() || (o.kind != Kind::Survivor && o.kind != Kind::Medicine && o.kind != Kind::Cell))
         {
             continue;
         }
-        float distance = Length(o.pos - player);
+        float distance = Length(o.Position() - PlayerPosition());
         if (distance >= best)
         {
             continue;
@@ -365,7 +381,7 @@ void TutorialLevel::SelectInteraction()
         bool clear = true;
         for (int step = 1; step <= 8; ++step)
         {
-            if (!CanStand(player + (o.pos - player) * (step / 8.f), .08f))
+            if (!CanStand(PlayerPosition() + (o.Position() - PlayerPosition()) * (step / 8.f), .08f))
             {
                 clear = false;
                 break;
@@ -393,7 +409,11 @@ void TutorialLevel::Interact()
     {
         return;
     }
-    Object& o = objects[selected];
+    Object& o = *objects[selected];
+    if (!o.ActiveInHierarchy())
+    {
+        return;
+    }
     if (o.kind == Kind::Survivor)
     {
         Say("마라의 훈련 안내",
@@ -402,11 +422,8 @@ void TutorialLevel::Interact()
              "보급품 획득, 감염자 처치, 캐릭터 레벨 3과 포인트 6개 배분을 달성하면 훈련 완료입니다. 광장에서는 회복할 수 있습니다."});
         return;
     }
-    if (o.collected)
-    {
-        return;
-    }
-    o.collected = true;
+    o.Destroy();
+    objects.erase(objects.begin() + selected);
     ++pickups;
     if (o.kind == Kind::Medicine)
     {
@@ -460,23 +477,25 @@ Vec2 TutorialLevel::Target() const
 {
     if (pickups == 0)
     {
-        for (const Object& o : objects)
+        for (const Object* oPtr : objects)
         {
-            if (!o.collected && o.kind == Kind::Medicine)
+            const Object& o = *oPtr;
+            if (o.ActiveInHierarchy() && o.kind == Kind::Medicine)
             {
-                return o.pos;
+                return o.Position();
             }
         }
     }
     Vec2 target = Camp;
     float best = 10000;
-    for (const Zombie& z : zombies)
+    for (const Zombie* zPtr : zombies)
     {
-        float distance = Length(z.pos - player);
-        if (z.hp > 0 && distance < best)
+        const Zombie& z = *zPtr;
+        float distance = Length(z.Position() - PlayerPosition());
+        if (z.hp > 0 && z.ActiveInHierarchy() && distance < best)
         {
             best = distance;
-            target = z.pos;
+            target = z.Position();
         }
     }
     return target;
@@ -528,20 +547,20 @@ void TutorialLevel::MouseButton(bool down)
 
 void TutorialLevel::Shoot()
 {
-    if (shotCooldown > 0)
+    if (shotCooldown > 0 || !playerActor->ActiveInHierarchy())
     {
         return;
     }
     Vec2 worldDirection = Isometric::UnprojectGround(facing);
-    Vec2 start = player + Isometric::UnprojectGround(facing * 17.f);
+    Vec2 start = PlayerPosition() + Isometric::UnprojectGround(facing * 17.f);
     for (int step = 1; step <= 8; ++step)
     {
-        if (!CanStand(player + (start - player) * (step / 8.f), .08f))
+        if (!CanStand(PlayerPosition() + (start - PlayerPosition()) * (step / 8.f), .08f))
         {
             return;
         }
     }
-    bolts.push_back({start, worldDirection * 570.f, 1.45f, growth.Damage()});
+    bolts.push_back(&scene.Create<BoltActor>(dynamicRoot, start, worldDirection * 570.f, 1.45f, growth.Damage()));
     shotCooldown = .23f;
 }
 
@@ -553,27 +572,30 @@ void TutorialLevel::UpdateCombat(float dt)
     {
         Shoot();
     }
-    if (Length(player - Camp) < SafeRadius)
+    if (Length(PlayerPosition() - Camp) < SafeRadius)
     {
         health = (std::min)(growth.MaxHealth(), health + dt * 12);
     }
-    for (Zombie& z : zombies)
+    for (Zombie* zPtr : zombies)
     {
-        if (z.hp <= 0)
+        Zombie& z = *zPtr;
+        if (z.hp <= 0 || !z.ActiveInHierarchy())
         {
             continue;
         }
         z.cooldown = (std::max)(0.f, z.cooldown - dt);
         z.hit = (std::max)(0.f, z.hit - dt);
-        float distance = Length(player - z.pos);
-        if (distance >= 14 || Length(player - Camp) <= SafeRadius)
+        z.facing = Isometric::Project(PlayerPosition() - z.Position());
+        float distance = Length(PlayerPosition() - z.Position());
+        if (!playerActor->ActiveInHierarchy() || distance >= 14 || Length(PlayerPosition() - Camp) <= SafeRadius)
         {
             continue;
         }
         if (distance > .65f)
         {
-            Vec2 target = player;
-            int x = static_cast<int>(std::floor(z.pos.x + .5f)), y = static_cast<int>(std::floor(z.pos.y + .5f));
+            Vec2 target = PlayerPosition();
+            int x = static_cast<int>(std::floor(z.Position().x + .5f)),
+                y = static_cast<int>(std::floor(z.Position().y + .5f));
             int current = WorldLayout::Index(x, y);
             if (current < 0 || current >= static_cast<int>(distances.size()))
             {
@@ -603,32 +625,34 @@ void TutorialLevel::UpdateCombat(float dt)
                     }
                 }
             }
-            Vec2 desired = Isometric::Project(target - z.pos);
+            Vec2 desired = Isometric::Project(target - z.Position());
             float length = Length(desired);
             if (length < .01f)
             {
                 continue;
             }
             Vec2 delta = Isometric::UnprojectGround(desired * ((std::min)(42.f * dt, length) / length));
-            Vec2 next = z.pos + delta;
+            Vec2 next = z.Position() + delta;
             if (!CanStand(next, .26f))
             {
                 // 곡선으로 모서리를 자르지 못할 때 현재 타일 중심으로 정렬한다.
                 Vec2 center = WorldLayout::Position(current);
-                desired = Isometric::Project(center - z.pos);
+                desired = Isometric::Project(center - z.Position());
                 length = Length(desired);
                 if (length < .01f)
                 {
                     continue;
                 }
-                next = z.pos + Isometric::UnprojectGround(desired * ((std::min)(42.f * dt, length) / length));
+                next = z.Position() + Isometric::UnprojectGround(desired * ((std::min)(42.f * dt, length) / length));
             }
             if (CanStand(next, .26f) && Length(next - Camp) > SafeRadius)
             {
                 bool crowded = false;
-                for (const Zombie& other : zombies)
+                for (const Zombie* otherPtr : zombies)
                 {
-                    if (&other != &z && other.hp > 0 && Length(next - other.pos) < .44f)
+                    const Zombie& other = *otherPtr;
+                    if (&other != &z && other.hp > 0 && other.ActiveInHierarchy() &&
+                        Length(next - other.Position()) < .44f)
                     {
                         crowded = true;
                         break;
@@ -636,20 +660,25 @@ void TutorialLevel::UpdateCombat(float dt)
                 }
                 if (!crowded)
                 {
-                    z.pos = next;
+                    z.SetPosition(next);
                     z.phase += dt * 5;
                 }
             }
         }
-        else if (z.cooldown <= 0 && hurtTime <= 0 && CanStand((player + z.pos) * .5f, .12f))
+        else if (z.cooldown <= 0 && hurtTime <= 0 && CanStand((PlayerPosition() + z.Position()) * .5f, .12f))
         {
             health = (std::max)(0.f, health - 12);
             hurtTime = .75f;
             z.cooldown = 1;
         }
     }
-    for (Bolt& bolt : bolts)
+    for (Bolt* boltPtr : bolts)
     {
+        Bolt& bolt = *boltPtr;
+        if (!bolt.ActiveInHierarchy())
+        {
+            continue;
+        }
         bolt.life -= dt;
         if (bolt.life <= 0)
         {
@@ -659,17 +688,18 @@ void TutorialLevel::UpdateCombat(float dt)
         int steps = (std::max)(1, static_cast<int>(std::ceil(Length(delta) / .1f)));
         for (int step = 0; step < steps; ++step)
         {
-            Vec2 next = bolt.pos + delta * (1.f / steps);
+            Vec2 next = bolt.Position() + delta * (1.f / steps);
             if (!CanStand(next, .07f))
             {
-                bursts.push_back({bolt.pos, 0, worldTime});
+                SpawnBurst(bolt.Position());
                 bolt.life = 0;
                 break;
             }
-            bolt.pos = next;
-            for (Zombie& z : zombies)
+            bolt.SetPosition(next);
+            for (Zombie* zPtr : zombies)
             {
-                if (z.hp <= 0 || Length(z.pos - bolt.pos) >= .48f)
+                Zombie& z = *zPtr;
+                if (z.hp <= 0 || !z.ActiveInHierarchy() || Length(z.Position() - bolt.Position()) >= .48f)
                 {
                     continue;
                 }
@@ -680,32 +710,15 @@ void TutorialLevel::UpdateCombat(float dt)
                     ++kills;
                     AddExperience(20);
                     bool medicine = kills % 3 == 0;
-                    // 다 쓴 드롭 슬롯을 재사용해 장시간 사냥해도 목록이 계속 커지지 않는다.
-                    Object drop{medicine ? Kind::Medicine : Kind::Cell,
-                                z.pos,
-                                medicine ? .65f : .5f,
-                                .5f,
-                                medicine ? 19.f : 15.f,
-                                medicine ? Color(.45f, .48f, .36f) : Color(.25f, .48f, .60f),
-                                false,
-                                static_cast<uint32_t>(objects.size() + 1),
-                                false};
-                    auto empty = std::find_if(objects.begin(), objects.end(),
-                                              [](const Object& o)
-                                              {
-                                                  return o.collected;
-                                              });
-                    if (empty != objects.end())
+                    if (objects.size() < 4096)
                     {
-                        drop.id = empty->id;
-                        *empty = drop;
-                    }
-                    else if (objects.size() < 4096)
-                    {
-                        objects.push_back(drop);
+                        objects.push_back(&scene.Create<PropActor>(
+                            dynamicRoot, medicine ? Kind::Medicine : Kind::Cell, z.Position(), medicine ? .65f : .5f,
+                            .5f, medicine ? 19.f : 15.f, medicine ? Color(.45f, .48f, .36f) : Color(.25f, .48f, .60f),
+                            false));
                     }
                 }
-                bursts.push_back({z.pos, 0, worldTime});
+                SpawnBurst(z.Position());
                 bolt.life = 0;
                 break;
             }
@@ -715,16 +728,30 @@ void TutorialLevel::UpdateCombat(float dt)
             }
         }
     }
+    for (Bolt* b : bolts)
+    {
+        if (b->life <= 0)
+        {
+            b->Destroy();
+        }
+    }
+    for (Zombie* z : zombies)
+    {
+        if (z->hp <= 0)
+        {
+            z->Destroy();
+        }
+    }
     bolts.erase(std::remove_if(bolts.begin(), bolts.end(),
-                               [](const Bolt& b)
+                               [](const Bolt* b)
                                {
-                                   return b.life <= 0;
+                                   return b->PendingDestroy();
                                }),
                 bolts.end());
     zombies.erase(std::remove_if(zombies.begin(), zombies.end(),
-                                 [](const Zombie& z)
+                                 [](const Zombie* z)
                                  {
-                                     return z.hp <= 0;
+                                     return z->PendingDestroy();
                                  }),
                   zombies.end());
     respawnTime += dt;

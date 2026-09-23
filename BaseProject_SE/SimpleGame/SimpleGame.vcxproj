@@ -159,6 +159,10 @@
     <Text Include="ReadMe.txt" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="SceneTypes.h" />
+    <ClInclude Include="Actor.h" />
+    <ClInclude Include="SceneGraph.h" />
+    <ClInclude Include="GameActors.h" />
     <ClInclude Include="Renderer.h" />
     <ClInclude Include="Isometric.h" />
     <ClInclude Include="RendererShaders.h" />
@@ -170,6 +174,11 @@
     <ClInclude Include="targetver.h" />
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="Actor.cpp" />
+    <ClCompile Include="SceneGraph.cpp" />
+    <ClCompile Include="SceneGraphRender.cpp" />
+    <ClCompile Include="GameActors.cpp" />
+    <ClCompile Include="TutorialScene.cpp" />
     <ClCompile Include="Renderer.cpp" />
     <ClCompile Include="TutorialLevel.cpp" />
     <ClCompile Include="LevelOne.cpp" />

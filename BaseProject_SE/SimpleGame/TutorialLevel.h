@@ -2,6 +2,8 @@
 #include "Renderer.h"
 #include "PlayerProgress.h"
 #include "WorldLayout.h"
+#include "GameActors.h"
+#include "SceneGraph.h"
 #include <array>
 #include <initializer_list>
 
@@ -12,6 +14,7 @@ public:
     void Prepare(Renderer& r);
     void Update(float dt);
     void Draw(Renderer& r);
+    void SetFrameTiming(double fps, double frameMilliseconds);
     void KeyDown(unsigned char key);
     void KeyUp(unsigned char key);
     void MouseMove(Vec2 point);
@@ -19,51 +22,30 @@ public:
     void ClearInput();
 
 private:
-    enum class Kind
-    {
-        Rubble,
-        Pillar,
-        Survivor,
-        Medicine,
-        Cell,
-        Fire
-    };
-    struct Object
-    {
-        Kind kind;
-        Vec2 pos;
-        float w, d, h;
-        Color color;
-        bool solid;
-        uint32_t id;
-        bool collected = false;
-    };
-    struct Zombie
-    {
-        Vec2 pos;
-        float phase = 0, cooldown = 0, hit = 0;
-        float hp = 30, maxHp = 30;
-    };
-    struct Bolt
-    {
-        Vec2 pos, velocity;
-        float life, damage;
-    };
-    struct Burst
-    {
-        Vec2 pos;
-        float age, seed;
-    };
+    using Kind = PropActor::Kind;
+    using Object = PropActor;
+    using Zombie = ZombieActor;
+    using Bolt = BoltActor;
+    using Burst = BurstActor;
+    SceneGraph scene;
+    Actor* staticRoot = nullptr;
+    Actor* dynamicRoot = nullptr;
+    Actor* atmosphereRoot = nullptr;
+    Actor* interfaceRoot = nullptr;
+    PlayerActor* playerActor = nullptr;
+    CallbackActor* targetActor = nullptr;
+    Actor* minimapActor = nullptr;
+    std::array<Actor*, 49> chunks{};
     WorldLayout layout;
     PlayerProgress growth;
-    std::vector<Object> objects;
-    std::vector<Zombie> zombies;
-    std::vector<Bolt> bolts;
-    std::vector<Burst> bursts;
+    std::vector<Object*> objects;
+    std::vector<Zombie*> zombies;
+    std::vector<Bolt*> bolts;
+    std::vector<Burst*> bursts;
     std::vector<Vec2> spawnPoints;
     std::vector<int> distances;
     std::array<bool, 256> keys{};
-    Vec2 player{0, 0}, camera{0, 0}, facing{0, 1}, mouse{640, 300};
+    Vec2 camera{0, 0}, facing{0, 1}, mouse{640, 300};
     float elapsed = 0, worldTime = 0, stride = 0, shotCooldown = 0, hurtTime = 0, health = 100;
     float travelled = 0, respawnTime = 0, navigationTime = 0, noticeTime = 0;
     int kills = 0, pickups = 0, wave = 1, nextSpawn = 0;
@@ -71,10 +53,19 @@ private:
     bool statsOpen = false, trainingComplete = false, modelsPrepared = false, modelCacheSaved = true;
     bool confirmNewMap = false;
     std::string notice;
+    std::string frameTimingText = "FPS 측정 중...";
     std::vector<std::string> dialogue;
     std::string speaker;
     int dialogueLine = 0, selected = -1;
     static constexpr float MapLimit = 25.5f;
+    void Reset(bool freshMap);
+    void BuildScene();
+    Actor* ChunkAt(Vec2 position) const;
+    Vec2 PlayerPosition() const
+    {
+        return playerActor->Position();
+    }
+    void SpawnBurst(Vec2 position);
     void BuildWorld();
     void SpawnWave();
     void SelectInteraction();
@@ -89,12 +80,9 @@ private:
     Vec2 Target() const;
     std::string Objective() const;
     Vec2 Screen(Vec2 world, float z = 0) const;
-    void Prism(Renderer& r, Vec2 p, float w, float d, float h, Color c, int material = 1);
-    void DrawObject(Renderer& r, const Object& o);
-    void DrawPerson(Renderer& r, Vec2 p, bool marine, float phase, Color c);
-    void DrawZombie(Renderer& r, const Zombie& zombie);
-    void DrawShadows(Renderer& r);
     void DrawHud(Renderer& r);
     void DrawStats(Renderer& r);
+    void DrawOverlays(Renderer& r);
     void DrawMinimap(Renderer& r);
+    void DrawMinimapContents(Renderer& r);
 };

@@ -328,6 +328,9 @@ void Renderer::Begin(float t)
 {
     time = t;
     world = true;
+    drawOffset = {};
+    glDisable(GL_SCISSOR_TEST);
+    clipActive = false;
     vertices.clear();
     lamps.clear();
     currentTexture = 0;
@@ -368,6 +371,7 @@ void Renderer::Flush()
     glVertexAttribPointer(3, 1, GL_FLOAT, GL_FALSE, sizeof(Vertex),
                           reinterpret_cast<void*>(offsetof(Vertex, material)));
     glUniform1i(glGetUniformLocation(program, "world"), world ? 1 : 0);
+    glUniform2f(glGetUniformLocation(program, "drawOffset"), drawOffset.x, drawOffset.y);
     glUniform1f(glGetUniformLocation(program, "time"), time);
     glUniform1i(glGetUniformLocation(program, "textureMode"), textureMode);
     glActiveTexture(GL_TEXTURE0);
@@ -418,6 +422,7 @@ void Renderer::PostPass(GLuint target, int w, int h, int mode, GLuint input, GLu
 }
 void Renderer::EndWorld()
 {
+    ResetClip();
     Flush();
     glDisable(GL_BLEND);
     PostPass(bloomFbo[0], 640, 400, 0, sceneTexture, 0, 0, 0);
@@ -544,4 +549,51 @@ void Renderer::ZombieSprite(Vec2 feet, int direction, int frame, Color tint)
     Texture(zombieTexture, 2);
     float u = frame / 4.f, v = direction / 4.f;
     TexturedQuad(feet + Vec2(-42, -79), {84, 84}, u + .001f, v + .001f, u + .249f, v + .249f, tint);
+}
+
+void Renderer::SetClip(ClipRect rectangle)
+{
+    rectangle = rectangle.Intersect({0, 0, 1280, 800});
+    if (clipActive && rectangle.left == currentClip.left && rectangle.top == currentClip.top &&
+        rectangle.right == currentClip.right && rectangle.bottom == currentClip.bottom)
+    {
+        return;
+    }
+    // 배치에 쌓인 정점은 이전 클리핑 상태로 먼저 그린다.
+    Flush();
+    currentClip = rectangle;
+    clipActive = true;
+    float sx = world ? 1.f : viewportW / 1280.f;
+    float sy = world ? 1.f : viewportH / 800.f;
+    int left = static_cast<int>(std::floor(rectangle.left * sx));
+    int right = static_cast<int>(std::ceil(rectangle.right * sx));
+    int top = static_cast<int>(std::floor(rectangle.top * sy));
+    int bottom = static_cast<int>(std::ceil(rectangle.bottom * sy));
+    int originX = world ? 0 : viewportX;
+    int originY = world ? 0 : viewportY;
+    int height = world ? 800 : viewportH;
+    glEnable(GL_SCISSOR_TEST);
+    glScissor(originX + left, originY + height - bottom, rectangle.Empty() ? 0 : (std::max)(0, right - left),
+              rectangle.Empty() ? 0 : (std::max)(0, bottom - top));
+}
+
+void Renderer::ResetClip()
+{
+    if (!clipActive)
+    {
+        return;
+    }
+    Flush();
+    glDisable(GL_SCISSOR_TEST);
+    clipActive = false;
+}
+
+void Renderer::SetDrawOffset(Vec2 offset)
+{
+    if (offset.x == drawOffset.x && offset.y == drawOffset.y)
+    {
+        return;
+    }
+    Flush();
+    drawOffset = offset;
 }

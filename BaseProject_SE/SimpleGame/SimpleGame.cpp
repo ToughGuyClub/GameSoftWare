@@ -15,6 +15,7 @@ but WITHOUT ANY WARRANTY.
 #include "TutorialLevel.h"
 #include "Dependencies/freeglut.h"
 #include <algorithm>
+#include <chrono>
 #include <iostream>
 
 namespace
@@ -27,6 +28,24 @@ namespace
 
     void RenderScene()
     {
+        // 제한된 게임 dt 대신 실제 렌더 콜백 간격을 측정한다. 스왑/타이머 대기도 포함한다.
+        const auto now = std::chrono::steady_clock::now();
+        static auto previousFrame = now;
+        static double sampleSeconds = 0;
+        static unsigned int sampleFrames = 0;
+        const double frameSeconds = std::chrono::duration<double>(now - previousFrame).count();
+        previousFrame = now;
+        if (frameSeconds > 0)
+        {
+            sampleSeconds += frameSeconds;
+            ++sampleFrames;
+            if (sampleSeconds >= .5)
+            {
+                level.SetFrameTiming(sampleFrames / sampleSeconds, sampleSeconds * 1000 / sampleFrames);
+                sampleSeconds = 0;
+                sampleFrames = 0;
+            }
+        }
         level.Draw(renderer);
         glutSwapBuffers();
     }

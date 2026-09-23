@@ -15,6 +15,13 @@ namespace
     }
 }
 
+void TutorialLevel::SetFrameTiming(double fps, double frameMilliseconds)
+{
+    char buffer[96]{};
+    std::snprintf(buffer, sizeof(buffer), "FPS %.1f    프레임 %.2f ms", fps, frameMilliseconds);
+    frameTimingText = buffer;
+}
+
 void TutorialLevel::DrawHud(Renderer& r)
 {
     r.Rect(24, 20, 355, 172, Panel);
@@ -49,8 +56,8 @@ void TutorialLevel::DrawHud(Renderer& r)
            "경과 " + std::to_string(seconds / 60) + "분 " + std::to_string(seconds % 60) + "초   공세 " +
                std::to_string(wave),
            Muted);
-    r.Text(24, 218, Length(player) < 4.5f ? "안전 광장 · 체력 회복 중" : "전투 지역 · 감염자 주의",
-           Length(player) < 4.5f ? Cyan : Amber);
+    r.Text(24, 218, Length(PlayerPosition()) < 4.5f ? "안전 광장 · 체력 회복 중" : "전투 지역 · 감염자 주의",
+           Length(PlayerPosition()) < 4.5f ? Cyan : Amber);
 
     if (noticeTime > 0)
     {
@@ -69,11 +76,11 @@ void TutorialLevel::DrawHud(Renderer& r)
         }
         if (selected >= 0)
         {
-            Vec2 p = Screen(objects[selected].pos);
+            Vec2 p = Screen(objects[selected]->Position());
             float x = (std::max)(10.f, (std::min)(1070.f, p.x - 70));
             float y = (std::max)(228.f, (std::min)(630.f, p.y - 105));
             r.Rect(x, y, 174, 30, Panel);
-            r.Text(x + 12, y + 22, objects[selected].kind == Kind::Survivor ? "E 훈련 안내" : "E 보급품 획득", Amber);
+            r.Text(x + 12, y + 22, objects[selected]->kind == Kind::Survivor ? "E 훈련 안내" : "E 보급품 획득", Amber);
         }
         if (mouseAim)
         {
@@ -83,13 +90,13 @@ void TutorialLevel::DrawHud(Renderer& r)
             r.Line(mouse + Vec2(0, 3), mouse + Vec2(0, 9), 1, Cyan);
         }
     }
-    if (showMap)
-    {
-        DrawMinimap(r);
-    }
     r.Rect(24, 746, 1230, 34, Panel);
     r.Text(40, 769, "WASD 이동 · 마우스 조준 · 클릭 / Space 공격 · E 획득 · C 능력치 · M 지도 · H 안내 · Esc 일시정지",
            Pale);
+}
+
+void TutorialLevel::DrawOverlays(Renderer& r)
+{
     if (help)
     {
         r.Rect(280, 240, 720, 368, Panel);
@@ -139,6 +146,12 @@ void TutorialLevel::DrawHud(Renderer& r)
         r.WrappedText(354, 478, 590,
                       "성장치는 이번 실행 동안 유지됩니다. 앱을 다시 실행하면 같은 맵에서 새 캐릭터로 시작합니다.",
                       Pale);
+        const auto metrics = scene.Stats(ScenePass::World);
+        r.Text(354, 655,
+               "씬 액터 " + std::to_string(scene.Size()) + " / 방문 " + std::to_string(metrics.visited) + " / 그리기 " +
+                   std::to_string(metrics.submitted),
+               Muted);
+        r.Text(354, 681, "제외된 가지 " + std::to_string(metrics.culledBranches), Muted);
         if (confirmNewMap)
         {
             r.WrappedText(

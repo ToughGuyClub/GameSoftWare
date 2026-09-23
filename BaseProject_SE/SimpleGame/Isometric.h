@@ -47,7 +47,7 @@ struct RenderSortKey
     int layer;
     float groundDepth;
     int bias;
-    uint32_t stableId;
+    uint64_t stableId;
     bool operator<(const RenderSortKey& b) const
     {
         return std::tie(layer, groundDepth, bias, stableId) < std::tie(b.layer, b.groundDepth, b.bias, b.stableId);
