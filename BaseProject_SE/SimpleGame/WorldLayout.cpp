@@ -3,6 +3,7 @@
 #include "RuntimeCache.h"
 #include <algorithm>
 #include <chrono>
+#include <limits>
 
 namespace
 {
@@ -46,7 +47,7 @@ unsigned char WorldLayout::At(int x, int y) const
 bool WorldLayout::Blocked(int x, int y) const
 {
     unsigned char tile = At(x, y);
-    return tile == Wall || tile == Rubble;
+    return tile == Wall || tile == Rubble || tile == Building;
 }
 
 bool WorldLayout::CanStand(Vec2 p, float radius) const
@@ -77,10 +78,57 @@ bool WorldLayout::CanStand(Vec2 p, float radius) const
     return true;
 }
 
-void WorldLayout::Distances(Vec2 target, std::vector<int>& distances) const
+bool WorldLayout::ClearSight(Vec2 from, Vec2 to) const
+{
+    if (!CanStand(from, .01f) || !CanStand(to, .01f))
+    {
+        return false;
+    }
+    int x = static_cast<int>(std::floor(from.x + .5f)), y = static_cast<int>(std::floor(from.y + .5f));
+    int endX = static_cast<int>(std::floor(to.x + .5f)), endY = static_cast<int>(std::floor(to.y + .5f));
+    Vec2 delta = to - from;
+    int stepX = delta.x > 0 ? 1 : -1, stepY = delta.y > 0 ? 1 : -1;
+    float infinity = (std::numeric_limits<float>::infinity)();
+    float advanceX = delta.x == 0 ? infinity : 1.f / std::abs(delta.x);
+    float advanceY = delta.y == 0 ? infinity : 1.f / std::abs(delta.y);
+    float crossX = delta.x == 0 ? infinity : (x + stepX * .5f - from.x) / delta.x;
+    float crossY = delta.y == 0 ? infinity : (y + stepY * .5f - from.y) / delta.y;
+    while (x != endX || y != endY)
+    {
+        if (std::abs(crossX - crossY) < .00001f)
+        {
+            // 모서리에 맞닿은 두 벽 사이로 시선이 새지 않게 양옆 셀도 검사한다.
+            if (Blocked(x + stepX, y) || Blocked(x, y + stepY))
+            {
+                return false;
+            }
+            x += stepX;
+            y += stepY;
+            crossX += advanceX;
+            crossY += advanceY;
+        }
+        else if (crossX < crossY)
+        {
+            x += stepX;
+            crossX += advanceX;
+        }
+        else
+        {
+            y += stepY;
+            crossY += advanceY;
+        }
+        if (Blocked(x, y))
+        {
+            return false;
+        }
+    }
+    return true;
+}
+
+void WorldLayout::Distances(Vec2 target, std::vector<int>& distances, bool avoidRefuges) const
 {
     distances.assign(Count, -1);
-    if (!std::isfinite(target.x) || !std::isfinite(target.y))
+    if (!std::isfinite(target.x) || !std::isfinite(target.y) || (avoidRefuges && VillageLayout::IsRefuge(target)))
     {
         return;
     }
@@ -102,7 +150,8 @@ void WorldLayout::Distances(Vec2 target, std::vector<int>& distances) const
         for (int i = 0; i < 4; ++i)
         {
             int nx = static_cast<int>(p.x) + dx[i], ny = static_cast<int>(p.y) + dy[i];
-            if (Blocked(nx, ny))
+            if (Blocked(nx, ny) ||
+                (avoidRefuges && VillageLayout::IsRefuge({static_cast<float>(nx), static_cast<float>(ny)})))
             {
                 continue;
             }
@@ -129,18 +178,50 @@ void WorldLayout::ConnectGround()
         {
             continue;
         }
-        // 고립된 바닥에서 시작 광장까지 한 타일 폭의 통로를 뚫는다.
-        while (x != 0)
+        // 마을 건물을 훼손하지 않고 고립된 바닥을 가까운 도달 가능 바닥에 연결한다.
+        std::vector<int> parents(Count, -1);
+        std::vector<int> search{index};
+        parents[index] = index;
+        int connection = -1;
+        const int dx[] = {1, -1, 0, 0}, dy[] = {0, 0, 1, -1};
+        for (size_t head = 0; head < search.size() && connection < 0; ++head)
         {
-            tiles[Index(x, y)] = Ground;
-            x += x < 0 ? 1 : -1;
+            int current = search[head];
+            Vec2 cell = Position(current);
+            for (int direction = 0; direction < 4; ++direction)
+            {
+                int nx = static_cast<int>(cell.x) + dx[direction];
+                int ny = static_cast<int>(cell.y) + dy[direction];
+                if (nx < -Half || nx > Half || ny < -Half || ny > Half || At(nx, ny) == Building)
+                {
+                    continue;
+                }
+                int next = Index(nx, ny);
+                if (parents[next] >= 0)
+                {
+                    continue;
+                }
+                parents[next] = current;
+                search.push_back(next);
+                if (distances[next] >= 0)
+                {
+                    connection = next;
+                    break;
+                }
+            }
         }
-        while (y != 0)
+        if (connection < 0)
         {
-            tiles[Index(x, y)] = Ground;
-            y += y < 0 ? 1 : -1;
+            continue;
         }
-        tiles[Index(0, 0)] = Ground;
+        while (connection != index)
+        {
+            if (tiles[connection] == Wall || tiles[connection] == Rubble)
+            {
+                tiles[connection] = Ground;
+            }
+            connection = parents[connection];
+        }
         Distances({0, 0}, distances);
     }
 }
@@ -151,9 +232,9 @@ void WorldLayout::Generate(uint32_t newSeed)
     loaded = saved = false;
     tiles.fill(Ground);
     Random random{seed};
-    for (int building = 0; building < 66; ++building)
+    for (int building = 0; building < 260; ++building)
     {
-        int x = random.Range(-23, 19), y = random.Range(-23, 19);
+        int x = random.Range(-Half + 2, Half - 6), y = random.Range(-Half + 2, Half - 6);
         int w = random.Range(2, 5), h = random.Range(2, 5);
         int door = random.Range(0, w);
         for (int dy = 0; dy <= h; ++dy)
@@ -169,7 +250,7 @@ void WorldLayout::Generate(uint32_t newSeed)
                     continue;
                 }
                 int px = x + dx, py = y + dy;
-                if (std::abs(px) <= 5 && std::abs(py) <= 5)
+                if (VillageLayout::VillageAt({static_cast<float>(px), static_cast<float>(py)}) >= 0)
                 {
                     continue;
                 }
@@ -181,14 +262,14 @@ void WorldLayout::Generate(uint32_t newSeed)
         }
     }
     // 물웅덩이는 얕은 물이다. 이동을 막지 않아 통로의 연결성을 바꾸지 않는다.
-    for (int pool = 0; pool < 18; ++pool)
+    for (int pool = 0; pool < 72; ++pool)
     {
-        int x = random.Range(-23, 23), y = random.Range(-23, 23);
+        int x = random.Range(-Half + 2, Half - 2), y = random.Range(-Half + 2, Half - 2);
         for (int dy = -1; dy <= 1; ++dy)
         {
             for (int dx = -1; dx <= 1; ++dx)
             {
-                if (std::abs(x + dx) <= 5 && std::abs(y + dy) <= 5)
+                if (VillageLayout::VillageAt({static_cast<float>(x + dx), static_cast<float>(y + dy)}) >= 0)
                 {
                     continue;
                 }
@@ -211,25 +292,97 @@ void WorldLayout::Generate(uint32_t newSeed)
             }
         }
     }
+    PlaceVillages();
     ConnectGround();
+}
+
+void WorldLayout::PlaceVillages()
+{
+    // 각 마을을 중앙 거점에 잇는 3타일 폭의 도로를 먼저 낸다.
+    auto road = [this](int x, int y)
+    {
+        for (int dy = -1; dy <= 1; ++dy)
+        {
+            for (int dx = -1; dx <= 1; ++dx)
+            {
+                if (std::abs(x + dx) <= Half && std::abs(y + dy) <= Half)
+                {
+                    tiles[Index(x + dx, y + dy)] = Road;
+                }
+            }
+        }
+    };
+    for (const auto& village : VillageLayout::Villages())
+    {
+        int x = static_cast<int>(village.center.x), y = static_cast<int>(village.center.y);
+        while (x != 0)
+        {
+            road(x, y);
+            x += x < 0 ? 1 : -1;
+        }
+        while (y != 0)
+        {
+            road(x, y);
+            y += y < 0 ? 1 : -1;
+        }
+        road(0, 0);
+    }
+    for (const auto& village : VillageLayout::Villages())
+    {
+        int cx = static_cast<int>(village.center.x), cy = static_cast<int>(village.center.y);
+        for (int y = -VillageLayout::Extent; y <= VillageLayout::Extent; ++y)
+        {
+            for (int x = -VillageLayout::Extent; x <= VillageLayout::Extent; ++x)
+            {
+                tiles[Index(cx + x, cy + y)] = std::abs(x) <= 1 || std::abs(y) <= 1 ? Road : Ground;
+            }
+        }
+        for (Vec2 offset : VillageLayout::HouseOffsets())
+        {
+            for (int y = -1; y <= 1; ++y)
+            {
+                for (int x = -1; x <= 1; ++x)
+                {
+                    tiles[Index(cx + static_cast<int>(offset.x) + x, cy + static_cast<int>(offset.y) + y)] = Building;
+                }
+            }
+        }
+    }
 }
 
 bool WorldLayout::Validate() const
 {
     for (unsigned char tile : tiles)
     {
-        if (tile > Water)
+        if (tile > Building)
         {
             return false;
         }
     }
-    for (int y = -5; y <= 5; ++y)
+    for (const auto& village : VillageLayout::Villages())
     {
-        for (int x = -5; x <= 5; ++x)
+        for (Vec2 offset : VillageLayout::HouseOffsets())
         {
-            if (At(x, y) != Ground)
+            for (int dy = -1; dy <= 1; ++dy)
             {
-                return false;
+                for (int dx = -1; dx <= 1; ++dx)
+                {
+                    if (At(static_cast<int>(village.center.x + offset.x) + dx,
+                           static_cast<int>(village.center.y + offset.y) + dy) != Building)
+                    {
+                        return false;
+                    }
+                }
+            }
+        }
+        for (int y = -3; y <= 3; ++y)
+        {
+            for (int x = -3; x <= 3; ++x)
+            {
+                if (Blocked(static_cast<int>(village.center.x) + x, static_cast<int>(village.center.y) + y))
+                {
+                    return false;
+                }
             }
         }
     }
@@ -254,7 +407,7 @@ bool WorldLayout::Validate() const
 bool WorldLayout::Load()
 {
     std::vector<unsigned char> bytes;
-    if (!RuntimeCache::Load(L"level-one-world.bin", 1, bytes))
+    if (!RuntimeCache::Load(L"level-one-world.bin", CacheVersion, bytes))
     {
         return false;
     }
@@ -287,5 +440,5 @@ bool WorldLayout::Save() const
     {
         writer.Put(tile);
     }
-    return RuntimeCache::Save(L"level-one-world.bin", 1, writer.bytes);
+    return RuntimeCache::Save(L"level-one-world.bin", CacheVersion, writer.bytes);
 }

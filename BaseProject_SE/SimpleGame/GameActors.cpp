@@ -14,13 +14,13 @@ namespace
     }
 }
 
-TileActor::TileActor(Vec2 p, bool water)
+TileActor::TileActor(Vec2 p, bool water, bool road)
     : Actor("Ground tile"), water(water), variation(Noise(static_cast<int>(p.x), static_cast<int>(p.y)))
 {
     SetPosition(p);
     SetLayer(10);
     SetBounds({-41, -21, 41, 21});
-    bool path = std::abs(p.x - p.y) < 2 || std::abs(p.x + p.y) < 2;
+    bool path = road;
     color = path ? Color(.24f + variation * .035f, .25f + variation * .035f, .23f + variation * .035f)
                  : Color(.17f + variation * .05f, .20f + variation * .04f, .20f + variation * .04f);
 }
@@ -53,6 +53,10 @@ PropActor::PropActor(Kind kind, Vec2 p, float w, float d, float h, Color color, 
     {
         SetBounds({-45, -65, 85, 55});
     }
+    if (kind == Kind::Building)
+    {
+        SetBounds({-180, -h - 80, 240, 140});
+    }
 }
 void PropActor::Draw(Renderer& r, const ActorView& view) const
 {
@@ -68,7 +72,41 @@ void PropActor::Draw(Renderer& r, const ActorView& view) const
         r.Rect(s.x - 2, s.y - 27, 4, 10, Amber.Shade(.65f));
         return;
     }
-    r.CachedPrism(s, w, d, h, color, kind == Kind::Pillar || kind == Kind::Rubble || kind == Kind::Fire ? 1 : 2);
+    r.CachedPrism(s, w, d, h, color,
+                  kind == Kind::Pillar || kind == Kind::Rubble || kind == Kind::Fire || kind == Kind::Building ? 1 : 2);
+    if (kind == Kind::Building)
+    {
+        Vec2 a = s + Isometric::Project({-w / 2, -d / 2}, h);
+        Vec2 b = s + Isometric::Project({w / 2, -d / 2}, h);
+        Vec2 c = s + Isometric::Project({w / 2, d / 2}, h);
+        Vec2 dd = s + Isometric::Project({-w / 2, d / 2}, h);
+        Vec2 ridge = s + Vec2(0, -h - 28);
+        r.Triangle(a, b, ridge, color.Shade(.65f));
+        r.Triangle(b, c, ridge, color.Shade(.85f));
+        r.Triangle(c, dd, ridge, color.Shade(.58f));
+        r.Triangle(dd, a, ridge, color.Shade(.45f));
+        r.Line(ridge, c, 2, Color(.5f, .43f, .28f));
+        auto face = [&](float left, float right, float bottom, float top, Color tint)
+        {
+            r.Quad(s + Isometric::Project({left, d / 2}, bottom), s + Isometric::Project({right, d / 2}, bottom),
+                   s + Isometric::Project({right, d / 2}, top), s + Isometric::Project({left, d / 2}, top), tint);
+        };
+        face(-.32f, .32f, 0, 33, Ink);
+        face(-1.15f, -.65f, 26, 43, Amber.Shade(.7f));
+        face(.65f, 1.15f, 26, 43, Amber.Shade(.7f));
+        return;
+    }
+    if (kind == Kind::Workbench)
+    {
+        r.Line(s + Vec2(-14, -h - 2), s + Vec2(11, -h + 5), 3, Amber);
+        r.Rect(s.x - 4, s.y - h - 8, 8, 6, Cyan.Shade(.7f));
+    }
+    if (kind == Kind::Relay)
+    {
+        r.Line(s + Vec2(0, -h), s + Vec2(0, -h - 24), 3, color.Shade(1.5f));
+        r.Line(s + Vec2(-12, -h - 18), s + Vec2(12, -h - 18), 2, color.Shade(1.5f));
+        r.Ellipse(s + Vec2(0, -h - 25), 3, 3, Amber);
+    }
     if (kind == Kind::Fire)
     {
         r.Flame(s + Vec2(0, -8), 66, 118, static_cast<float>(Id() % 13));
@@ -134,6 +172,55 @@ void PropActor::EmitLights(std::vector<SceneLight>& lights, const ActorView& vie
     }
 }
 
+NpcActor::NpcActor(Vec2 position, std::string displayName, NpcRole role, int village, std::vector<RoutineStop> routine,
+                   Color color)
+    : PropActor(Kind::Survivor, position, .4f, .4f, 34, color, false), awareness({role == NpcRole::Guard     ? 8.f
+                                                                                  : role == NpcRole::Courier ? 7.f
+                                                                                                             : 6.f,
+                                                                                  2.2f, 90, true}),
+      behavior(role, village, std::move(routine)), displayName(std::move(displayName))
+{
+    SetBounds({-72, -125, 150, 55});
+}
+
+void NpcActor::Draw(Renderer& r, const ActorView& view) const
+{
+    ActorView body = view;
+    body.origin.y -= moving ? std::abs(std::sin(stride)) * 2 : 0;
+    PropActor::Draw(r, body);
+    Vec2 p = body.origin;
+    if (behavior.Role() == NpcRole::Administrator)
+    {
+        r.Quad(p + Vec2(0, -56), p + Vec2(6, -50), p + Vec2(0, -44), p + Vec2(-6, -50), Amber);
+    }
+    else if (behavior.Role() == NpcRole::Guard)
+    {
+        Vec2 aim = Length(facing) > .01f ? facing * (1.f / Length(facing)) : Vec2(1, 0);
+        r.Line(p + Vec2(0, -23), p + Vec2(0, -23) + aim * 23, 4, Color(.15f, .18f, .2f));
+    }
+    else if (behavior.Role() == NpcRole::Medic)
+    {
+        r.Rect(p.x - 5, p.y - 26, 10, 3, Pale);
+        r.Rect(p.x - 2, p.y - 30, 3, 11, Pale);
+    }
+    else if (behavior.Role() == NpcRole::Engineer)
+    {
+        float swing = behavior.Activity() == NpcActivity::Repairing ? std::sin(view.time * 7) * 5 : 0;
+        r.Line(p + Vec2(7, -20), p + Vec2(17, -30 + swing), 3, Amber);
+    }
+    else
+    {
+        r.Rect(p.x + 7, p.y - 27, 8, 13, Color(.18f, .26f, .27f));
+        r.Line(p + Vec2(13, -26), p + Vec2(15, -46), 1, Cyan);
+    }
+    auto activity = behavior.Activity();
+    Color status = activity == NpcActivity::Retreating                                       ? Color(1, .4f, .25f)
+                   : activity == NpcActivity::Defending || activity == NpcActivity::Cautious ? Amber
+                                                                                             : Cyan;
+    r.Text(view.origin.x - 35, view.origin.y - 87, displayName + " · " + behavior.RoleName(), Pale);
+    r.Text(view.origin.x - 26, view.origin.y - 66, behavior.ActivityName(), status);
+}
+
 PlayerActor::PlayerActor() : Actor("Player")
 {
     SetBounds({-175, -225, 175, 130});
@@ -151,7 +238,8 @@ void PlayerActor::EmitLights(std::vector<SceneLight>& lights, const ActorView& v
 {
     lights.push_back({view.origin + Vec2(0, -48), Color(.28f, .67f, 1), 170, .55f, false});
 }
-ZombieActor::ZombieActor(Vec2 p, float phase, float hp) : Actor("Zombie"), phase(phase), hp(hp), maxHp(hp)
+ZombieActor::ZombieActor(Vec2 p, float phase, float hp)
+    : Actor("Zombie"), phase(phase), hp(hp), maxHp(hp), home(p), wanderTarget(p)
 {
     SetPosition(p);
     SetBounds({-44, -82, 44, 12});

@@ -1,16 +1,22 @@
 #pragma once
 #include "SceneTypes.h"
+#include "RenderQueue.h"
 #include "Dependencies/glew.h"
 #include <string>
 #include <vector>
 #include <memory>
 #include <array>
 #include <map>
+#include <cstdint>
 
 // Single rendering entry point: HDR world -> bloom -> tone mapping -> Korean HUD.
 class Renderer
 {
 public:
+    struct DrawStatistics
+    {
+        std::uint64_t world = 0, ui = 0, postProcess = 0;
+    };
     Renderer();
     ~Renderer();
     Renderer(const Renderer&) = delete;
@@ -22,6 +28,14 @@ public:
     void Begin(float time = 0);
     void EndWorld();
     void Flush();
+    std::uint64_t DrawCallCount() const
+    {
+        return drawCallCount;
+    }
+    const DrawStatistics& DrawStats() const
+    {
+        return drawStatistics;
+    }
     void SetClip(ClipRect rectangle);
     void ResetClip();
     void SetDrawOffset(Vec2 offset);
@@ -53,10 +67,7 @@ public:
 
 private:
     struct FontState;
-    struct Vertex
-    {
-        float x, y, u, v, r, g, b, a, material;
-    };
+    using Vertex = RenderVertex;
     struct Lamp
     {
         float x, y, radius, power;
@@ -64,15 +75,26 @@ private:
     };
     std::unique_ptr<FontState> font;
     std::vector<Vertex> vertices;
+    RenderQueue renderQueue;
     std::vector<Lamp> lamps;
     using ModelKey = std::array<float, 8>;
     std::map<ModelKey, std::vector<Vertex>> models;
     size_t loadedModelCount = 0;
     bool modelsDirty = false;
     GLuint program = 0, postProgram = 0, buffer = 0, vao = 0;
+    struct Uniforms
+    {
+        GLint world = -1, time = -1, lightCount = -1, lightPos = -1, lightColor = -1;
+    } uniforms;
+    struct PostUniforms
+    {
+        GLint source = -1, bloom = -1, mode = -1, direction = -1, time = -1;
+    } postUniforms;
     GLuint sceneFbo = 0, sceneTexture = 0, bloomFbo[2]{}, bloomTexture[2]{};
     GLuint spriteTexture = 0, zombieTexture = 0, currentTexture = 0;
     int textureMode = 0;
+    std::uint64_t drawCallCount = 0;
+    DrawStatistics drawStatistics;
     bool world = true;
     bool clipActive = false;
     ClipRect currentClip;
@@ -80,6 +102,9 @@ private:
     float time = 0;
     int viewportX = 0, viewportY = 0, viewportW = 1280, viewportH = 800, windowH = 800;
     void Texture(GLuint texture, int mode);
+    void QueuePendingVertices();
+    void ApplyClip(ClipRect rectangle);
+    void DrawArrays(GLenum mode, GLint first, GLsizei count, bool postProcess = false);
     void TexturedQuad(Vec2 p, Vec2 size, float u0, float v0, float u1, float v1, Color color);
     bool MakeTarget(GLuint& fbo, GLuint& tex, int w, int h);
     void PostPass(GLuint target, int w, int h, int mode, GLuint input, GLuint bloom, float dx, float dy);

@@ -7,7 +7,6 @@
 namespace
 {
     const Vec2 Camp(0, 0);
-    constexpr float SafeRadius = 4.5f;
     uint32_t Variation(uint32_t seed, uint32_t index)
     {
         uint32_t value = seed ^ (index * 374761393u);
@@ -24,6 +23,7 @@ TutorialLevel::TutorialLevel(bool freshMap)
 void TutorialLevel::BuildWorld()
 {
     objects.clear();
+    npcs.clear();
     zombies.clear();
     bolts.clear();
     bursts.clear();
@@ -36,7 +36,7 @@ void TutorialLevel::BuildWorld()
     {
         Vec2 p = WorldLayout::Position(index);
         unsigned char tile = layout.At(static_cast<int>(p.x), static_cast<int>(p.y));
-        scene.Create<TileActor>(ChunkAt(p), p, tile == WorldLayout::Water);
+        scene.Create<TileActor>(ChunkAt(p), p, tile == WorldLayout::Water, tile == WorldLayout::Road);
         uint32_t variant = Variation(layout.Seed(), index) % 6;
         if (tile == WorldLayout::Wall || tile == WorldLayout::Rubble)
         {
@@ -45,24 +45,22 @@ void TutorialLevel::BuildWorld()
             Color color(.25f + variant * .008f, .28f + variant * .006f, .29f + variant * .004f);
             add(wall ? Kind::Pillar : Kind::Rubble, p, 1, 1, height, color, true);
         }
-        else if (Length(p) >= 7 && Length(p) < 23 && index % 3 == 0 && layout.CanStand(p, .3f))
+        else if (VillageLayout::VillageAt(p, 11) < 0 && std::abs(p.x) < WorldLayout::Half - 2 &&
+                 std::abs(p.y) < WorldLayout::Half - 2 && index % 3 == 0 && layout.CanStand(p, .3f))
         {
             spawnPoints.push_back(p);
         }
     }
-    // NPC와 보급품은 비충돌 장식이므로 검증된 바닥 통로를 다시 막지 않는다.
-    const Vec2 residents[] = {{-1.5f, .5f}, {-3, 2}, {-1, 3}, {-4, -1}, {1, -2}, {-3, 4}};
-    for (Vec2 p : residents)
-    {
-        add(Kind::Survivor, p, .4f, .4f, 34, Color(.43f, .48f, .38f), false);
-    }
-    add(Kind::Fire, {-2, 1.7f}, .55f, .55f, 9, Color(.16f, .15f, .13f), false);
-    add(Kind::Medicine, {2, 1}, .65f, .5f, 19, Color(.45f, .48f, .36f), false);
-    add(Kind::Cell, {2, -1}, .5f, .5f, 15, Color(.25f, .48f, .60f), false);
+    // 생존자는 독립적인 기억과 순찰 경로를 가진 동적 액터다.
+    BuildVillages();
+    SpawnResidents();
     std::sort(spawnPoints.begin(), spawnPoints.end(),
-              [](Vec2 a, Vec2 b)
+              [this](Vec2 a, Vec2 b)
               {
-                  float da = Length(a), db = Length(b);
+                  uint32_t da =
+                      Variation(layout.Seed(), WorldLayout::Index(static_cast<int>(a.x), static_cast<int>(a.y)));
+                  uint32_t db =
+                      Variation(layout.Seed(), WorldLayout::Index(static_cast<int>(b.x), static_cast<int>(b.y)));
                   if (da != db)
                   {
                       return da < db;
@@ -70,12 +68,12 @@ void TutorialLevel::BuildWorld()
                   return a.x != b.x ? a.x < b.x : a.y < b.y;
               });
     // 외곽 보급품도 이동 가능한 타일 중심에만 배치한다.
-    for (size_t i = 12; i < spawnPoints.size(); i += 47)
+    for (size_t i = 12; i < spawnPoints.size(); i += 80)
     {
         add(Kind::Medicine, spawnPoints[i], .65f, .5f, 19, Color(.45f, .48f, .36f), false);
     }
     SpawnWave();
-    layout.Distances(PlayerPosition(), distances);
+    UpdateContacts(0);
     SelectInteraction();
 }
 
@@ -88,7 +86,9 @@ void TutorialLevel::Prepare(Renderer& r)
         {
             continue;
         }
-        int material = (o.kind == Kind::Pillar || o.kind == Kind::Rubble || o.kind == Kind::Fire) ? 1 : 2;
+        int material =
+            (o.kind == Kind::Pillar || o.kind == Kind::Rubble || o.kind == Kind::Fire || o.kind == Kind::Building) ? 1
+                                                                                                                   : 2;
         r.PreparePrism(o.w, o.d, o.h, o.color, material);
     }
     // 전투 중 드롭 모델도 처음 실행 때 미리 생성한다.
@@ -121,7 +121,7 @@ void TutorialLevel::SpawnWave()
             ++alive;
         }
     }
-    int wanted = (std::min)(12, 24 - alive);
+    int wanted = alive == 0 ? MonsterPopulation : (std::min)(8, MonsterPopulation - alive);
     if (wanted <= 0 || spawnPoints.empty())
     {
         return;
@@ -130,7 +130,7 @@ void TutorialLevel::SpawnWave()
     while (wanted > 0 && attempts++ < spawnPoints.size())
     {
         Vec2 p = spawnPoints[static_cast<size_t>(nextSpawn++) % spawnPoints.size()];
-        if (Length(p - PlayerPosition()) < 6 || Length(p - Camp) < 6)
+        if (Length(p - PlayerPosition()) < 10 || VillageLayout::VillageAt(p, 11) >= 0)
         {
             continue;
         }
@@ -220,7 +220,7 @@ void TutorialLevel::KeyDown(unsigned char key)
             bolts.clear();
             bursts.clear();
             hurtTime = 1;
-            shotCooldown = navigationTime = 0;
+            shotCooldown = perceptionTime = 0;
             ClearInput();
             SelectInteraction();
         }
@@ -334,12 +334,8 @@ void TutorialLevel::Update(float dt)
     {
         facing = (mouse - Screen(PlayerPosition(), 45)) * (1.f / Length(mouse - Screen(PlayerPosition(), 45)));
     }
-    navigationTime -= dt;
-    if (navigationTime <= 0)
-    {
-        layout.Distances(PlayerPosition(), distances);
-        navigationTime = .3f;
-    }
+    UpdateContacts(dt);
+    UpdateNpcs(dt);
     UpdateCombat(dt);
     scene.Update(dt);
     // 씬의 부모 삭제로 함께 제거되는 자식도 비소유 목록에서 먼저 정리한다.
@@ -353,6 +349,7 @@ void TutorialLevel::Update(float dt)
                      actors.end());
     };
     removeDestroyed(objects);
+    removeDestroyed(npcs);
     removeDestroyed(zombies);
     removeDestroyed(bolts);
     removeDestroyed(bursts);
@@ -395,14 +392,6 @@ void TutorialLevel::SelectInteraction()
     }
 }
 
-void TutorialLevel::Say(const std::string& who, std::initializer_list<std::string> lines)
-{
-    speaker = who;
-    dialogue = lines;
-    dialogueLine = 0;
-    ClearInput();
-}
-
 void TutorialLevel::Interact()
 {
     if (selected < 0)
@@ -416,10 +405,14 @@ void TutorialLevel::Interact()
     }
     if (o.kind == Kind::Survivor)
     {
-        Say("마라의 훈련 안내",
-            {"이곳은 제1구역, 폐허 훈련장입니다. 광장 바깥의 감염자를 처치하고 경험치를 모으세요.",
-             "레벨이 오르면 능력치 포인트 3개를 얻습니다. C를 열고 1 공격력, 2 최대 체력, 3 이동 속도에 직접 배분하세요.",
-             "보급품 획득, 감염자 처치, 캐릭터 레벨 3과 포인트 6개 배분을 달성하면 훈련 완료입니다. 광장에서는 회복할 수 있습니다."});
+        for (NpcActor* npc : npcs)
+        {
+            if (npc->Id() == o.Id())
+            {
+                TalkToNpc(*npc);
+                break;
+            }
+        }
         return;
     }
     o.Destroy();
@@ -473,7 +466,7 @@ void TutorialLevel::CheckTraining()
     }
 }
 
-Vec2 TutorialLevel::Target() const
+bool TutorialLevel::Target(Vec2& position) const
 {
     if (pickups == 0)
     {
@@ -482,23 +475,18 @@ Vec2 TutorialLevel::Target() const
             const Object& o = *oPtr;
             if (o.ActiveInHierarchy() && o.kind == Kind::Medicine)
             {
-                return o.Position();
+                position = o.Position();
+                return true;
             }
         }
     }
-    Vec2 target = Camp;
-    float best = 10000;
-    for (const Zombie* zPtr : zombies)
+    const auto* knownEnemy = playerActor->awareness.Nearest(CharacterKind::Zombie, PlayerPosition(), worldTime);
+    if (knownEnemy)
     {
-        const Zombie& z = *zPtr;
-        float distance = Length(z.Position() - PlayerPosition());
-        if (z.hp > 0 && z.ActiveInHierarchy() && distance < best)
-        {
-            best = distance;
-            target = z.Position();
-        }
+        position = knownEnemy->position;
+        return true;
     }
-    return target;
+    return false;
 }
 
 std::string TutorialLevel::Objective() const
@@ -572,7 +560,7 @@ void TutorialLevel::UpdateCombat(float dt)
     {
         Shoot();
     }
-    if (Length(PlayerPosition() - Camp) < SafeRadius)
+    if (VillageLayout::IsRefuge(PlayerPosition()))
     {
         health = (std::min)(growth.MaxHealth(), health + dt * 12);
     }
@@ -585,67 +573,30 @@ void TutorialLevel::UpdateCombat(float dt)
         }
         z.cooldown = (std::max)(0.f, z.cooldown - dt);
         z.hit = (std::max)(0.f, z.hit - dt);
-        z.facing = Isometric::Project(PlayerPosition() - z.Position());
-        float distance = Length(PlayerPosition() - z.Position());
-        if (!playerActor->ActiveInHierarchy() || distance >= 14 || Length(PlayerPosition() - Camp) <= SafeRadius)
+        const auto* knownTarget = z.awareness.Nearest(CharacterKind::Player, z.Position(), worldTime);
+        Vec2 rememberedPosition;
+        if (!knownTarget)
         {
-            continue;
+            z.wanderTime -= dt;
+            if (z.wanderTime <= 0)
+            {
+                uint32_t choice = Variation(static_cast<uint32_t>(z.Id()), static_cast<uint32_t>(++z.wanderStep));
+                Vec2 candidate = z.home + Vec2(static_cast<float>(static_cast<int>(choice % 9) - 4),
+                                               static_cast<float>(static_cast<int>((choice / 9) % 9) - 4));
+                z.wanderTarget = CanStand(candidate, .3f) && !VillageLayout::IsRefuge(candidate) ? candidate : z.home;
+                z.wanderTime = 5.f + choice % 6;
+            }
+            rememberedPosition = z.wanderTarget;
         }
-        if (distance > .65f)
+        else
         {
-            Vec2 target = PlayerPosition();
-            int x = static_cast<int>(std::floor(z.Position().x + .5f)),
-                y = static_cast<int>(std::floor(z.Position().y + .5f));
-            int current = WorldLayout::Index(x, y);
-            if (current < 0 || current >= static_cast<int>(distances.size()))
-            {
-                continue;
-            }
-            int best = distances[current];
-            if (best < 0)
-            {
-                continue;
-            }
-            if (best > 0)
-            {
-                target = WorldLayout::Position(current);
-                const Vec2 neighbors[] = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};
-                for (Vec2 offset : neighbors)
-                {
-                    int nx = x + static_cast<int>(offset.x), ny = y + static_cast<int>(offset.y);
-                    if (layout.Blocked(nx, ny))
-                    {
-                        continue;
-                    }
-                    int candidate = distances[WorldLayout::Index(nx, ny)];
-                    if (candidate >= 0 && candidate < best)
-                    {
-                        best = candidate;
-                        target = {static_cast<float>(nx), static_cast<float>(ny)};
-                    }
-                }
-            }
-            Vec2 desired = Isometric::Project(target - z.Position());
-            float length = Length(desired);
-            if (length < .01f)
-            {
-                continue;
-            }
-            Vec2 delta = Isometric::UnprojectGround(desired * ((std::min)(42.f * dt, length) / length));
-            Vec2 next = z.Position() + delta;
-            if (!CanStand(next, .26f))
-            {
-                // 곡선으로 모서리를 자르지 못할 때 현재 타일 중심으로 정렬한다.
-                Vec2 center = WorldLayout::Position(current);
-                desired = Isometric::Project(center - z.Position());
-                length = Length(desired);
-                if (length < .01f)
-                {
-                    continue;
-                }
-                next = z.Position() + Isometric::UnprojectGround(desired * ((std::min)(42.f * dt, length) / length));
-            }
-            if (CanStand(next, .26f) && Length(next - Camp) > SafeRadius)
+            rememberedPosition = knownTarget->position;
+        }
+        z.facing = Isometric::Project(rememberedPosition - z.Position());
+        if (Length(rememberedPosition - z.Position()) > .35f)
+        {
+            Vec2 next = Navigate(z.Position(), rememberedPosition, z.navigation, knownTarget ? 42.f : 22.f, dt, true);
+            if (CanStand(next, .26f) && !VillageLayout::IsRefuge(next))
             {
                 bool crowded = false;
                 for (const Zombie* otherPtr : zombies)
@@ -665,7 +616,11 @@ void TutorialLevel::UpdateCombat(float dt)
                 }
             }
         }
-        else if (z.cooldown <= 0 && hurtTime <= 0 && CanStand((PlayerPosition() + z.Position()) * .5f, .12f))
+        // 피해 판정만 실제 충돌 위치를 확인한다. 인식하지 못한 상대를 추적/공격하지 않는다.
+        if (knownTarget && knownTarget->visible && knownTarget->subject == playerActor->Id() &&
+            playerActor->ActiveInHierarchy() && !VillageLayout::IsRefuge(PlayerPosition()) &&
+            Length(PlayerPosition() - z.Position()) < .65f && z.cooldown <= 0 && hurtTime <= 0 &&
+            layout.ClearSight(z.Position(), PlayerPosition()))
         {
             health = (std::max)(0.f, health - 12);
             hurtTime = .75f;
@@ -707,10 +662,11 @@ void TutorialLevel::UpdateCombat(float dt)
                 z.hit = .2f;
                 if (z.hp <= 0)
                 {
+                    ReportDefeat(z);
                     ++kills;
                     AddExperience(20);
                     bool medicine = kills % 3 == 0;
-                    if (objects.size() < 4096)
+                    if (objects.size() < static_cast<size_t>(WorldLayout::Count + 512))
                     {
                         objects.push_back(&scene.Create<PropActor>(
                             dynamicRoot, medicine ? Kind::Medicine : Kind::Cell, z.Position(), medicine ? .65f : .5f,
@@ -755,7 +711,7 @@ void TutorialLevel::UpdateCombat(float dt)
                                  }),
                   zombies.end());
     respawnTime += dt;
-    if (zombies.size() <= 4 && respawnTime >= 8)
+    if (zombies.size() < MonsterPopulation && respawnTime >= 12)
     {
         ++wave;
         SpawnWave();

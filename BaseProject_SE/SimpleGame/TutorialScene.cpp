@@ -4,17 +4,20 @@
 void TutorialLevel::Reset(bool freshMap)
 {
     objects.clear();
+    npcs.clear();
     zombies.clear();
     bolts.clear();
     bursts.clear();
     scene.Clear();
+    contacts.Reset();
+    villageAdministrators.fill(0);
     growth = PlayerProgress();
     camera = {};
     facing = {0, 1};
     mouse = {640, 300};
     elapsed = worldTime = stride = shotCooldown = hurtTime = 0;
     health = 100;
-    travelled = respawnTime = navigationTime = 0;
+    travelled = respawnTime = perceptionTime = 0;
     kills = pickups = nextSpawn = 0;
     wave = 1;
     moving = paused = help = trigger = mouseAim = statsOpen = trainingComplete = modelsPrepared = confirmNewMap = false;
@@ -27,15 +30,19 @@ void TutorialLevel::Reset(bool freshMap)
     layout.Initialize(freshMap);
     BuildScene();
     BuildWorld();
-    notice = "제1구역 · WASD로 이동하고 가까운 보급품을 E로 획득하세요.";
+    notice = "마을 테스트 · 네 마을에 관리자 포함 5명씩 생활합니다. E 대화 · M 지도 · H 안내";
     noticeTime = 8;
 }
 
 Actor* TutorialLevel::ChunkAt(Vec2 p) const
 {
-    int x = (std::max)(0, (std::min)(6, (static_cast<int>(std::floor(p.x + .5f)) + WorldLayout::Half) / 8));
-    int y = (std::max)(0, (std::min)(6, (static_cast<int>(std::floor(p.y + .5f)) + WorldLayout::Half) / 8));
-    return chunks[y * 7 + x];
+    int x = (std::max)(
+        0, (std::min)(WorldLayout::ChunkSide - 1,
+                      (static_cast<int>(std::floor(p.x + .5f)) + WorldLayout::Half) / WorldLayout::ChunkSize));
+    int y = (std::max)(
+        0, (std::min)(WorldLayout::ChunkSide - 1,
+                      (static_cast<int>(std::floor(p.y + .5f)) + WorldLayout::Half) / WorldLayout::ChunkSize));
+    return chunks[y * WorldLayout::ChunkSide + x];
 }
 
 void TutorialLevel::BuildScene()
@@ -73,7 +80,7 @@ void TutorialLevel::BuildScene()
                 r.Ellipse(view.origin, static_cast<float>(i * 18), i * 8.f, Color(.95f, .43f, .12f, .025f));
             }
         });
-    hearth.SetPosition({-2, 1.7f});
+    hearth.SetPosition({-2, 2});
     hearth.SetLayer(30);
     for (int i = 0; i < 54; ++i)
     {

@@ -37,6 +37,10 @@
     <ClInclude Include="Actor.h"><Filter>헤더 파일</Filter></ClInclude>
     <ClInclude Include="SceneGraph.h"><Filter>헤더 파일</Filter></ClInclude>
     <ClInclude Include="GameActors.h"><Filter>헤더 파일</Filter></ClInclude>
+    <ClInclude Include="CharacterAwareness.h"><Filter>헤더 파일</Filter></ClInclude>
+    <ClInclude Include="VillageLayout.h"><Filter>헤더 파일</Filter></ClInclude>
+    <ClInclude Include="NpcBehavior.h"><Filter>헤더 파일</Filter></ClInclude>
+    <ClInclude Include="RenderQueue.h"><Filter>헤더 파일</Filter></ClInclude>
     <ClInclude Include="Renderer.h">
       <Filter>헤더 파일</Filter>
     </ClInclude>
@@ -58,6 +62,10 @@
     <ClCompile Include="SceneGraph.cpp"><Filter>소스 파일</Filter></ClCompile>
     <ClCompile Include="SceneGraphRender.cpp"><Filter>소스 파일</Filter></ClCompile>
     <ClCompile Include="GameActors.cpp"><Filter>소스 파일</Filter></ClCompile>
+    <ClCompile Include="CharacterAwareness.cpp"><Filter>소스 파일</Filter></ClCompile>
+    <ClCompile Include="TutorialContacts.cpp"><Filter>소스 파일</Filter></ClCompile>
+    <ClCompile Include="NpcBehavior.cpp"><Filter>소스 파일</Filter></ClCompile>
+    <ClCompile Include="VillageActors.cpp"><Filter>소스 파일</Filter></ClCompile>
     <ClCompile Include="TutorialScene.cpp"><Filter>소스 파일</Filter></ClCompile>
     <ClCompile Include="Renderer.cpp">
       <Filter>소스 파일</Filter>

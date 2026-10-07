@@ -62,7 +62,9 @@ void CheckWorld(uint32_t seed)
     repeat.Generate(seed);
     Require(world.Validate(), "Generated map invariant failed");
     Require(world.CanStand({0, 0}, .26f), "Spawn clearance");
-    Require(!world.CanStand({26, 0}, .22f), "World boundary enforced");
+    Require(!world.CanStand({static_cast<float>(WorldLayout::Half + 1), 0}, .22f), "World boundary enforced");
+    Require(WorldLayout::Count >= 4 * 51 * 51, "Expanded map has at least four times the old area");
+    Require(WorldLayout::ChunkSide * WorldLayout::ChunkSize >= WorldLayout::Side, "Terrain chunks cover every tile");
     Require(!world.CanStand({0, 0}, std::numeric_limits<float>::quiet_NaN()), "Invalid radius rejected");
     // 생성을 검증하는 BFS와 별개로, 실제 충돌 함수를 사용하여 경로를 탐색한다.
     std::vector<unsigned char> visited(WorldLayout::Count, 0);
@@ -114,6 +116,84 @@ void CheckWorld(uint32_t seed)
             Require(!world.CanStand(p, .22f), "Solid tile must collide");
         }
     }
+    for (const auto& village : VillageLayout::Villages())
+    {
+        Require(visited[WorldLayout::Index(static_cast<int>(village.center.x), static_cast<int>(village.center.y))],
+                "Every village is reachable from the start");
+        for (Vec2 offset : VillageLayout::HouseOffsets())
+        {
+            Vec2 house = village.center + offset;
+            for (int y = -1; y <= 1; ++y)
+            {
+                for (int x = -1; x <= 1; ++x)
+                {
+                    Require(world.At(static_cast<int>(house.x) + x, static_cast<int>(house.y) + y) ==
+                                WorldLayout::Building,
+                            "Connectivity repair must preserve solid building footprints");
+                }
+            }
+            Require(world.CanStand(house + Vec2(0, 2), .3f), "Each building has a reachable front approach");
+        }
+    }
+    std::vector<int> monsterPaths;
+    world.Distances({8, 0}, monsterPaths, true);
+    Require(monsterPaths[WorldLayout::Index(0, 0)] < 0, "Monster routes do not cross the protected plaza");
+    Require(monsterPaths[WorldLayout::Index(-8, 0)] > 16,
+            "Monsters can route around a refuge instead of getting stuck");
+}
+
+void CheckSight()
+{
+    RuntimeCache::Writer fixture;
+    fixture.Put(static_cast<uint32_t>(WorldLayout::Side));
+    fixture.Put(uint32_t{123});
+    for (int i = 0; i < WorldLayout::Count; ++i)
+    {
+        Vec2 p = WorldLayout::Position(i);
+        unsigned char tile = WorldLayout::Ground;
+        for (const auto& village : VillageLayout::Villages())
+        {
+            for (Vec2 offset : VillageLayout::HouseOffsets())
+            {
+                Vec2 delta = p - village.center - offset;
+                if (std::abs(delta.x) <= 1 && std::abs(delta.y) <= 1)
+                {
+                    tile = WorldLayout::Building;
+                }
+            }
+        }
+        if ((p.x == 8 && p.y == 0) || (p.x == 9 && p.y == 1))
+        {
+            tile = WorldLayout::Wall;
+        }
+        if (p.x == 8 && p.y == -2)
+        {
+            tile = WorldLayout::Rubble;
+        }
+        fixture.Put(tile);
+    }
+    saved = fixture.bytes;
+    savedVersion = WorldLayout::CacheVersion;
+    WorldLayout world;
+    world.Initialize(false);
+    Require(world.LoadedFromCache(), "Sight fixture must not regenerate");
+    Require(world.ClearSight({0, 0}, {0, 0}), "Coincident open positions are visible");
+    Require(world.ClearSight({-4, -4}, {4, 4}), "Open diagonal sight line");
+    Require(world.ClearSight({0, 0}, {0, 4}) && world.ClearSight({0, 0}, {4, 0}), "Axis aligned sight lines");
+    Require(!world.ClearSight({7, 0}, {10, 0}) && !world.ClearSight({8, -1}, {8, 2}), "Walls block sight");
+    Require(!world.ClearSight({7, -2}, {9, -2}), "Solid rubble also blocks sight");
+    Require(!world.ClearSight({8, 1}, {9, 0}) && !world.ClearSight({9, 0}, {8, 1}),
+            "Sight cannot leak through a shared diagonal corner");
+    Require(!world.ClearSight({0, 0}, {8, 0}) &&
+                !world.ClearSight({0, 0}, {static_cast<float>(WorldLayout::Half + 1), 0}),
+            "Blocked/outside endpoint");
+    Require(!world.ClearSight({std::numeric_limits<float>::quiet_NaN(), 0}, {0, 0}), "Invalid coordinate rejected");
+    for (int i = -10; i <= 10; ++i)
+    {
+        Vec2 from{-4.25f, static_cast<float>(i) + .2f};
+        Vec2 to{12.1f, static_cast<float>(-i) - .15f};
+        Require(world.ClearSight(from, to) == world.ClearSight(to, from), "Occlusion is symmetric");
+    }
 }
 
 void CheckCacheRecovery()
@@ -125,6 +205,11 @@ void CheckCacheRecovery()
     WorldLayout second;
     second.Initialize(false);
     Require(second.LoadedFromCache() && second.Seed() == first.Seed(), "Next launch reuses cached seed");
+    savedVersion = 1;
+    WorldLayout previousVillageSchema;
+    previousVillageSchema.Initialize(false);
+    Require(!previousVillageSchema.LoadedFromCache() && previousVillageSchema.Validate(),
+            "Old map schema must regenerate");
     saved.resize(7);
     WorldLayout truncated;
     truncated.Initialize(false);
@@ -159,8 +244,10 @@ int main()
             CheckWorld(seed * 2654435761u);
         }
         CheckWorld(0xffffffffu);
+        CheckSight();
         CheckCacheRecovery();
-        std::cout << "PASS: growth, 101 map seeds, actor clearance, deterministic generation, cache recovery\n";
+        std::cout
+            << "PASS: growth, 101 map seeds, actor clearance, sight occlusion, deterministic generation, cache recovery\n";
         return 0;
     }
     catch (const std::exception& error)

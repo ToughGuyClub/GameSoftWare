@@ -8,18 +8,23 @@ namespace RenderShaders
         layout(location = 1) in vec2 texcoord;
         layout(location = 2) in vec4 color;
         layout(location = 3) in float material;
+        layout(location = 4) in float vertexTextureSlot;
+        layout(location = 5) in float vertexTextureMode;
         out vec2 uv;
         out vec2 pixel;
         out vec4 tint;
         flat out int surface;
-        uniform vec2 drawOffset;
+        flat out int textureSlot;
+        flat out int textureMode;
         void main()
         {
-            vec2 screen = position + drawOffset;
+            vec2 screen = position;
             pixel = screen;
             uv = texcoord;
             tint = color;
             surface = int(material);
+            textureSlot = int(vertexTextureSlot);
+            textureMode = int(vertexTextureMode);
             gl_Position = vec4(screen.x / 640. - 1., 1. - screen.y / 400., 0, 1);
         }
     )GLSL";
@@ -30,13 +35,35 @@ namespace RenderShaders
         in vec4 tint;
         flat in int surface;
         out vec4 frag;
-        uniform sampler2D image;
-        uniform int textureMode;
+        uniform sampler2D images[8];
+        flat in int textureSlot;
+        flat in int textureMode;
         uniform int world;
         uniform float time;
         uniform int lightCount;
         uniform vec4 lightPos[24];
         uniform vec4 lightColor[24];
+        // GLSL 3.30 sampler 배열은 상수 인덱스로 접근한다.
+        vec4 SampleImage(vec2 dx, vec2 dy)
+        {
+            if (textureSlot == 0)
+                return textureGrad(images[0], uv, dx, dy);
+            if (textureSlot == 1)
+                return textureGrad(images[1], uv, dx, dy);
+            if (textureSlot == 2)
+                return textureGrad(images[2], uv, dx, dy);
+            if (textureSlot == 3)
+                return textureGrad(images[3], uv, dx, dy);
+            if (textureSlot == 4)
+                return textureGrad(images[4], uv, dx, dy);
+            if (textureSlot == 5)
+                return textureGrad(images[5], uv, dx, dy);
+            if (textureSlot == 6)
+                return textureGrad(images[6], uv, dx, dy);
+            if (textureSlot == 7)
+                return textureGrad(images[7], uv, dx, dy);
+            return vec4(1);
+        }
         float hash(vec2 p)
         {
             return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453);
@@ -51,6 +78,8 @@ namespace RenderShaders
         }
         void main()
         {
+            // 텍스처 선택 분기 전에 미분을 계산하여 경계에서도 필터링을 유지한다.
+            vec2 uvDx = dFdx(uv), uvDy = dFdy(uv);
             vec4 c = tint;
             if (surface == 5)
             {
@@ -71,7 +100,7 @@ namespace RenderShaders
             }
             if (textureMode > 0)
             {
-                vec4 t = texture(image, uv);
+                vec4 t = SampleImage(uvDx, uvDy);
                 if (textureMode == 2 && t.r > .65 && t.b > .65 && t.g < .38)
                     discard;
                 c *= t;

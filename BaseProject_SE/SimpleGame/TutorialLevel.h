@@ -5,7 +5,6 @@
 #include "GameActors.h"
 #include "SceneGraph.h"
 #include <array>
-#include <initializer_list>
 
 class TutorialLevel
 {
@@ -35,19 +34,21 @@ private:
     PlayerActor* playerActor = nullptr;
     CallbackActor* targetActor = nullptr;
     Actor* minimapActor = nullptr;
-    std::array<Actor*, 49> chunks{};
+    std::array<Actor*, WorldLayout::ChunkCount> chunks{};
+    std::array<ActorId, VillageLayout::Count> villageAdministrators{};
     WorldLayout layout;
     PlayerProgress growth;
+    ContactSystem contacts;
     std::vector<Object*> objects;
+    std::vector<NpcActor*> npcs;
     std::vector<Zombie*> zombies;
     std::vector<Bolt*> bolts;
     std::vector<Burst*> bursts;
     std::vector<Vec2> spawnPoints;
-    std::vector<int> distances;
     std::array<bool, 256> keys{};
     Vec2 camera{0, 0}, facing{0, 1}, mouse{640, 300};
     float elapsed = 0, worldTime = 0, stride = 0, shotCooldown = 0, hurtTime = 0, health = 100;
-    float travelled = 0, respawnTime = 0, navigationTime = 0, noticeTime = 0;
+    float travelled = 0, respawnTime = 0, perceptionTime = 0, noticeTime = 0;
     int kills = 0, pickups = 0, wave = 1, nextSpawn = 0;
     bool moving = false, paused = false, help = false, showMap = true, trigger = false, mouseAim = false;
     bool statsOpen = false, trainingComplete = false, modelsPrepared = false, modelCacheSaved = true;
@@ -57,7 +58,7 @@ private:
     std::vector<std::string> dialogue;
     std::string speaker;
     int dialogueLine = 0, selected = -1;
-    static constexpr float MapLimit = 25.5f;
+    static constexpr int MonsterPopulation = 80;
     void Reset(bool freshMap);
     void BuildScene();
     Actor* ChunkAt(Vec2 position) const;
@@ -68,16 +69,24 @@ private:
     void SpawnBurst(Vec2 position);
     void BuildWorld();
     void SpawnWave();
+    void SpawnResidents();
+    void BuildVillages();
+    std::vector<ContactBody> ContactBodies() const;
+    void UpdateContacts(float dt);
+    void UpdateNpcs(float dt);
+    Vec2 Navigate(Vec2 from, Vec2 destination, CharacterNavigation& navigation, float speed, float dt,
+                  bool avoidRefuges = false) const;
+    void TalkToNpc(NpcActor& npc);
+    void ReportDefeat(const Zombie& victim);
     void SelectInteraction();
     void AddExperience(int amount);
     void Allocate(PlayerProgress::Stat stat);
     void CheckTraining();
     bool CanStand(Vec2 p, float radius = .22f) const;
     void Interact();
-    void Say(const std::string& who, std::initializer_list<std::string> lines);
     void UpdateCombat(float dt);
     void Shoot();
-    Vec2 Target() const;
+    bool Target(Vec2& position) const;
     std::string Objective() const;
     Vec2 Screen(Vec2 world, float z = 0) const;
     void DrawHud(Renderer& r);

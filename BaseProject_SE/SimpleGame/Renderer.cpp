@@ -254,7 +254,39 @@ bool Renderer::Initialize()
     }
     glGenVertexArrays(1, &vao);
     glGenBuffers(1, &buffer);
+    glBindVertexArray(vao);
+    glBindBuffer(GL_ARRAY_BUFFER, buffer);
+    for (GLuint i = 0; i < 6; ++i)
+    {
+        glEnableVertexAttribArray(i);
+    }
+    const GLsizei stride = sizeof(RenderQueue::Vertex);
+    glVertexAttribPointer(0, 2, GL_FLOAT, GL_FALSE, stride, nullptr);
+    glVertexAttribPointer(1, 2, GL_FLOAT, GL_FALSE, stride, reinterpret_cast<void*>(offsetof(Vertex, u)));
+    glVertexAttribPointer(2, 4, GL_FLOAT, GL_FALSE, stride, reinterpret_cast<void*>(offsetof(Vertex, r)));
+    glVertexAttribPointer(3, 1, GL_FLOAT, GL_FALSE, stride, reinterpret_cast<void*>(offsetof(Vertex, material)));
+    glVertexAttribPointer(4, 1, GL_FLOAT, GL_FALSE, stride,
+                          reinterpret_cast<void*>(offsetof(RenderQueue::Vertex, textureSlot)));
+    glVertexAttribPointer(5, 1, GL_FLOAT, GL_FALSE, stride,
+                          reinterpret_cast<void*>(offsetof(RenderQueue::Vertex, textureMode)));
+    uniforms.world = glGetUniformLocation(program, "world");
+    uniforms.time = glGetUniformLocation(program, "time");
+    uniforms.lightCount = glGetUniformLocation(program, "lightCount");
+    uniforms.lightPos = glGetUniformLocation(program, "lightPos[0]");
+    uniforms.lightColor = glGetUniformLocation(program, "lightColor[0]");
+    postUniforms.source = glGetUniformLocation(postProgram, "source");
+    postUniforms.bloom = glGetUniformLocation(postProgram, "bloom");
+    postUniforms.mode = glGetUniformLocation(postProgram, "mode");
+    postUniforms.direction = glGetUniformLocation(postProgram, "direction");
+    postUniforms.time = glGetUniformLocation(postProgram, "time");
+    glUseProgram(program);
+    const GLint textureUnits[] = {0, 1, 2, 3, 4, 5, 6, 7};
+    static_assert(RenderQueue::TextureSlots == 8, "Update shader sampler count and texture units together");
+    static_assert(std::is_standard_layout<RenderQueue::Vertex>::value, "GPU vertex layout must be standard");
+    static_assert(offsetof(RenderQueue::Vertex, geometry) == 0, "Geometry must start at the first attribute");
+    glUniform1iv(glGetUniformLocation(program, "images[0]"), 8, textureUnits);
     vertices.reserve(120000);
+    renderQueue.Reserve(120000, 16);
     LoadModels();
     if (!MakeTarget(sceneFbo, sceneTexture, 1280, 800) || !MakeTarget(bloomFbo[0], bloomTexture[0], 640, 400) ||
         !MakeTarget(bloomFbo[1], bloomTexture[1], 640, 400))
@@ -326,6 +358,9 @@ Vec2 Renderer::MouseToScreen(int x, int y) const
 }
 void Renderer::Begin(float t)
 {
+    drawCallCount = 0;
+    drawStatistics = {};
+    renderQueue.Clear();
     time = t;
     world = true;
     drawOffset = {};
@@ -350,34 +385,38 @@ void Renderer::Texture(GLuint tex, int mode)
 {
     if (tex != currentTexture || mode != textureMode)
     {
-        Flush();
+        QueuePendingVertices();
         currentTexture = tex;
         textureMode = mode;
     }
 }
-void Renderer::Flush()
+void Renderer::QueuePendingVertices()
 {
     if (vertices.empty())
+    {
         return;
+    }
+    renderQueue.Append(vertices.data(), vertices.size(), currentTexture, textureMode,
+                       clipActive ? currentClip : ClipRect{0, 0, 1280, 800}, drawOffset);
+    vertices.clear();
+}
+void Renderer::Flush()
+{
+    QueuePendingVertices();
+    const auto& queuedVertices = renderQueue.Vertices();
+    if (queuedVertices.empty())
+    {
+        return;
+    }
     glUseProgram(program);
     glBindVertexArray(vao);
     glBindBuffer(GL_ARRAY_BUFFER, buffer);
-    glBufferData(GL_ARRAY_BUFFER, vertices.size() * sizeof(Vertex), vertices.data(), GL_STREAM_DRAW);
-    for (int i = 0; i < 4; ++i)
-        glEnableVertexAttribArray(i);
-    glVertexAttribPointer(0, 2, GL_FLOAT, GL_FALSE, sizeof(Vertex), nullptr);
-    glVertexAttribPointer(1, 2, GL_FLOAT, GL_FALSE, sizeof(Vertex), reinterpret_cast<void*>(offsetof(Vertex, u)));
-    glVertexAttribPointer(2, 4, GL_FLOAT, GL_FALSE, sizeof(Vertex), reinterpret_cast<void*>(offsetof(Vertex, r)));
-    glVertexAttribPointer(3, 1, GL_FLOAT, GL_FALSE, sizeof(Vertex),
-                          reinterpret_cast<void*>(offsetof(Vertex, material)));
-    glUniform1i(glGetUniformLocation(program, "world"), world ? 1 : 0);
-    glUniform2f(glGetUniformLocation(program, "drawOffset"), drawOffset.x, drawOffset.y);
-    glUniform1f(glGetUniformLocation(program, "time"), time);
-    glUniform1i(glGetUniformLocation(program, "textureMode"), textureMode);
-    glActiveTexture(GL_TEXTURE0);
-    glBindTexture(GL_TEXTURE_2D, currentTexture);
-    glUniform1i(glGetUniformLocation(program, "image"), 0);
-    glUniform1i(glGetUniformLocation(program, "lightCount"), static_cast<int>(lamps.size()));
+    // 패스의 모든 배치를 한 번 업로드하고 연속 범위로 그린다.
+    glBufferData(GL_ARRAY_BUFFER, queuedVertices.size() * sizeof(RenderQueue::Vertex), queuedVertices.data(),
+                 GL_STREAM_DRAW);
+    glUniform1i(uniforms.world, world ? 1 : 0);
+    glUniform1f(uniforms.time, time);
+    glUniform1i(uniforms.lightCount, static_cast<int>(lamps.size()));
     float positions[96] = {}, colors[96] = {};
     for (size_t i = 0; i < lamps.size(); ++i)
     {
@@ -393,11 +432,41 @@ void Renderer::Flush()
     }
     if (!lamps.empty())
     {
-        glUniform4fv(glGetUniformLocation(program, "lightPos"), static_cast<GLsizei>(lamps.size()), positions);
-        glUniform4fv(glGetUniformLocation(program, "lightColor"), static_cast<GLsizei>(lamps.size()), colors);
+        glUniform4fv(uniforms.lightPos, static_cast<GLsizei>(lamps.size()), positions);
+        glUniform4fv(uniforms.lightColor, static_cast<GLsizei>(lamps.size()), colors);
     }
-    glDrawArrays(GL_TRIANGLES, 0, static_cast<GLsizei>(vertices.size()));
-    vertices.clear();
+    for (const RenderQueue::Batch& batch : renderQueue.Batches())
+    {
+        ApplyClip(batch.clip);
+        for (size_t i = 0; i < RenderQueue::TextureSlots; ++i)
+        {
+            glActiveTexture(GL_TEXTURE0 + static_cast<GLenum>(i));
+            // 사용하지 않는 슬롯에서도 이전 후처리 FBO 텍스처 참조를 제거한다.
+            glBindTexture(GL_TEXTURE_2D, batch.textures[i]);
+        }
+        DrawArrays(GL_TRIANGLES, static_cast<GLint>(batch.firstVertex), static_cast<GLsizei>(batch.vertexCount));
+    }
+    glActiveTexture(GL_TEXTURE0);
+    glDisable(GL_SCISSOR_TEST);
+    renderQueue.Clear();
+}
+void Renderer::DrawArrays(GLenum mode, GLint first, GLsizei count, bool postProcess)
+{
+    glDrawArrays(mode, first, count);
+    // 월드/UI 배치와 후처리 모두 실제 OpenGL 드로우 호출 시점에 집계한다.
+    ++drawCallCount;
+    if (postProcess)
+    {
+        ++drawStatistics.postProcess;
+    }
+    else if (world)
+    {
+        ++drawStatistics.world;
+    }
+    else
+    {
+        ++drawStatistics.ui;
+    }
 }
 void Renderer::PostPass(GLuint target, int w, int h, int mode, GLuint input, GLuint bloom, float dx, float dy)
 {
@@ -412,12 +481,12 @@ void Renderer::PostPass(GLuint target, int w, int h, int mode, GLuint input, GLu
     glBindTexture(GL_TEXTURE_2D, input);
     glActiveTexture(GL_TEXTURE1);
     glBindTexture(GL_TEXTURE_2D, bloom);
-    glUniform1i(glGetUniformLocation(postProgram, "source"), 0);
-    glUniform1i(glGetUniformLocation(postProgram, "bloom"), 1);
-    glUniform1i(glGetUniformLocation(postProgram, "mode"), mode);
-    glUniform2f(glGetUniformLocation(postProgram, "direction"), dx, dy);
-    glUniform1f(glGetUniformLocation(postProgram, "time"), time);
-    glDrawArrays(GL_TRIANGLES, 0, 3);
+    glUniform1i(postUniforms.source, 0);
+    glUniform1i(postUniforms.bloom, 1);
+    glUniform1i(postUniforms.mode, mode);
+    glUniform2f(postUniforms.direction, dx, dy);
+    glUniform1f(postUniforms.time, time);
+    DrawArrays(GL_TRIANGLES, 0, 3, true);
     glActiveTexture(GL_TEXTURE0);
 }
 void Renderer::EndWorld()
@@ -559,10 +628,13 @@ void Renderer::SetClip(ClipRect rectangle)
     {
         return;
     }
-    // 배치에 쌓인 정점은 이전 클리핑 상태로 먼저 그린다.
-    Flush();
+    QueuePendingVertices();
     currentClip = rectangle;
     clipActive = true;
+}
+
+void Renderer::ApplyClip(ClipRect rectangle)
+{
     float sx = world ? 1.f : viewportW / 1280.f;
     float sy = world ? 1.f : viewportH / 800.f;
     int left = static_cast<int>(std::floor(rectangle.left * sx));
@@ -583,8 +655,7 @@ void Renderer::ResetClip()
     {
         return;
     }
-    Flush();
-    glDisable(GL_SCISSOR_TEST);
+    QueuePendingVertices();
     clipActive = false;
 }
 
@@ -594,6 +665,6 @@ void Renderer::SetDrawOffset(Vec2 offset)
     {
         return;
     }
-    Flush();
+    QueuePendingVertices();
     drawOffset = offset;
 }

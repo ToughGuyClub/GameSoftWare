@@ -17,8 +17,10 @@ void TutorialLevel::Draw(Renderer& r)
     playerActor->moving = moving;
     playerActor->recoil = shotCooldown > .15f ? -2.f : 0.f;
     playerActor->hurt = hurtTime;
-    targetActor->SetPosition(Target());
-    targetActor->SetVisible(!trainingComplete && growth.AvailablePoints() == 0);
+    Vec2 target;
+    bool hasTarget = Target(target);
+    targetActor->SetPosition(target);
+    targetActor->SetVisible(hasTarget && !trainingComplete && growth.AvailablePoints() == 0);
     minimapActor->SetVisible(showMap);
     r.Begin(worldTime);
     scene.Render(r, ScenePass::World, camera, worldTime);
@@ -30,15 +32,15 @@ void TutorialLevel::Draw(Renderer& r)
 void TutorialLevel::DrawMinimap(Renderer& r)
 {
     r.Rect(1010, 441, 244, 274, Color(.02f, .035f, .05f, .96f));
-    r.Text(1024, 463, "주변 지도", Color(.86f, .86f, .79f));
+    r.Text(1024, 463, "지도 · 목격과 소문", Color(.86f, .86f, .79f));
     r.Rect(1023, 477, 218, 218, Color(.095f, .13f, .145f));
-    r.Text(1025, 708, "청록: 나  주황: 목표  빨강: 적", Color(.7f, .76f, .74f));
+    r.Text(1025, 708, "빨강: 적 · 빈 점: 과거 정보", Color(.7f, .76f, .74f));
 }
 
 void TutorialLevel::DrawMinimapContents(Renderer& r)
 {
     const Vec2 origin(1023, 469);
-    const float scale = 3.9f;
+    const float scale = 200.f / (WorldLayout::Side - 1);
     const Color amber(.95f, .61f, .26f), cyan(.36f, .80f, .79f);
     auto point = [&](Vec2 p)
     {
@@ -52,28 +54,50 @@ void TutorialLevel::DrawMinimapContents(Renderer& r)
         {
             continue;
         }
-        if (o.kind == Kind::Pillar || o.kind == Kind::Rubble)
-            r.Rect(p.x - 2, p.y - 1, 4, 3, Color(.39f, .43f, .43f));
-        if (o.kind == Kind::Survivor)
-            r.Ellipse(p, 2.5f, 2.5f, Color(.45f, .95f, .65f));
-        if (o.kind == Kind::Medicine || o.kind == Kind::Cell)
-            r.Ellipse(p, 1.7f, 1.7f, Color(.5f, .75f, 1));
-    }
-    for (const Zombie* z : zombies)
-    {
-        if (z->hp > 0 && z->VisibleInHierarchy())
+        if (o.kind == Kind::Pillar || o.kind == Kind::Rubble || o.kind == Kind::Building)
         {
-            r.Ellipse(point(z->Position()), 2, 2, Color(.95f, .35f, .28f));
+            r.Rect(p.x - 2, p.y - 1, 4, 3, Color(.39f, .43f, .43f));
+        }
+        if (o.kind == Kind::Medicine || o.kind == Kind::Cell)
+        {
+            r.Ellipse(p, 1.7f, 1.7f, Color(.5f, .75f, 1));
         }
     }
-    Vec2 t = point(Target());
-    r.Quad(t + Vec2(0, -4), t + Vec2(4, 0), t + Vec2(0, 4), t + Vec2(-4, 0), amber);
+    const char* labels[] = {"중앙", "서부", "동부", "남부"};
+    for (int i = 0; i < VillageLayout::Count; ++i)
+    {
+        Vec2 p = point(VillageLayout::Villages()[i].center);
+        r.Rect(p.x - 4, p.y - 3, 8, 6, Color(.46f, .63f, .5f));
+        r.Text(p.x + 5, p.y - 4, labels[i], Color(.72f, .77f, .61f));
+    }
+    for (const CharacterMemory& memory : playerActor->awareness.Memories())
+    {
+        if (!memory.alive || memory.Confidence(worldTime) < .15f)
+        {
+            continue;
+        }
+        Vec2 p = point(memory.position);
+        Color color = memory.kind == CharacterKind::Zombie ? Color(.95f, .35f, .28f) : Color(.45f, .95f, .65f);
+        r.Ellipse(p, 2.5f, 2.5f, color.Shade(.45f + memory.Confidence(worldTime) * .55f));
+        if (!memory.visible)
+        {
+            r.Ellipse(p, 1.3f, 1.3f, Color(.095f, .13f, .145f));
+        }
+    }
+    Vec2 target;
+    if (Target(target))
+    {
+        Vec2 t = point(target);
+        r.Quad(t + Vec2(0, -4), t + Vec2(4, 0), t + Vec2(0, 4), t + Vec2(-4, 0), amber);
+    }
     r.Ellipse(point(PlayerPosition()), 4, 4, cyan);
     // Camera footprint uses the same inverse projection as input, so it moves with the camera.
     Vec2 corners[4];
     Vec2 screenCorners[] = {{0, 0}, {1280, 0}, {1280, 800}, {0, 800}};
     for (int i = 0; i < 4; ++i)
+    {
         corners[i] = point(camera + Isometric::UnprojectGround(screenCorners[i] - Vec2(640, 425)));
+    }
     for (int i = 0; i < 4; ++i)
     {
         Vec2 a = corners[i], b = corners[(i + 1) % 4];

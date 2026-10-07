@@ -163,6 +163,10 @@
     <ClInclude Include="Actor.h" />
     <ClInclude Include="SceneGraph.h" />
     <ClInclude Include="GameActors.h" />
+    <ClInclude Include="CharacterAwareness.h" />
+    <ClInclude Include="VillageLayout.h" />
+    <ClInclude Include="NpcBehavior.h" />
+    <ClInclude Include="RenderQueue.h" />
     <ClInclude Include="Renderer.h" />
     <ClInclude Include="Isometric.h" />
     <ClInclude Include="RendererShaders.h" />
@@ -178,6 +182,10 @@
     <ClCompile Include="SceneGraph.cpp" />
     <ClCompile Include="SceneGraphRender.cpp" />
     <ClCompile Include="GameActors.cpp" />
+    <ClCompile Include="CharacterAwareness.cpp" />
+    <ClCompile Include="TutorialContacts.cpp" />
+    <ClCompile Include="NpcBehavior.cpp" />
+    <ClCompile Include="VillageActors.cpp" />
     <ClCompile Include="TutorialScene.cpp" />
     <ClCompile Include="Renderer.cpp" />
     <ClCompile Include="TutorialLevel.cpp" />

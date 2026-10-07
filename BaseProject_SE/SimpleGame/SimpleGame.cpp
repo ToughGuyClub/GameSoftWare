@@ -16,6 +16,7 @@ but WITHOUT ANY WARRANTY.
 #include "Dependencies/freeglut.h"
 #include <algorithm>
 #include <chrono>
+#include <cstdint>
 #include <iostream>
 
 namespace
@@ -48,6 +49,10 @@ namespace
         }
         level.Draw(renderer);
         glutSwapBuffers();
+        static std::uint64_t frameNumber = 0;
+        const auto& drawStats = renderer.DrawStats();
+        std::cout << "[프레임 " << ++frameNumber << "] 드로우콜: " << renderer.DrawCallCount() << " (월드 "
+                  << drawStats.world << " / UI " << drawStats.ui << " / 후처리 " << drawStats.postProcess << ")\n";
     }
     void Resize(int width, int height)
     {

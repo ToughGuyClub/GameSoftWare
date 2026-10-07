@@ -26,7 +26,9 @@ void TutorialLevel::DrawHud(Renderer& r)
 {
     r.Rect(24, 20, 355, 172, Panel);
     r.Rect(24, 20, 3, 172, Amber);
-    r.Text(42, 50, "제1구역 · 폐허 훈련장", Pale, true);
+    int currentVillage = VillageLayout::VillageAt(PlayerPosition());
+    r.Text(42, 50, currentVillage >= 0 ? VillageLayout::Villages()[currentVillage].name : "마을 사이 · 황폐한 전장",
+           Pale, true);
     r.Text(42, 78, "레벨 " + std::to_string(growth.Level()) + "    처치 " + std::to_string(kills), Amber);
     r.Text(42, 103, "체력 " + Number(health) + " / " + Number(growth.MaxHealth()), Pale);
     r.Rect(42, 112, 317, 10, Color(.15f, .20f, .23f));
@@ -56,8 +58,8 @@ void TutorialLevel::DrawHud(Renderer& r)
            "경과 " + std::to_string(seconds / 60) + "분 " + std::to_string(seconds % 60) + "초   공세 " +
                std::to_string(wave),
            Muted);
-    r.Text(24, 218, Length(PlayerPosition()) < 4.5f ? "안전 광장 · 체력 회복 중" : "전투 지역 · 감염자 주의",
-           Length(PlayerPosition()) < 4.5f ? Cyan : Amber);
+    bool refuge = VillageLayout::IsRefuge(PlayerPosition());
+    r.Text(24, 218, refuge ? "마을 광장 · 체력 회복 중" : "마을 외곽 · 감염자 주의", refuge ? Cyan : Amber);
 
     if (noticeTime > 0)
     {
@@ -67,9 +69,10 @@ void TutorialLevel::DrawHud(Renderer& r)
     bool freeInput = !paused && !help && !statsOpen && dialogue.empty() && health > 0;
     if (freeInput)
     {
-        if (!trainingComplete && growth.AvailablePoints() == 0)
+        Vec2 targetWorld;
+        if (!trainingComplete && growth.AvailablePoints() == 0 && Target(targetWorld))
         {
-            Vec2 target = Screen(Target());
+            Vec2 target = Screen(targetWorld);
             Vec2 marker((std::max)(45.f, (std::min)(1235.f, target.x)),
                         (std::max)(230.f, (std::min)(630.f, target.y - 80)));
             r.Quad(marker + Vec2(0, -7), marker + Vec2(7, 0), marker + Vec2(0, 7), marker + Vec2(-7, 0), Amber);
@@ -80,7 +83,8 @@ void TutorialLevel::DrawHud(Renderer& r)
             float x = (std::max)(10.f, (std::min)(1070.f, p.x - 70));
             float y = (std::max)(228.f, (std::min)(630.f, p.y - 105));
             r.Rect(x, y, 174, 30, Panel);
-            r.Text(x + 12, y + 22, objects[selected]->kind == Kind::Survivor ? "E 훈련 안내" : "E 보급품 획득", Amber);
+            r.Text(x + 12, y + 22, objects[selected]->kind == Kind::Survivor ? "E 대화 / 소식" : "E 보급품 획득",
+                   Amber);
         }
         if (mouseAim)
         {
@@ -91,7 +95,8 @@ void TutorialLevel::DrawHud(Renderer& r)
         }
     }
     r.Rect(24, 746, 1230, 34, Panel);
-    r.Text(40, 769, "WASD 이동 · 마우스 조준 · 클릭 / Space 공격 · E 획득 · C 능력치 · M 지도 · H 안내 · Esc 일시정지",
+    r.Text(40, 769,
+           "WASD 이동 · 마우스 조준 · 클릭 / Space 공격 · E 대화·획득 · C 능력치 · M 지도 · H 안내 · Esc 일시정지",
            Pale);
 }
 
@@ -100,20 +105,20 @@ void TutorialLevel::DrawOverlays(Renderer& r)
     if (help)
     {
         r.Rect(280, 240, 720, 368, Panel);
-        r.Text(306, 278, "제1구역 이용 안내", Amber, true);
+        r.Text(306, 278, "마을 생활 테스트 안내", Amber, true);
         r.WrappedText(
             306, 315, 660,
-            "감염자를 처치하면 경험치 20을 얻습니다. 파란 경험치 조각은 E로 획득하며 경험치 10을 추가합니다. 회복 보급품은 체력을 최대 35 회복합니다.",
+            "네 마을에는 최고관리자·경비병·의무병·정비공·연락원이 한 명씩 있습니다. 이름 아래 행동을 확인하고 E로 대화하세요. 연락원은 마을 사이를 왕복합니다.",
             Pale);
         r.WrappedText(
             306, 390, 660,
-            "레벨업마다 포인트 3개를 얻습니다. 능력치는 자동으로 증가하지 않습니다. C 화면에서 1 공격력, 2 최대 체력, 3 이동 속도에 직접 배분하세요.",
+            "각 마을 광장에서는 체력이 회복됩니다. 의무병은 가까이 보이는 부상자를 치료합니다. 경비병은 입구를 순찰하며, 정비공은 작업대와 장치를 점검합니다.",
             Pale);
         r.WrappedText(
             306, 465, 660,
-            "능력치 화면과 안내를 열면 전투가 멈춥니다. 사망하면 R로 광장에서 재도전하며 성장치는 유지됩니다. 새 맵은 Esc 메뉴에서 N을 두 번 누릅니다.",
+            "외곽의 감염자를 처치해 경험치를 얻고 C에서 능력치를 배분하세요. 사망하면 R로 중앙 마을에서 재도전합니다. NPC와 플레이어 간 살상 전투는 다음 단계입니다.",
             Pale);
-        r.Text(306, 570, "H / Esc 닫기 · 이번 훈련 목표는 5분 이내", Muted);
+        r.Text(306, 570, "H / Esc 닫기 · M 전체 지도 · 새 맵: Esc → N 두 번", Muted);
     }
     if (statsOpen)
     {

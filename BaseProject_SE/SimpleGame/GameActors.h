@@ -1,11 +1,13 @@
 #pragma once
 #include "Actor.h"
+#include "CharacterAwareness.h"
+#include "NpcBehavior.h"
 #include <functional>
 
 class TileActor : public Actor
 {
 public:
-    TileActor(Vec2 position, bool water);
+    TileActor(Vec2 position, bool water, bool road = false);
     void Draw(Renderer& r, const ActorView& view) const override;
 
 private:
@@ -24,7 +26,10 @@ public:
         Survivor,
         Medicine,
         Cell,
-        Fire
+        Fire,
+        Building,
+        Workbench,
+        Relay
     };
     PropActor(Kind kind, Vec2 p, float w, float d, float h, Color color, bool solid);
     void Draw(Renderer& r, const ActorView& view) const override;
@@ -36,12 +41,36 @@ public:
     bool solid;
 };
 
+// 경로 지형은 공유하지만 목적지는 각 캐릭터가 기억을 바탕으로 결정한다.
+struct CharacterNavigation
+{
+    int targetCell = -1;
+    bool avoidsRefuges = false;
+    std::vector<int> distances;
+};
+
+class NpcActor : public PropActor
+{
+public:
+    NpcActor(Vec2 position, std::string displayName, NpcRole role, int village, std::vector<RoutineStop> routine,
+             Color color);
+    void Draw(Renderer& r, const ActorView& view) const override;
+    CharacterAwareness awareness;
+    CharacterNavigation navigation;
+    NpcBehavior behavior;
+    std::string displayName;
+    Vec2 facing{0, 1};
+    float stride = 0;
+    bool moving = false;
+};
+
 class PlayerActor : public Actor
 {
 public:
     PlayerActor();
     void Draw(Renderer& r, const ActorView& view) const override;
     void EmitLights(std::vector<SceneLight>& lights, const ActorView& view) const override;
+    CharacterAwareness awareness{{8, 2.2f, 90, true}};
     Vec2 facing{0, 1};
     float stride = 0, recoil = 0, hurt = 0;
     bool moving = false;
@@ -52,8 +81,13 @@ class ZombieActor : public Actor
 public:
     ZombieActor(Vec2 position, float phase, float hp);
     void Draw(Renderer& r, const ActorView& view) const override;
+    CharacterAwareness awareness{{7, 0, 12, false}};
+    CharacterNavigation navigation;
     float phase = 0, cooldown = 0, hit = 0, hp = 30, maxHp = 30;
     Vec2 facing{0, 1};
+    Vec2 home, wanderTarget;
+    float wanderTime = 0;
+    int wanderStep = 0;
 };
 
 class BoltActor : public Actor
