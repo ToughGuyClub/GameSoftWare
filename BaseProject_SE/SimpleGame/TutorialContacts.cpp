@@ -1,5 +1,6 @@
 #include "stdafx.h"
 #include "TutorialLevel.h"
+#include "GuardCombat.h"
 
 namespace
 {
@@ -54,11 +55,46 @@ void TutorialLevel::UpdateContacts(float dt)
         return;
     }
     perceptionTime = .2f;
-    contacts.Update(ContactBodies(), worldTime,
-                    [this](Vec2 a, Vec2 b)
-                    {
-                        return layout.ClearSight(a, b);
-                    });
+    // 요청도 대화 직전에 고정하여 한 번의 갱신에서 여러 마을로 연쇄 전달되지 않게 한다.
+    std::unordered_map<ActorId, VillageInteraction::Requests> outgoing;
+    for (const NpcActor* npc : npcs)
+    {
+        if (npc->ActiveInHierarchy())
+        {
+            outgoing.emplace(npc->Id(), npc->interaction.KnownRequests());
+        }
+    }
+    contacts.Update(
+        ContactBodies(), worldTime,
+        [this](Vec2 a, Vec2 b)
+        {
+            return layout.ClearSight(a, b);
+        },
+        [this, &outgoing](ActorId a, ActorId b)
+        {
+            auto* first = dynamic_cast<NpcActor*>(scene.Find(a));
+            auto* second = dynamic_cast<NpcActor*>(scene.Find(b));
+            if (!first || !second)
+            {
+                return;
+            }
+            first->interaction.Receive(outgoing.at(b), b, worldTime);
+            second->interaction.Receive(outgoing.at(a), a, worldTime);
+            if (first->interaction.Meet(second->interaction))
+            {
+                first->lastExchange =
+                    second->displayName + "와 보급 교환 · " + std::to_string(static_cast<int>(worldTime)) + "초";
+                second->lastExchange =
+                    first->displayName + "와 보급 교환 · " + std::to_string(static_cast<int>(worldTime)) + "초";
+            }
+        });
+    for (NpcActor* npc : npcs)
+    {
+        if (npc->ActiveInHierarchy())
+        {
+            npc->interaction.ObserveThreats(npc->Id(), npc->awareness, worldTime);
+        }
+    }
 }
 
 Vec2 TutorialLevel::Navigate(Vec2 from, Vec2 destination, CharacterNavigation& navigation, float speed, float dt,
@@ -146,7 +182,34 @@ void TutorialLevel::UpdateNpcs(float dt)
         bool canSeeVisitor = visitor && visitor->visible && playerActor->ActiveInHierarchy() &&
                              Length(npc->Position() - PlayerPosition()) <= npc->awareness.Profile().sightRadius &&
                              layout.ClearSight(npc->Position(), PlayerPosition());
-        npc->behavior.Decide(npc->Position(), npc->awareness, worldTime, canSeeVisitor && health < growth.MaxHealth());
+        if (npc->behavior.Role() == NpcRole::Guard && npc->interaction.Ammo() > 4)
+        {
+            // 출동 결정은 경비 자신이 받은 요청과 자기 마을에 대한 개인 기억만으로 한다.
+            bool localDanger = false;
+            for (const auto& memory : npc->awareness.Memories())
+            {
+                if (memory.kind == CharacterKind::Zombie && memory.alive && memory.Confidence(worldTime) >= .15f &&
+                    worldTime - memory.observedAt < 15 &&
+                    Length(memory.position - VillageLayout::Villages()[npc->behavior.Village()].center) < 16)
+                {
+                    localDanger = true;
+                }
+            }
+            if (!localDanger)
+            {
+                for (const auto& request : npc->interaction.KnownRequests())
+                {
+                    if (request.Valid(worldTime) &&
+                        npc->behavior.AcceptSupport(request.village, request.issuedAt, request.expiresAt, worldTime))
+                    {
+                        break;
+                    }
+                }
+            }
+        }
+        bool needsSupplies = npc->behavior.Role() == NpcRole::Guard && npc->interaction.Ammo() <= 4;
+        npc->behavior.Decide(npc->Position(), npc->awareness, worldTime, canSeeVisitor && health < growth.MaxHealth(),
+                             needsSupplies);
         Vec2 before = npc->Position();
         if (npc->behavior.WantsMove())
         {
@@ -159,6 +222,8 @@ void TutorialLevel::UpdateNpcs(float dt)
             npc->facing = Isometric::Project(npc->Position() - before);
             npc->stride += dt * 8;
         }
+        npc->interaction.Work(dt, !npc->moving && npc->behavior.Activity() == NpcActivity::Repairing);
+        UpdateGuardCombat(*npc, dt);
         if (npc->behavior.Role() == NpcRole::Medic && npc->behavior.Activity() == NpcActivity::Treating &&
             canSeeVisitor && Length(npc->Position() - PlayerPosition()) < 1.5f &&
             layout.ClearSight(npc->Position(), PlayerPosition()))
@@ -166,6 +231,45 @@ void TutorialLevel::UpdateNpcs(float dt)
             health = (std::min)(growth.MaxHealth(), health + dt * 14);
         }
     }
+}
+
+void TutorialLevel::UpdateGuardCombat(NpcActor& npc, float dt)
+{
+    npc.shotCooldown = (std::max)(0.f, npc.shotCooldown - dt);
+    npc.muzzleFlash = (std::max)(0.f, npc.muzzleFlash - dt);
+    if (npc.behavior.Role() != NpcRole::Guard || !npc.behavior.AttackTarget())
+    {
+        return;
+    }
+    const auto* memory = npc.awareness.Find(npc.behavior.AttackTarget());
+    auto* target = dynamic_cast<Zombie*>(scene.Find(npc.behavior.AttackTarget()));
+    // 마지막 인식 갱신 이후 벽 뒤로 사라지거나 사망한 상대에게는 발사하지 않는다.
+    if (!memory || !memory->visible || !target || !target->ActiveInHierarchy() || target->hp <= 0 ||
+        Length(target->Position() - npc.Position()) > GuardCombat::Range ||
+        !layout.ClearSight(npc.Position(), target->Position()))
+    {
+        return;
+    }
+    Vec2 screenDirection = Isometric::Project(target->Position() - npc.Position());
+    float length = Length(screenDirection);
+    if (length <= .01f)
+    {
+        return;
+    }
+    npc.facing = screenDirection * (1.f / length);
+    if (npc.shotCooldown > 0)
+    {
+        return;
+    }
+    Vec2 start = npc.Position() + Isometric::UnprojectGround(npc.facing * (std::min)(18.f, length * .5f));
+    if (!CanStand(start, .07f) || !layout.ClearSight(npc.Position(), start) || !npc.interaction.ConsumeRound())
+    {
+        return;
+    }
+    bolts.push_back(&scene.Create<BoltActor>(dynamicRoot, start, Isometric::UnprojectGround(npc.facing * 620.f), 1.3f,
+                                             GuardCombat::Damage, npc.Id(), 23.f));
+    npc.shotCooldown = GuardCombat::ShotInterval;
+    npc.muzzleFlash = .12f;
 }
 
 void TutorialLevel::TalkToNpc(NpcActor& npc)
@@ -195,19 +299,49 @@ void TutorialLevel::TalkToNpc(NpcActor& npc)
             "이 마을의 최고관리자입니다. 집회소와 광장을 시찰하고 주민에게 직접 보고를 받습니다. 다른 마을의 일은 연락원이나 다녀온 사람을 만나야 알 수 있습니다.");
         break;
     case NpcRole::Guard:
-        dialogue.push_back("네 입구를 순찰합니다. 위협을 목격하거나 소식을 들으면 해당 입구로 이동해 경계합니다.");
+        dialogue.push_back(
+            "직접 보이는 감염자는 사격합니다. 소문만 들었을 때는 먼저 확인하고, 탄약이 부족하면 관리자에게 돌아가 보급받습니다.");
+        dialogue.push_back("현재 탄약 " + std::to_string(npc.interaction.Ammo()) + "발, 감염자 처치 " +
+                           std::to_string(npc.defeatedMonsters) + "마리입니다.");
+        if (npc.behavior.SupportVillage() >= 0)
+        {
+            dialogue.push_back(std::string(VillageLayout::Villages()[npc.behavior.SupportVillage()].name) +
+                               "의 지원 요청을 받아 출동 중입니다. 현장을 확인한 뒤 우리 마을로 복귀합니다.");
+        }
         break;
     case NpcRole::Medic:
         dialogue.push_back("의무실과 광장을 오갑니다. 다친 상태로 가까이 오면 직접 확인하고 치료하겠습니다.");
         break;
     case NpcRole::Engineer:
-        dialogue.push_back("작업대와 중계 장치를 차례로 점검합니다. 아직 장거리 통신은 연결되지 않았습니다.");
+        dialogue.push_back(
+            "작업 중 보급 부품을 정비하고 광장에서 관리자에게 넘깁니다. 그 부품으로 경비의 탄약을 보충하거나 다른 마을과 교역합니다.");
         break;
     case NpcRole::Courier:
         dialogue.push_back(
-            std::string(VillageLayout::Villages()[(npc.behavior.Village() + 1) % VillageLayout::Count].name) +
-            "까지 왕복합니다. 만난 주민들과만 소식을 교환하므로 전달에는 시간이 걸립니다.");
+            "네 마을의 광장을 순회합니다. 관리자를 직접 만나 보급품을 교환하고, 위협 소식과 지원 요청도 만난 사람에게 전합니다.");
+        dialogue.push_back("운반 중인 보급품 " + std::to_string(npc.interaction.Cargo()) +
+                           "개, 다른 마을에 전달한 횟수 " + std::to_string(npc.interaction.Deliveries()) + "회입니다.");
         break;
+    }
+    if (npc.behavior.Role() == NpcRole::Administrator)
+    {
+        dialogue.push_back("보급 창고에는 " + std::to_string(npc.interaction.Stock()) +
+                           "개가 있습니다. 연락원에게 받은 물자 " + std::to_string(npc.interaction.ReceivedSupplies()) +
+                           "개, 보낸 물자 " + std::to_string(npc.interaction.SentSupplies()) + "개입니다.");
+    }
+    if (!npc.lastExchange.empty())
+    {
+        dialogue.push_back("최근 교류: " + npc.lastExchange);
+    }
+    for (const auto& request : npc.interaction.KnownRequests())
+    {
+        if (request.Valid(worldTime))
+        {
+            dialogue.push_back(std::string(VillageLayout::Villages()[request.village].name) +
+                               "에서 지원을 요청했다는 소식이 있습니다. " +
+                               std::to_string(static_cast<int>(worldTime - request.issuedAt)) +
+                               "초 전 요청으로, 도착할 때는 상황이 달라져 있을 수 있습니다.");
+        }
     }
     const auto* administrator = npc.awareness.Find(villageAdministrators[npc.behavior.Village()]);
     if (administrator && administrator->alive && administrator->Confidence(worldTime) >= .15f)

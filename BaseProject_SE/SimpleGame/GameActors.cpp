@@ -178,7 +178,7 @@ NpcActor::NpcActor(Vec2 position, std::string displayName, NpcRole role, int vil
                                                                                   : role == NpcRole::Courier ? 7.f
                                                                                                              : 6.f,
                                                                                   2.2f, 90, true}),
-      behavior(role, village, std::move(routine)), displayName(std::move(displayName))
+      behavior(role, village, std::move(routine)), interaction(role, village), displayName(std::move(displayName))
 {
     SetBounds({-72, -125, 150, 55});
 }
@@ -197,6 +197,10 @@ void NpcActor::Draw(Renderer& r, const ActorView& view) const
     {
         Vec2 aim = Length(facing) > .01f ? facing * (1.f / Length(facing)) : Vec2(1, 0);
         r.Line(p + Vec2(0, -23), p + Vec2(0, -23) + aim * 23, 4, Color(.15f, .18f, .2f));
+        if (muzzleFlash > 0)
+        {
+            r.Glow(p + Vec2(0, -23) + aim * 23, 16, Color(.2f, .9f, 1, muzzleFlash * 8), 3);
+        }
     }
     else if (behavior.Role() == NpcRole::Medic)
     {
@@ -212,13 +216,22 @@ void NpcActor::Draw(Renderer& r, const ActorView& view) const
     {
         r.Rect(p.x + 7, p.y - 27, 8, 13, Color(.18f, .26f, .27f));
         r.Line(p + Vec2(13, -26), p + Vec2(15, -46), 1, Cyan);
+        if (interaction.Cargo() > 0)
+        {
+            r.Rect(p.x - 14, p.y - 23, 10, 12, Amber);
+        }
     }
     auto activity = behavior.Activity();
     Color status = activity == NpcActivity::Retreating                                       ? Color(1, .4f, .25f)
                    : activity == NpcActivity::Defending || activity == NpcActivity::Cautious ? Amber
                                                                                              : Cyan;
     r.Text(view.origin.x - 35, view.origin.y - 87, displayName + " · " + behavior.RoleName(), Pale);
-    r.Text(view.origin.x - 26, view.origin.y - 66, behavior.ActivityName(), status);
+    std::string label = behavior.ActivityName();
+    if (behavior.Role() == NpcRole::Guard)
+    {
+        label += " · 탄 " + std::to_string(interaction.Ammo());
+    }
+    r.Text(view.origin.x - 26, view.origin.y - 66, label, status);
 }
 
 PlayerActor::PlayerActor() : Actor("Player")
@@ -256,8 +269,8 @@ void ZombieActor::Draw(Renderer& r, const ActorView& view) const
         r.Rect(s.x - 15, s.y - 70, 30 * hp / maxHp, 3, Color(.82f, .34f, .24f));
     }
 }
-BoltActor::BoltActor(Vec2 p, Vec2 velocity, float life, float damage)
-    : Actor("Plasma bolt"), velocity(velocity), life(life), damage(damage)
+BoltActor::BoltActor(Vec2 p, Vec2 velocity, float life, float damage, ActorId owner, float visualHeight)
+    : Actor("Plasma bolt"), velocity(velocity), life(life), damage(damage), owner(owner), visualHeight(visualHeight)
 {
     SetPosition(p);
     SetLayer(50);
@@ -265,14 +278,14 @@ BoltActor::BoltActor(Vec2 p, Vec2 velocity, float life, float damage)
 }
 void BoltActor::Draw(Renderer& r, const ActorView& view) const
 {
-    Vec2 p = view.origin + Vec2(0, -42), trail = Isometric::Project(velocity) * .025f;
+    Vec2 p = view.origin + Vec2(0, -visualHeight), trail = Isometric::Project(velocity) * .025f;
     r.Glow(p, 22, Color(.1f, .6f, 1, .75f), 3);
     r.Line(p - trail, p, 5, Color(.3f, 1.5f, 2.4f));
     r.Ellipse(p, 4, 3, Color(1.8f, 2.7f, 3));
 }
 void BoltActor::EmitLights(std::vector<SceneLight>& lights, const ActorView& view) const
 {
-    lights.push_back({view.origin + Vec2(0, -42), Color(.18f, .7f, 1), 110, 2, false});
+    lights.push_back({view.origin + Vec2(0, -visualHeight), Color(.18f, .7f, 1), 110, 2, false});
 }
 BurstActor::BurstActor(Vec2 p, float seed) : Actor("Plasma burst"), seed(seed)
 {

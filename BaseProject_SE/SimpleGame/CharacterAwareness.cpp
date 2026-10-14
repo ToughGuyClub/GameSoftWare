@@ -200,7 +200,8 @@ bool ContactSystem::Converse(const ContactBody& a, const ContactBody& b, float n
     return true;
 }
 
-void ContactSystem::Update(const std::vector<ContactBody>& bodies, float now, const SightTest& clearSight)
+void ContactSystem::Update(const std::vector<ContactBody>& bodies, float now, const SightTest& clearSight,
+                           const Conversation& onConversation)
 {
     std::unordered_map<std::uint64_t, std::vector<size_t>> cells;
     for (size_t i = 0; i < bodies.size(); ++i)
@@ -285,6 +286,10 @@ void ContactSystem::Update(const std::vector<ContactBody>& bodies, float now, co
     {
         Deliver(outgoing[pair.first], bodies[pair.first], bodies[pair.second], now);
         Deliver(outgoing[pair.second], bodies[pair.second], bodies[pair.first], now);
+        if (onConversation)
+        {
+            onConversation(bodies[pair.first].id, bodies[pair.second].id);
+        }
     }
 }
 

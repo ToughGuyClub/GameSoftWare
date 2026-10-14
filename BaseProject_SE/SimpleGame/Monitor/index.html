@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ko">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="dark">
+    <title>폐허 마을 · 월드 관측소</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="/monitor.css">
+    <script src="/monitor.js" defer></script>
+</head>
+<body>
+    <header class="topbar">
+        <div class="brand"><span class="brand-mark" aria-hidden="true">◈</span><div><span class="eyebrow">폐허 구역 / 로컬 관측소</span><h1>월드 관측소</h1></div></div>
+        <div class="toolbar"><span id="connection" class="badge" role="status">연결 대기</span><button id="download" disabled>JSON 저장 ↗</button><button id="popout">새 창으로 ↗</button></div>
+    </header>
+    <main>
+        <section class="intro">
+            <div><span class="eyebrow">월드 현황</span><h2 id="world-name">폐허의 일상을 관찰합니다.</h2><p id="world-meta">게임을 실행하면 이 PC의 월드 상태를 받아옵니다.</p></div>
+            <div class="runtime"><strong id="simulation">데이터 대기 중</strong><span id="received">아직 받은 메시지가 없습니다.</span></div>
+        </section>
+        <p id="message" class="notice" role="status">게임에서 F8로 열기 · F9로 백그라운드 진행 전환 · Esc로 게임 일시정지</p>
+        <section class="metrics" aria-label="전체 월드 현황">
+            <article><span>활성 마을</span><strong id="total-villages">—</strong><small>관리자가 활동하는 마을 / 전체</small></article>
+            <article><span>NPC</span><strong id="total-npcs">—</strong><small id="npc-sub">소속 주민과 여행 중인 연락원</small></article>
+            <article><span>살아 있는 몹</span><strong id="total-monsters">—</strong><small id="monster-sub">비활성·사망 개체 제외</small></article>
+            <article><span>프레임 / 드로우콜</span><strong id="performance">—</strong><small id="performance-sub">FPS · 프레임당 호출</small></article>
+        </section>
+        <section class="overview">
+            <article class="panel map-panel">
+                <div class="section-heading"><div><span class="eyebrow">실시간 위치</span><h3>월드 배치</h3></div><span id="map-caption" class="subtle">월드 타일 좌표</span></div>
+                <div class="map-wrap"><canvas id="map" aria-label="마을, NPC, 몬스터와 플레이어 위치를 보여주는 월드 지도"></canvas><span class="map-tag">관찰자 시점 · 실제 위치</span></div>
+                <div class="legend"><span class="player-dot">플레이어</span><span class="npc-dot">NPC</span><span class="monster-dot">몹</span><span class="village-dot">마을 영역</span><label><input type="checkbox" id="show-monsters" checked> 몹 표시</label></div>
+                <p class="footnote">NPC 선택 시 시야 반경과 목적지를 표시합니다. 지형·차폐는 생략한 배치도이며, NPC가 아는 정보는 아래 기억 목록에서 확인합니다.</p>
+            </article>
+            <article class="panel villages-panel">
+                <div class="section-heading"><div><span class="eyebrow">정착지</span><h3>마을별 상태</h3></div><span class="subtle">위치 기반 집계</span></div>
+                <div id="villages" class="villages"><p class="empty">마을 정보를 기다리고 있습니다.</p></div>
+                <p class="footnote">주변 몹: 중심 반경 16타일(내부 포함). 마을 간 중복될 수 있습니다. 경계 주민은 각자 인식한 상황에 반응 중인 주민입니다.</p>
+            </article>
+        </section>
+        <section class="panel roster-panel">
+            <div class="section-heading"><div><span class="eyebrow">개별 캐릭터</span><h3>NPC 상태 <span id="filtered-count" class="subtle"></span></h3></div><div class="filters"><label class="sr-only" for="village-filter">소속 마을</label><select id="village-filter"><option value="">모든 소속 마을</option></select><label class="sr-only" for="search">NPC 검색</label><input id="search" type="search" placeholder="이름 · 역할 · 행동 검색" autocomplete="off"></div></div>
+            <div class="table-scroll"><table><thead><tr><th>이름 / 역할</th><th>소속 마을</th><th>현재 위치</th><th>행동</th><th>좌표 → 목적지</th><th>인식</th></tr></thead><tbody id="npc-rows"><tr><td colspan="6" class="empty">수신된 NPC가 없습니다.</td></tr></tbody></table></div>
+        </section>
+        <section class="details-grid">
+            <article class="panel">
+                <div class="section-heading"><div><span class="eyebrow">캐릭터의 지식</span><h3 id="selected-name">NPC를 선택하세요</h3></div><span class="badge muted">개별 기억</span></div>
+                <p id="selected-description" class="subtle">이름을 누르면 그 NPC가 직접 보거나 전해 들은 정보가 표시됩니다.</p>
+                <div id="memories" class="memory-list"><p class="empty">선택한 NPC가 없습니다.</p></div>
+                <p class="footnote">기억의 좌표는 관측 당시 위치입니다. NPC 체력·상호 살상은 아직 구현되지 않아 체력 수치를 제공하지 않습니다.</p>
+            </article>
+            <article class="panel">
+                <div class="section-heading"><div><span class="eyebrow">관측 기록</span><h3>최근 변화</h3></div><span class="subtle">이 창에서 관측 · 최대 60건</span></div>
+                <ol id="events" class="event-list"><li class="empty">상태 변화가 기록됩니다.</li></ol>
+                <p class="footnote">0.5초 간격 스냅샷을 비교한 기록으로, 갱신 사이에 발생한 모든 게임 이벤트를 보장하지는 않습니다.</p>
+            </article>
+        </section>
+        <footer><span id="identity">world.snapshot / v1</span><span>로컬 읽기 전용 · NPC 판단에 관측 데이터를 전달하지 않음</span></footer>
+    </main>
+</body>
+</html>

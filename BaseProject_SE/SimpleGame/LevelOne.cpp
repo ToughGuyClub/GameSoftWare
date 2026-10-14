@@ -548,7 +548,8 @@ void TutorialLevel::Shoot()
             return;
         }
     }
-    bolts.push_back(&scene.Create<BoltActor>(dynamicRoot, start, worldDirection * 570.f, 1.45f, growth.Damage()));
+    bolts.push_back(&scene.Create<BoltActor>(dynamicRoot, start, worldDirection * 570.f, 1.45f, growth.Damage(),
+                                             playerActor->Id()));
     shotCooldown = .23f;
 }
 
@@ -660,18 +661,30 @@ void TutorialLevel::UpdateCombat(float dt)
                 }
                 z.hp = (std::max)(0.f, z.hp - bolt.damage);
                 z.hit = .2f;
+                if (bolt.owner == playerActor->Id())
+                {
+                    z.lastPlayerHit = worldTime;
+                }
                 if (z.hp <= 0)
                 {
                     ReportDefeat(z);
-                    ++kills;
-                    AddExperience(20);
-                    bool medicine = kills % 3 == 0;
-                    if (objects.size() < static_cast<size_t>(WorldLayout::Count + 512))
+                    if (auto* guard = dynamic_cast<NpcActor*>(scene.Find(bolt.owner)))
                     {
-                        objects.push_back(&scene.Create<PropActor>(
-                            dynamicRoot, medicine ? Kind::Medicine : Kind::Cell, z.Position(), medicine ? .65f : .5f,
-                            .5f, medicine ? 19.f : 15.f, medicine ? Color(.45f, .48f, .36f) : Color(.25f, .48f, .60f),
-                            false));
+                        ++guard->defeatedMonsters;
+                    }
+                    // 경비의 독자 처치는 플레이어 성장에 합산하지 않는다. 최근에 직접 맞힌 적은 협공으로 인정한다.
+                    if (bolt.owner == playerActor->Id() || worldTime - z.lastPlayerHit <= 8)
+                    {
+                        ++kills;
+                        AddExperience(20);
+                        bool medicine = kills % 3 == 0;
+                        if (objects.size() < static_cast<size_t>(WorldLayout::Count + 512))
+                        {
+                            objects.push_back(&scene.Create<PropActor>(
+                                dynamicRoot, medicine ? Kind::Medicine : Kind::Cell, z.Position(),
+                                medicine ? .65f : .5f, .5f, medicine ? 19.f : 15.f,
+                                medicine ? Color(.45f, .48f, .36f) : Color(.25f, .48f, .60f), false));
+                        }
                     }
                 }
                 SpawnBurst(z.Position());

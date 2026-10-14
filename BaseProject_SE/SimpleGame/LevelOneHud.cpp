@@ -119,6 +119,7 @@ void TutorialLevel::DrawOverlays(Renderer& r)
             "외곽의 감염자를 처치해 경험치를 얻고 C에서 능력치를 배분하세요. 사망하면 R로 중앙 마을에서 재도전합니다. NPC와 플레이어 간 살상 전투는 다음 단계입니다.",
             Pale);
         r.Text(306, 570, "H / Esc 닫기 · M 전체 지도 · 새 맵: Esc → N 두 번", Muted);
+        r.Text(306, 600, "F8 브라우저 모니터 · F9 백그라운드 진행 켜기/끄기", Muted);
     }
     if (statsOpen)
     {

@@ -13,6 +13,7 @@ but WITHOUT ANY WARRANTY.
 #endif
 #include <windows.h>
 #include "TutorialLevel.h"
+#include "MonitorServer.h"
 #include "Dependencies/freeglut.h"
 #include <algorithm>
 #include <chrono>
@@ -23,6 +24,10 @@ namespace
 {
     Renderer renderer;
     TutorialLevel level;
+    MonitorServer monitor;
+    Monitoring::Frame monitorFrame;
+    bool backgroundSimulation = false;
+    std::uint64_t monitorSequence = 0;
     int previousTime = 0;
     bool closing = false;
     HWND gameWindow = nullptr;
@@ -43,6 +48,8 @@ namespace
             if (sampleSeconds >= .5)
             {
                 level.SetFrameTiming(sampleFrames / sampleSeconds, sampleSeconds * 1000 / sampleFrames);
+                monitorFrame.fps = sampleFrames / sampleSeconds;
+                monitorFrame.milliseconds = sampleSeconds * 1000 / sampleFrames;
                 sampleSeconds = 0;
                 sampleFrames = 0;
             }
@@ -51,6 +58,10 @@ namespace
         glutSwapBuffers();
         static std::uint64_t frameNumber = 0;
         const auto& drawStats = renderer.DrawStats();
+        monitorFrame.drawCalls = renderer.DrawCallCount();
+        monitorFrame.worldDrawCalls = drawStats.world;
+        monitorFrame.uiDrawCalls = drawStats.ui;
+        monitorFrame.postDrawCalls = drawStats.postProcess;
         std::cout << "[프레임 " << ++frameNumber << "] 드로우콜: " << renderer.DrawCallCount() << " (월드 "
                   << drawStats.world << " / UI " << drawStats.ui << " / 후처리 " << drawStats.postProcess << ")\n";
     }
@@ -66,6 +77,38 @@ namespace
     {
         level.KeyUp(key);
     }
+    void SpecialKey(int key, int, int)
+    {
+        if (key == GLUT_KEY_F8 && !monitor.OpenBrowser())
+        {
+            std::cerr << "모니터 창을 열지 못했습니다. 시작 로그의 로컬 주소와 Monitor 폴더를 확인하세요.\n";
+        }
+        if (key == GLUT_KEY_F9)
+        {
+            backgroundSimulation = !backgroundSimulation;
+            level.ClearInput();
+            std::cout << "백그라운드 진행: " << (backgroundSimulation ? "켜짐" : "꺼짐") << '\n';
+        }
+    }
+    void PublishMonitor()
+    {
+        if (!monitor.Running())
+        {
+            return;
+        }
+        auto snapshot = level.CaptureMonitorSnapshot();
+        snapshot.instanceId = monitor.InstanceId();
+        snapshot.sequence = ++monitorSequence;
+        snapshot.capturedAtUnixMs = static_cast<std::uint64_t>(
+            std::chrono::duration_cast<std::chrono::milliseconds>(std::chrono::system_clock::now().time_since_epoch())
+                .count());
+        snapshot.frame = monitorFrame;
+        if (snapshot.simulationState == "running" && !monitorFrame.focused && !backgroundSimulation)
+        {
+            snapshot.simulationState = "unfocused";
+        }
+        monitor.Publish(Monitoring::Serialize(snapshot));
+    }
     void MouseMove(int x, int y)
     {
         level.MouseMove(renderer.MouseToScreen(x, y));
@@ -79,6 +122,7 @@ namespace
     void Close()
     {
         closing = true;
+        monitor.Stop();
         renderer.Shutdown();
     }
     void Tick(int)
@@ -88,10 +132,23 @@ namespace
         const int now = glutGet(GLUT_ELAPSED_TIME);
         const float dt = (std::min)((now - previousTime) / 1000.0f, 0.05f);
         previousTime = now;
-        if (!gameWindow || GetForegroundWindow() == gameWindow)
-            level.Update(dt);
-        else
+        monitorFrame.focused = !gameWindow || GetForegroundWindow() == gameWindow;
+        monitorFrame.backgroundSimulation = backgroundSimulation;
+        if (!monitorFrame.focused)
+        {
             level.ClearInput();
+        }
+        if (monitorFrame.focused || backgroundSimulation)
+        {
+            level.Update(dt);
+        }
+        static auto nextSnapshot = std::chrono::steady_clock::now();
+        const auto monitorNow = std::chrono::steady_clock::now();
+        if (monitorNow >= nextSnapshot)
+        {
+            PublishMonitor();
+            nextSnapshot = monitorNow + std::chrono::milliseconds(500);
+        }
         glutPostRedisplay();
         glutTimerFunc(16, Tick, 0);
     }
@@ -120,11 +177,14 @@ int main(int argc, char** argv)
     if (!renderer.Initialize())
         return 1;
     level.Prepare(renderer);
+    monitor.Start();
+    PublishMonitor();
     glutIgnoreKeyRepeat(1);
     glutDisplayFunc(RenderScene);
     glutReshapeFunc(Resize);
     glutKeyboardFunc(KeyDown);
     glutKeyboardUpFunc(KeyUp);
+    glutSpecialFunc(SpecialKey);
     glutPassiveMotionFunc(MouseMove);
     glutMotionFunc(MouseMove);
     glutMouseFunc(MouseButton);
@@ -132,5 +192,6 @@ int main(int argc, char** argv)
     previousTime = glutGet(GLUT_ELAPSED_TIME);
     glutTimerFunc(16, Tick, 0);
     glutMainLoop();
+    monitor.Stop();
     return 0;
 }

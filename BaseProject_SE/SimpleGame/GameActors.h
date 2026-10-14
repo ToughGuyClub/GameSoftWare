@@ -2,6 +2,7 @@
 #include "Actor.h"
 #include "CharacterAwareness.h"
 #include "NpcBehavior.h"
+#include "VillageInteraction.h"
 #include <functional>
 
 class TileActor : public Actor
@@ -58,9 +59,13 @@ public:
     CharacterAwareness awareness;
     CharacterNavigation navigation;
     NpcBehavior behavior;
+    VillageInteraction interaction;
     std::string displayName;
     Vec2 facing{0, 1};
     float stride = 0;
+    float shotCooldown = 0, muzzleFlash = 0;
+    int defeatedMonsters = 0;
+    std::string lastExchange;
     bool moving = false;
 };
 
@@ -87,17 +92,20 @@ public:
     Vec2 facing{0, 1};
     Vec2 home, wanderTarget;
     float wanderTime = 0;
+    float lastPlayerHit = -1000;
     int wanderStep = 0;
 };
 
 class BoltActor : public Actor
 {
 public:
-    BoltActor(Vec2 position, Vec2 velocity, float life, float damage);
+    BoltActor(Vec2 position, Vec2 velocity, float life, float damage, ActorId owner = 0, float visualHeight = 42);
     void Draw(Renderer& r, const ActorView& view) const override;
     void EmitLights(std::vector<SceneLight>& lights, const ActorView& view) const override;
     Vec2 velocity;
     float life, damage;
+    ActorId owner;
+    float visualHeight;
 };
 
 class BurstActor : public Actor

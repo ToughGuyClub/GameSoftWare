@@ -1,5 +1,6 @@
 #pragma once
 #include "CharacterAwareness.h"
+#include "VillageLayout.h"
 
 enum class NpcRole
 {
@@ -22,7 +23,11 @@ enum class NpcActivity
     Greeting,
     Cautious,
     Retreating,
-    Defending
+    Defending,
+    Attacking,
+    Resupplying,
+    Supporting,
+    Returning
 };
 
 struct RoutineStop
@@ -39,7 +44,11 @@ class NpcBehavior
 {
 public:
     NpcBehavior(NpcRole role, int village, std::vector<RoutineStop> routine);
-    void Decide(Vec2 position, const CharacterAwareness& awareness, float now, bool visitorNeedsCare = false);
+    void Decide(Vec2 position, const CharacterAwareness& awareness, float now, bool visitorNeedsCare = false,
+                bool needsSupplies = false);
+    bool AcceptSupport(int destinationVillage, float issuedAt, float expiresAt, float now);
+    int SupportVillage() const;
+    ActorId AttackTarget() const;
     const char* RoleName() const;
     const char* ActivityName() const;
     NpcRole Role() const;
@@ -56,7 +65,13 @@ private:
     std::vector<RoutineStop> routine;
     size_t stop = 0;
     float waitUntil = 0;
+    float greetingUntil = 0, nextGreeting = 0;
     bool arrived = false, wantsMove = false;
     Vec2 destination;
     NpcActivity activity = NpcActivity::Moving;
+    ActorId attackTarget = 0;
+    int supportVillage = -1;
+    float supportUntil = 0, supportStayUntil = 0;
+    bool returningHome = false;
+    std::array<float, VillageLayout::Count> acceptedRequests{};
 };

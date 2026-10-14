@@ -53,6 +53,19 @@ namespace
                 {
                     Require(VillageLayout::VillageAt(routine[1].position) != village,
                             "Couriers actually visit another village");
+                    bool visits[VillageLayout::Count]{};
+                    for (const auto& stop : routine)
+                    {
+                        int destination = VillageLayout::VillageAt(stop.position);
+                        if (destination >= 0)
+                        {
+                            visits[destination] = true;
+                        }
+                    }
+                    for (bool visited : visits)
+                    {
+                        Require(visited, "Every courier has an actual stop in all four villages");
+                    }
                 }
                 NpcBehavior behavior(role, village, routine);
                 CharacterAwareness memory;

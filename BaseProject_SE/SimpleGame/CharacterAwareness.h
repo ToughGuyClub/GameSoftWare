@@ -64,8 +64,10 @@ class ContactSystem
 {
 public:
     using SightTest = std::function<bool(Vec2, Vec2)>;
+    using Conversation = std::function<void(ActorId, ActorId)>;
     void Reset();
-    void Update(const std::vector<ContactBody>& bodies, float now, const SightTest& clearSight);
+    void Update(const std::vector<ContactBody>& bodies, float now, const SightTest& clearSight,
+                const Conversation& onConversation = {});
     bool Converse(const ContactBody& a, const ContactBody& b, float now, const SightTest& clearSight) const;
     void WitnessDefeat(const ContactBody& victim, const std::vector<ContactBody>& witnesses, float now,
                        const SightTest& clearSight) const;

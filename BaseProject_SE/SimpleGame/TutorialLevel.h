@@ -4,6 +4,7 @@
 #include "WorldLayout.h"
 #include "GameActors.h"
 #include "SceneGraph.h"
+#include "MonitorSnapshot.h"
 #include <array>
 
 class TutorialLevel
@@ -19,6 +20,7 @@ public:
     void MouseMove(Vec2 point);
     void MouseButton(bool down);
     void ClearInput();
+    Monitoring::Snapshot CaptureMonitorSnapshot() const;
 
 private:
     using Kind = PropActor::Kind;
@@ -39,6 +41,7 @@ private:
     WorldLayout layout;
     PlayerProgress growth;
     ContactSystem contacts;
+    std::uint64_t monitorWorldRevision = 0;
     std::vector<Object*> objects;
     std::vector<NpcActor*> npcs;
     std::vector<Zombie*> zombies;
@@ -74,6 +77,7 @@ private:
     std::vector<ContactBody> ContactBodies() const;
     void UpdateContacts(float dt);
     void UpdateNpcs(float dt);
+    void UpdateGuardCombat(NpcActor& npc, float dt);
     Vec2 Navigate(Vec2 from, Vec2 destination, CharacterNavigation& navigation, float speed, float dt,
                   bool avoidRefuges = false) const;
     void TalkToNpc(NpcActor& npc);

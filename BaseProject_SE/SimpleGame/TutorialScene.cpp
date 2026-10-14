@@ -3,6 +3,7 @@
 
 void TutorialLevel::Reset(bool freshMap)
 {
+    ++monitorWorldRevision;
     objects.clear();
     npcs.clear();
     zombies.clear();
