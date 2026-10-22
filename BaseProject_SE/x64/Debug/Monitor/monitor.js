@@ -89,6 +89,19 @@ const MonitorModel = (() =>
         {
             events.push(`살아 있는 몹 ${previous.monsters.length} → ${next.monsters.length}`);
         }
+        for (const npc of next.npcs)
+        {
+            const old = oldNpcs.get(npc.id);
+            if (old && (npc.deliveries || 0) > (old.deliveries || 0))
+            {
+                events.push(`${npc.name} · 마을 간 보급품 전달 완료`);
+            }
+            if (old && npc.supportVillageId && old.supportVillageId !== npc.supportVillageId)
+            {
+                const village = next.villages.find(v => v.id === npc.supportVillageId);
+                events.push(`${npc.name} · ${village?.name || npc.supportVillageId} 지원 요청 수락`);
+            }
+        }
         return events;
     }
 
@@ -177,8 +190,12 @@ if (typeof document !== "undefined")
                 const status = villageStates[village.status] || [village.status, "muted"];
                 title.append(node("h4", village.name), badge(...status));
                 card.append(title, node("p", `최고관리자 ${village.administrator.name || "없음"} · ${!village.administrator.active ? "비활성" : village.administrator.present ? "마을 체류" : "외출"}`, "village-admin"));
+                if (village.mood)
+                {
+                    card.append(node("p", `마을 분위기 ${village.mood.label} · ${number(village.mood.score)} / 100`, "village-admin"));
+                }
                 const counts = node("div", undefined, "village-counts");
-                for (const [label, value] of [["소속", village.residents], ["체류", village.present], ["방문", village.visitors], ["외출", village.away], ["비활성", village.inactive], ["내부 몹", village.monstersInside], ["주변 몹", village.monstersNearby], ["경계 주민", village.alertedResidents]])
+                for (const [label, value] of [["소속", village.residents], ["체류", village.present], ["방문", village.visitors], ["외출", village.away], ["비활성", village.inactive], ["내부 몹", village.monstersInside], ["주변 몹", village.monstersNearby], ["경계 주민", village.alertedResidents], ["보급품", village.supplies], ["수입", village.receivedSupplies], ["수출", village.sentSupplies], ["지원 배정", village.supportingGuards]])
                 {
                     const pair = node("span", label);
                     pair.append(node("b", number(value)));
@@ -222,8 +239,10 @@ if (typeof document !== "undefined")
                 button.setAttribute("aria-pressed", String(selectedId === npc.id));
                 nameCell.append(button, node("small", npc.roleLabel));
                 const activity = node("td");
-                const warning = ["cautious", "retreating", "defending"].includes(npc.activity);
+                const warning = ["cautious", "retreating", "defending", "attacking"].includes(npc.activity);
                 activity.append(badge(npc.active ? npc.activityLabel : "비활성", !npc.active ? "muted" : warning ? "warn" : ""));
+                if (npc.role === "guard") activity.append(node("small", `탄약 ${number(npc.ammunition)} · 처치 ${number(npc.defeatedMonsters)}`));
+                if (npc.role === "courier") activity.append(node("small", `보급품 ${number(npc.cargo)} · 배송 ${number(npc.deliveries)}회`));
                 const position = node("td", coords(npc.position), "coordinate");
                 position.append(node("small", `→ ${coords(npc.destination)} · ${npc.moving ? "이동" : "정지"}`));
                 const awareness = node("td", `시야 ${npc.visibleCharacters} · 위협 기억 ${npc.knownThreats}`);
@@ -258,6 +277,9 @@ if (typeof document !== "undefined")
             }
             $("selected-name").textContent = `${npc.name} · ${npc.roleLabel}`;
             $("selected-description").textContent = `시야 ${npc.sightRadius}타일 · ${npc.activityLabel} · Actor ${npc.id}`;
+            if (npc.supportVillageId) $("selected-description").textContent += ` · ${villageName(npc.supportVillageId)} 지원`;
+            $("selected-description").textContent += ` · 유효 지원 요청 ${number(npc.helpRequests || 0)}건`;
+            if (npc.lastExchange) $("selected-description").textContent += ` · ${npc.lastExchange}`;
             const fragment = document.createDocumentFragment();
             for (const memory of [...npc.memories].sort((a, b) => Number(b.visible) - Number(a.visible) || a.ageSeconds - b.ageSeconds))
             {

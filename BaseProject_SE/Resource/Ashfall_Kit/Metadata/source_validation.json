@@ -1,0 +1,135 @@
+{
+  "source_meshes": 148,
+  "skinned_meshes": 80,
+  "errors": [],
+  "warnings": [
+    "Runtime engine import, animation controller and performance are not tested.",
+    "Armor and organic segments use rigid one-bone weights with overlapping joints.",
+    "No facial blendshapes, finger articulation, cloth simulation or physics colliders."
+  ],
+  "loops": [
+    {
+      "rig": "SK_Human_A",
+      "clip": "Idle",
+      "max_matrix_difference": 0.0
+    },
+    {
+      "rig": "SK_Human_A",
+      "clip": "Walk",
+      "max_matrix_difference": 0.0
+    },
+    {
+      "rig": "SK_Human_A",
+      "clip": "Run",
+      "max_matrix_difference": 0.0
+    },
+    {
+      "rig": "SK_Human_A",
+      "clip": "Jump_Loop",
+      "max_matrix_difference": 0.0
+    },
+    {
+      "rig": "SK_Minoris_Razorling",
+      "clip": "Idle",
+      "max_matrix_difference": 0.0
+    },
+    {
+      "rig": "SK_Minoris_Razorling",
+      "clip": "Walk",
+      "max_matrix_difference": 0.0
+    },
+    {
+      "rig": "SK_Minoris_Razorling",
+      "clip": "Run",
+      "max_matrix_difference": 0.0
+    },
+    {
+      "rig": "SK_Minoris_Razorling",
+      "clip": "Jump_Loop",
+      "max_matrix_difference": 0.0
+    },
+    {
+      "rig": "SK_Minoris_Spitter",
+      "clip": "Idle",
+      "max_matrix_difference": 0.0
+    },
+    {
+      "rig": "SK_Minoris_Spitter",
+      "clip": "Walk",
+      "max_matrix_difference": 0.0
+    },
+    {
+      "rig": "SK_Minoris_Spitter",
+      "clip": "Run",
+      "max_matrix_difference": 0.0
+    },
+    {
+      "rig": "SK_Minoris_Spitter",
+      "clip": "Jump_Loop",
+      "max_matrix_difference": 0.0
+    },
+    {
+      "rig": "SK_Majoris_Broodguard",
+      "clip": "Idle",
+      "max_matrix_difference": 0.0
+    },
+    {
+      "rig": "SK_Majoris_Broodguard",
+      "clip": "Walk",
+      "max_matrix_difference": 0.0
+    },
+    {
+      "rig": "SK_Majoris_Broodguard",
+      "clip": "Run",
+      "max_matrix_difference": 0.0
+    },
+    {
+      "rig": "SK_Majoris_Broodguard",
+      "clip": "Jump_Loop",
+      "max_matrix_difference": 0.0
+    },
+    {
+      "rig": "SK_Extremis_Veilreaper",
+      "clip": "Idle",
+      "max_matrix_difference": 0.0
+    },
+    {
+      "rig": "SK_Extremis_Veilreaper",
+      "clip": "Walk",
+      "max_matrix_difference": 0.0
+    },
+    {
+      "rig": "SK_Extremis_Veilreaper",
+      "clip": "Run",
+      "max_matrix_difference": 0.0
+    },
+    {
+      "rig": "SK_Extremis_Veilreaper",
+      "clip": "Jump_Loop",
+      "max_matrix_difference": 0.0
+    },
+    {
+      "rig": "SK_Terminus_Siegeborn",
+      "clip": "Idle",
+      "max_matrix_difference": 0.0
+    },
+    {
+      "rig": "SK_Terminus_Siegeborn",
+      "clip": "Walk",
+      "max_matrix_difference": 0.0
+    },
+    {
+      "rig": "SK_Terminus_Siegeborn",
+      "clip": "Run",
+      "max_matrix_difference": 0.0
+    },
+    {
+      "rig": "SK_Terminus_Siegeborn",
+      "clip": "Jump_Loop",
+      "max_matrix_difference": 0.0
+    }
+  ],
+  "fbx_assets": 152,
+  "animation_clips": 92,
+  "max_human_lod0_triangles": 4964
+}

@@ -2,6 +2,7 @@
 #include "NpcBehavior.h"
 #include "WorldLayout.h"
 #include "RuntimeCache.h"
+#include <algorithm>
 #include <iostream>
 #include <stdexcept>
 
@@ -35,8 +36,10 @@ namespace
         {
             for (int index = 0; index < VillageLayout::ResidentsPerVillage; ++index)
             {
-                NpcRole role = static_cast<NpcRole>(index);
+                NpcRole role = index == 0 ? NpcRole::Administrator : static_cast<NpcRole>(1 + (index - 1) % 4);
                 auto routine = MakeVillageRoutine(role, village);
+                const int cohort = index == 0 ? 0 : (index - 1) / 4;
+                std::rotate(routine.begin(), routine.begin() + cohort % routine.size(), routine.end());
                 ++residents;
                 administrators += role == NpcRole::Administrator;
                 couriers += role == NpcRole::Courier;
@@ -51,8 +54,9 @@ namespace
                 }
                 if (role == NpcRole::Courier)
                 {
-                    Require(VillageLayout::VillageAt(routine[1].position) != village,
-                            "Couriers actually visit another village");
+                    Require(VillageLayout::VillageAt(routine[0].position) !=
+                                VillageLayout::VillageAt(routine[1].position),
+                            "Couriers actually move between villages");
                     bool visits[VillageLayout::Count]{};
                     for (const auto& stop : routine)
                     {
@@ -64,7 +68,7 @@ namespace
                     }
                     for (bool visited : visits)
                     {
-                        Require(visited, "Every courier has an actual stop in all four villages");
+                        Require(visited, "Every courier has an actual stop in all five villages");
                     }
                 }
                 NpcBehavior behavior(role, village, routine);
@@ -80,8 +84,8 @@ namespace
                         "The resident resumes the next activity after the scheduled dwell");
             }
         }
-        Require(residents == 20 && administrators == 4 && couriers == 4,
-                "Four villages have five roles and one leader each");
+        Require(residents == 100 && administrators == 5 && couriers == 20,
+                "Five villages have twenty residents and one leader each");
     }
 
     void CheckLocalReactions()

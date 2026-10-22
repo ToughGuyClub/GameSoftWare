@@ -146,8 +146,8 @@ void TutorialLevel::DrawOverlays(Renderer& r)
         r.Text(354, 364, "현재 맵 시드: " + std::to_string(layout.Seed()), Muted);
         r.Text(354, 400, layout.LoadedFromCache() ? "맵: 저장된 캐시에서 로드" : "맵: 신규 생성", Muted);
         r.Text(354, 436,
-               layout.CacheSaved() && modelCacheSaved ? "맵과 모델 캐시 저장 완료"
-                                                      : "캐시 저장 실패 · 폴더 쓰기 권한 확인",
+               layout.CacheSaved() && modelCacheSaved ? "맵 캐시 준비 / Ashfall 모델 로드 완료"
+                                                      : "맵 캐시 또는 모델 로드 실패 · 폴더 확인",
                Muted);
         r.WrappedText(354, 478, 590,
                       "성장치는 이번 실행 동안 유지됩니다. 앱을 다시 실행하면 같은 맵에서 새 캐릭터로 시작합니다.",

@@ -32,6 +32,11 @@ int main()
     memory.position = {7, 8};
     memory.visible = false;
     snapshot.npcs[0].memories.push_back(memory);
+    Monitoring::Village village;
+    village.id = "village-0";
+    village.moodScore = 42;
+    village.moodLabel = "불안";
+    snapshot.villages.push_back(village);
     const auto previous = std::locale();
     std::locale::global(std::locale(std::locale::classic(), new CommaDecimal));
     const auto json = Monitoring::Serialize(snapshot);
@@ -44,5 +49,6 @@ int main()
     assert(json.find("\"health\":null") != std::string::npos);
     assert(json.find("\"informantName\":\"연락원\"") != std::string::npos);
     assert(json.find("\"visible\":false") != std::string::npos);
+    assert(json.find("\"mood\":{\"score\":42,\"label\":\"불안\"}") != std::string::npos);
     std::cout << json << '\n';
 }

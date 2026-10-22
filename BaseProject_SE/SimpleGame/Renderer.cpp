@@ -302,13 +302,7 @@ bool Renderer::Initialize()
         Shutdown();
         return false;
     }
-    spriteTexture = LoadSprite(L"warden-walk.png");
-    zombieTexture = LoadSprite(L"zombie-walk.png");
-    if (!spriteTexture || !zombieTexture)
-    {
-        Shutdown();
-        return false;
-    }
+    // Ashfall에서 베이크한 OBJ 자세 프레임으로 월드 액터를 그린다. 스프라이트 파일은 실행에 필요하지 않다.
     glBindFramebuffer(GL_FRAMEBUFFER, 0);
     glDisable(GL_DEPTH_TEST);
     glDisable(GL_CULL_FACE);

@@ -190,6 +190,10 @@ if (typeof document !== "undefined")
                 const status = villageStates[village.status] || [village.status, "muted"];
                 title.append(node("h4", village.name), badge(...status));
                 card.append(title, node("p", `최고관리자 ${village.administrator.name || "없음"} · ${!village.administrator.active ? "비활성" : village.administrator.present ? "마을 체류" : "외출"}`, "village-admin"));
+                if (village.mood)
+                {
+                    card.append(node("p", `마을 분위기 ${village.mood.label} · ${number(village.mood.score)} / 100`, "village-admin"));
+                }
                 const counts = node("div", undefined, "village-counts");
                 for (const [label, value] of [["소속", village.residents], ["체류", village.present], ["방문", village.visitors], ["외출", village.away], ["비활성", village.inactive], ["내부 몹", village.monstersInside], ["주변 몹", village.monstersNearby], ["경계 주민", village.alertedResidents], ["보급품", village.supplies], ["수입", village.receivedSupplies], ["수출", village.sentSupplies], ["지원 배정", village.supportingGuards]])
                 {

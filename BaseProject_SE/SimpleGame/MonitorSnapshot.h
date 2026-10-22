@@ -41,13 +41,14 @@ namespace Monitoring
 
     struct Village
     {
-        std::string id, name, administratorId, administratorName, status;
+        std::string id, name, administratorId, administratorName, status, moodLabel;
         Position center;
         float extent = 0, watchRadius = 0;
         int residents = 0, present = 0, visitors = 0, away = 0, inactive = 0;
         int monstersInside = 0, monstersNearby = 0, alertedResidents = 0;
         bool administratorActive = false, administratorPresent = false;
         int supplies = 0, receivedSupplies = 0, sentSupplies = 0, supportingGuards = 0;
+        int moodScore = 100;
     };
 
     struct Frame

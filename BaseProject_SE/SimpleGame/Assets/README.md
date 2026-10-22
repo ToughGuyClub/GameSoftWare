@@ -1,4 +1,10 @@
-# 캐릭터 리소스
+# 게임 리소스
+
+현재 월드 렌더링은 `../../Resource/Ashfall_Kit`의 FBX를 변환한 `Models/*.obj`를 사용한다. 주인공은 Bastion, 경비병은 Bastion, 관리자와 생존자는 각각 Unbound/Scavenger, 적은 Razorling/Spitter의 LOD2 외형이다. 집은 벽·지붕 모듈을 조합했고 도로·바닥·잔해·마을 소품도 같은 팩에서 가져왔다. UV 아틀라스 색을 면별로 베이크해 런타임에서 원본 PNG 파일이나 FBX 로더는 필요하지 않다.
+
+메시는 `Tools/export_ashfall.py`로 재생성한다. Blender 4.5에서 `blender -b -t 1 --python Tools/export_ashfall.py`를 실행하면 원본 FBX는 변경하지 않고 `Assets/Models`의 OBJ만 갱신된다. 렌더러는 FBX의 Idle·Walk·Run·Attack·Hit 클립을 여러 정적 자세로 베이크해 2.5D 화면에 재생한다. 실시간 스켈레탈 보간은 아니며, 8방향 회전별 투영 결과를 캐시한다. 바닥과 도로는 원본 색을 사용한 2삼각형 타일로 경량화했다.
+
+아래 내용은 이전 스프라이트 제작 기록이며 게임 실행에는 필요하지 않다.
 
 2026-09-09, 내장 imagegen 도구로 제작. 사용자가 첨부한 후드·방독면·장총 컨셉을 참고해 새로 제작했다. 게임 코드에서 실제로 사용하는 파일은 아래 두 PNG다.
 

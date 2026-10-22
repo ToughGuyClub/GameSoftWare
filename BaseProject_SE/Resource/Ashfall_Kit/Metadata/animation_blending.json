@@ -1,0 +1,116 @@
+{
+  "version": 1,
+  "status": "Authored starting values; tune in the game engine for actual controller speed.",
+  "coordinates": {
+    "blender": "meters, Z up, -Y forward",
+    "fbx": "FBX unit metadata preserves the Blender metre scale; Y up, -Z forward. Respect importer unit and axis conversion."
+  },
+  "locomotion": {
+    "kind": "1D speed blend",
+    "nodes": [
+      "Idle",
+      "Walk",
+      "Run"
+    ],
+    "speed_keys": "per-skeleton walk_speed_mps and run_speed_mps in animations.json",
+    "sync_group": "Locomotion",
+    "sync_phase": "normalized 0..1",
+    "cycle_endpoints": "last key duplicates first; do not play the duplicate endpoint twice",
+    "stance_windows": {
+      "left": [
+        0,
+        0.5
+      ],
+      "right": [
+        0.5,
+        1
+      ]
+    },
+    "foot_plant_events": {
+      "left": 0,
+      "right": 0.5
+    },
+    "walk_run_crossfade_seconds": 0.18,
+    "idle_walk_crossfade_seconds": 0.2,
+    "walk_run_rule": "Keep normalized cycle phase, then blend bone translations and shortest-path quaternion rotations; do not restart Run at frame 1.",
+    "playback_speed_rule": "Within one clip, rate = desired_speed / authored_speed. Prefer 0.8..1.25; blend to the adjacent clip outside that interval."
+  },
+  "turning": {
+    "reference": "Reference_A",
+    "basis": [
+      "TurnBasis_Left",
+      "TurnBasis_Right"
+    ],
+    "basis_semantics": "Full local-bone poses, not baked additive deltas. For additive use, subtract Reference_A at import. Mask to spine/chest/head; preserve locomotion legs.",
+    "basis_yaw_degrees": {
+      "spine": 8.594,
+      "chest": 13.751,
+      "head": 6.875
+    },
+    "stationary_turns": [
+      "TurnLeft90",
+      "TurnRight90"
+    ],
+    "stationary_turn_crossfade_seconds": 0.12,
+    "root_yaw_policy": "These clips contain root yaw. Apply it to the actor once OR strip root yaw and rotate the controller once. Never do both.",
+    "spin_policy": "SpinAttack is a full-body 360 degree root-yaw clip. Its middle frames must be evaluated; interpolating only the identical start/end orientation loses the spin."
+  },
+  "jump": {
+    "sequence": [
+      "Jump_Start",
+      "Jump_Loop",
+      "Jump_Land"
+    ],
+    "start_duration_seconds": 0.6,
+    "takeoff_normalized_time": 0.82,
+    "start_to_loop_fade_seconds": 0.08,
+    "loop_to_land_trigger": "controller reports ground contact",
+    "loop_to_land_fade_seconds": 0.06,
+    "land_to_locomotion_fade_seconds": 0.15,
+    "vertical_motion": "In place. Vertical displacement is controlled by gameplay physics. Pelvis crouch is animation only."
+  },
+  "combat": {
+    "Attack": {
+      "hit_window": [
+        0.4,
+        0.63
+      ],
+      "fade_in_s": 0.1,
+      "fade_out_s": 0.15
+    },
+    "SpinAttack": {
+      "hit_window": [
+        0.26,
+        0.8
+      ],
+      "fade_in_s": 0.12,
+      "fade_out_s": 0.18
+    },
+    "Hit": {
+      "fade_in_s": 0.05,
+      "fade_out_s": 0.12
+    },
+    "Death": {
+      "fade_in_s": 0.08,
+      "hold_last_frame": true,
+      "root_translation": "authored floor adjustment; keep it unless replacing with ragdoll"
+    }
+  },
+  "skeletons": "Retarget humanoid variants only to SK_Human_A. Each creature has its own bind transforms; sharing bone names does not make their skeletons interchangeable.",
+  "interactions": {
+    "SK_Door": {
+      "clips": [
+        "Open",
+        "Close"
+      ],
+      "duration_seconds": 1,
+      "hinge_angle_degrees": 95.4
+    }
+  },
+  "not_implemented": [
+    "runtime animation graph",
+    "damage or collision events",
+    "controller code",
+    "root motion extraction in a particular engine"
+  ]
+}

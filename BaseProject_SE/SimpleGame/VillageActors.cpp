@@ -1,5 +1,6 @@
 #include "stdafx.h"
 #include "TutorialLevel.h"
+#include <algorithm>
 
 void TutorialLevel::BuildVillages()
 {
@@ -23,6 +24,10 @@ void TutorialLevel::BuildVillages()
         add(Kind::Medicine, c + Vec2(-5, 8), .65f, .5f, 19, Color(.45f, .48f, .36f));
         add(Kind::Medicine, c + Vec2(2, 1), .65f, .5f, 19, Color(.45f, .48f, .36f));
         add(Kind::Cell, c + Vec2(2, -1), .5f, .5f, 15, Color(.25f, .48f, .60f));
+        add(Kind::Barrel, c + Vec2(-7, -3), .64f, .64f, 28, Color(1, 1, 1));
+        add(Kind::Barrel, c + Vec2(7, 3), .64f, .64f, 28, Color(1, 1, 1));
+        add(Kind::Lantern, c + Vec2(-3, -2), .24f, .24f, 15, Color(1, 1, 1));
+        add(Kind::Lantern, c + Vec2(3, 2), .24f, .24f, 15, Color(1, 1, 1));
         auto& sign = scene.Create<CallbackActor>(
             ChunkAt(c), "Village sign", ActorSpace::World, ScenePass::World, ClipRect{-120, -32, 120, 5},
             [i](Renderer& r, const ActorView& view)
@@ -37,11 +42,8 @@ void TutorialLevel::BuildVillages()
 
 void TutorialLevel::SpawnResidents()
 {
-    const char* names[VillageLayout::Count][VillageLayout::ResidentsPerVillage] = {
-        {"알파", "R-12", "M-04", "T-07", "V-11"},
-        {"베타", "R-22", "M-14", "T-17", "V-21"},
-        {"감마", "R-32", "M-24", "T-27", "V-31"},
-        {"델타", "R-42", "M-34", "T-37", "V-41"}};
+    const char* leaders[VillageLayout::Count] = {"알파", "베타", "감마", "델타", "엡실론"};
+    const char* roleCodes[] = {"A", "R", "M", "T", "V"};
     const Color colors[] = {Color(.55f, .36f, .28f), Color(.32f, .42f, .48f), Color(.55f, .62f, .54f),
                             Color(.48f, .4f, .22f), Color(.29f, .47f, .43f)};
     villageAdministrators.fill(0);
@@ -49,11 +51,16 @@ void TutorialLevel::SpawnResidents()
     {
         for (int index = 0; index < VillageLayout::ResidentsPerVillage; ++index)
         {
-            NpcRole role = static_cast<NpcRole>(index);
+            NpcRole role = index == 0 ? NpcRole::Administrator : static_cast<NpcRole>(1 + (index - 1) % 4);
             auto routine = MakeVillageRoutine(role, village);
-            Vec2 position = routine.front().position;
-            auto& npc = scene.Create<NpcActor>(dynamicRoot, position, names[village][index], role, village,
-                                               std::move(routine), colors[index]);
+            const int cohort = index == 0 ? 0 : (index - 1) / 4;
+            std::rotate(routine.begin(), routine.begin() + cohort % routine.size(), routine.end());
+            Vec2 position = routine.front().position + (cohort >= 4 ? Vec2(.4f, .2f) : Vec2());
+            std::string name = index == 0 ? leaders[village]
+                                          : std::string(roleCodes[static_cast<int>(role)]) + "-" +
+                                                std::to_string(village * VillageLayout::ResidentsPerVillage + index);
+            auto& npc = scene.Create<NpcActor>(dynamicRoot, position, name, role, village, std::move(routine),
+                                               colors[static_cast<int>(role)]);
             npcs.push_back(&npc);
             objects.push_back(&npc);
             if (role == NpcRole::Administrator)

@@ -5,7 +5,7 @@
 
 namespace
 {
-    const Color Ink(.035f, .05f, .065f), Pale(.86f, .86f, .79f), Amber(.95f, .61f, .26f), Cyan(.36f, .80f, .79f);
+    const Color Pale(.86f, .86f, .79f), Amber(.95f, .61f, .26f), Cyan(.36f, .80f, .79f);
     float Noise(int x, int y)
     {
         uint32_t h = static_cast<uint32_t>(x) * 374761393u + static_cast<uint32_t>(y) * 668265263u;
@@ -27,8 +27,16 @@ TileActor::TileActor(Vec2 p, bool water, bool road)
 void TileActor::Draw(Renderer& r, const ActorView& view) const
 {
     Vec2 s = view.origin, p = Position();
-    r.MaterialQuad(s + Vec2(0, -20), s + Vec2(40, 0), s + Vec2(0, 20), s + Vec2(-40, 0), color, water ? 6 : 3, 1, 1,
-                   water ? p.x - .5f : 0, water ? p.y - .5f : 0);
+    if (water)
+    {
+        r.MaterialQuad(s + Vec2(0, -20), s + Vec2(40, 0), s + Vec2(0, 20), s + Vec2(-40, 0), color, 6, 1, 1,
+                       p.x - .5f, p.y - .5f);
+    }
+    else
+    {
+        r.DrawModel(color.r > .22f ? "road" : "floor", s, Isometric::Project({0, -1}),
+                    Color(.78f + variation * .10f, .83f + variation * .08f, .79f + variation * .08f));
+    }
     if (variation > .65f)
     {
         r.Line(s + Vec2(-8, -3), s + Vec2(12, 4), 1, color.Shade(.62f));
@@ -64,61 +72,56 @@ void PropActor::Draw(Renderer& r, const ActorView& view) const
     if (kind == Kind::Survivor)
     {
         r.Ellipse(s + Vec2(4, 2), 12, 7, Color(0, 0, 0, .30f));
-        r.Rect(s.x - 7, s.y - 14, 5, 13, Color(.16f, .18f, .17f));
-        r.Rect(s.x + 2, s.y - 14, 5, 13, Color(.16f, .18f, .17f));
-        r.Quad(s + Vec2(-7, -30), s + Vec2(7, -30), s + Vec2(10, -9), s + Vec2(-10, -9), color);
-        r.Rect(s.x - 6, s.y - 40, 12, 12, Color(.65f, .53f, .40f));
-        r.Rect(s.x - 7, s.y - 41, 14, 5, color.Shade(.7f));
-        r.Rect(s.x - 2, s.y - 27, 4, 10, Amber.Shade(.65f));
+        r.DrawModel("survivor", s, Isometric::Project({0, -1}), Color(1, 1, 1));
         return;
     }
-    r.CachedPrism(s, w, d, h, color,
-                  kind == Kind::Pillar || kind == Kind::Rubble || kind == Kind::Fire || kind == Kind::Building ? 1 : 2);
+    const char* model = nullptr;
+    switch (kind)
+    {
+    case Kind::Rubble:
+        model = Id() % 3 == 0 ? "rubble_a" : Id() % 3 == 1 ? "rubble_b" : "rubble_c";
+        break;
+    case Kind::Pillar:
+        model = Id() % 3 == 0 ? "pillar" : "wall_fragment";
+        break;
+    case Kind::Medicine:
+        model = "medicine";
+        break;
+    case Kind::Cell:
+        model = "cell";
+        break;
+    case Kind::Fire:
+        model = "fire_stove";
+        break;
+    case Kind::Building:
+        model = Id() % 4 == 0 ? "building_ruined" : "building";
+        break;
+    case Kind::Workbench:
+        model = "workbench";
+        break;
+    case Kind::Relay:
+        model = "relay";
+        break;
+    case Kind::Barrel:
+        model = "barrel";
+        break;
+    case Kind::Lantern:
+        model = "lantern";
+        break;
+    case Kind::Survivor:
+        break;
+    }
+    if (model)
+    {
+        r.DrawModel(model, s, Isometric::Project({0, -1}), Color(1, 1, 1));
+    }
     if (kind == Kind::Building)
     {
-        Vec2 a = s + Isometric::Project({-w / 2, -d / 2}, h);
-        Vec2 b = s + Isometric::Project({w / 2, -d / 2}, h);
-        Vec2 c = s + Isometric::Project({w / 2, d / 2}, h);
-        Vec2 dd = s + Isometric::Project({-w / 2, d / 2}, h);
-        Vec2 ridge = s + Vec2(0, -h - 28);
-        r.Triangle(a, b, ridge, color.Shade(.65f));
-        r.Triangle(b, c, ridge, color.Shade(.85f));
-        r.Triangle(c, dd, ridge, color.Shade(.58f));
-        r.Triangle(dd, a, ridge, color.Shade(.45f));
-        r.Line(ridge, c, 2, Color(.5f, .43f, .28f));
-        auto face = [&](float left, float right, float bottom, float top, Color tint)
-        {
-            r.Quad(s + Isometric::Project({left, d / 2}, bottom), s + Isometric::Project({right, d / 2}, bottom),
-                   s + Isometric::Project({right, d / 2}, top), s + Isometric::Project({left, d / 2}, top), tint);
-        };
-        face(-.32f, .32f, 0, 33, Ink);
-        face(-1.15f, -.65f, 26, 43, Amber.Shade(.7f));
-        face(.65f, 1.15f, 26, 43, Amber.Shade(.7f));
         return;
-    }
-    if (kind == Kind::Workbench)
-    {
-        r.Line(s + Vec2(-14, -h - 2), s + Vec2(11, -h + 5), 3, Amber);
-        r.Rect(s.x - 4, s.y - h - 8, 8, 6, Cyan.Shade(.7f));
-    }
-    if (kind == Kind::Relay)
-    {
-        r.Line(s + Vec2(0, -h), s + Vec2(0, -h - 24), 3, color.Shade(1.5f));
-        r.Line(s + Vec2(-12, -h - 18), s + Vec2(12, -h - 18), 2, color.Shade(1.5f));
-        r.Ellipse(s + Vec2(0, -h - 25), 3, 3, Amber);
     }
     if (kind == Kind::Fire)
     {
         r.Flame(s + Vec2(0, -8), 66, 118, static_cast<float>(Id() % 13));
-    }
-    if (kind == Kind::Pillar)
-    {
-        r.Line(s + Vec2(0, -h), s + Vec2(0, -h + 13), 2, Ink);
-        r.Line(s + Vec2(0, -h + 13), s + Vec2(6, -h + 22), 2, Ink);
-        if (h > 75)
-        {
-            r.Rect(s.x - 4, s.y - h - 15, 2, 17, Color(.22f, .17f, .13f));
-        }
     }
     if (kind == Kind::Medicine)
     {
@@ -186,8 +189,14 @@ NpcActor::NpcActor(Vec2 position, std::string displayName, NpcRole role, int vil
 void NpcActor::Draw(Renderer& r, const ActorView& view) const
 {
     ActorView body = view;
-    body.origin.y -= moving ? std::abs(std::sin(stride)) * 2 : 0;
-    PropActor::Draw(r, body);
+    r.Ellipse(body.origin + Vec2(4, 2), 12, 7, Color(0, 0, 0, .30f));
+    const char* appearance = behavior.Role() == NpcRole::Guard ? "guard" :
+                             behavior.Role() == NpcRole::Administrator ? "administrator" : "survivor";
+    const char* clip = muzzleFlash > 0 ? "attack" : moving ? "walk" : "idle";
+    float phase = muzzleFlash > 0 ? 1 - muzzleFlash / .12f :
+                  moving ? stride / 6.2831853f : view.time / 2.f + Id() * .11f;
+    phase = muzzleFlash > 0 ? (std::min)(.999f, (std::max)(0.f, phase)) : phase - std::floor(phase);
+    r.DrawAnimatedModel(appearance, clip, phase, body.origin, facing, Color(1, 1, 1));
     Vec2 p = body.origin;
     if (behavior.Role() == NpcRole::Administrator)
     {
@@ -240,12 +249,15 @@ PlayerActor::PlayerActor() : Actor("Player")
 }
 void PlayerActor::Draw(Renderer& r, const ActorView& view) const
 {
-    float angle = std::atan2(facing.y, facing.x);
-    int octant = (static_cast<int>(std::round(angle / .78539816f)) + 8) % 8;
-    const int rows[] = {6, 7, 0, 1, 2, 3, 4, 5};
     r.Ellipse(view.origin + Vec2(4, 2), 20, 7, Color(0, 0, 0, .30f));
-    r.Sprite(view.origin, rows[octant], moving ? static_cast<int>(stride * 1.2f) % 4 : 1, recoil,
-             hurt > .5f ? Color(1, .55f, .55f) : Color());
+    Vec2 feet = view.origin;
+    const char* clip = hurt > .5f ? "hit" : recoil > 0 ? "attack" : moving ? "run" : "idle";
+    float phase = hurt > .5f ? 1 - (hurt - .5f) / .25f : recoil > 0 ? 1 - recoil / .23f :
+                  moving ? stride / 6.2831853f : view.time / 2.f;
+    phase = (std::max)(0.f, phase);
+    phase = hurt > .5f || recoil > 0 ? (std::min)(.999f, phase) : phase - std::floor(phase);
+    r.DrawAnimatedModel("warden", clip, phase, feet, facing,
+                        hurt > .5f ? Color(1, .55f, .55f) : Color(1, 1, 1));
 }
 void PlayerActor::EmitLights(std::vector<SceneLight>& lights, const ActorView& view) const
 {
@@ -255,14 +267,19 @@ ZombieActor::ZombieActor(Vec2 p, float phase, float hp)
     : Actor("Zombie"), phase(phase), hp(hp), maxHp(hp), home(p), wanderTarget(p)
 {
     SetPosition(p);
-    SetBounds({-44, -82, 44, 12});
+    SetBounds({-90, -100, 90, 35});
 }
 void ZombieActor::Draw(Renderer& r, const ActorView& view) const
 {
     Vec2 s = view.origin;
     r.Ellipse(s + Vec2(3, 2), 17, 7, Color(0, 0, 0, .3f));
-    int row = std::abs(facing.x) > std::abs(facing.y) ? (facing.x < 0 ? 1 : 3) : (facing.y < 0 ? 2 : 0);
-    r.ZombieSprite(s, row, static_cast<int>(phase * 1.6f) % 4, hit > 0 ? Color(1.6f, 1.6f, 1.5f) : Color());
+    const char* clip = hit > 0 ? "hit" : cooldown > .75f ? "attack" : moving ? "run" : "idle";
+    float clipPhase = hit > 0 ? 1 - hit / .2f : cooldown > .75f ? (1 - cooldown) / .25f :
+                      moving ? phase / 6.2831853f : view.time / 2.f + Id() * .13f;
+    clipPhase = (std::max)(0.f, clipPhase);
+    clipPhase = hit > 0 || cooldown > .75f ? (std::min)(.999f, clipPhase) : clipPhase - std::floor(clipPhase);
+    r.DrawAnimatedModel(Id() % 5 == 0 ? "spitter" : "infected", clip, clipPhase,
+                        s, facing, hit > 0 ? Color(1, .85f, .7f) : Color(1, 1, 1));
     if (hp < maxHp)
     {
         r.Rect(s.x - 15, s.y - 70, 30, 3, Color(.16f, .16f, .15f));

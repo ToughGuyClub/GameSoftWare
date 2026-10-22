@@ -1,0 +1,153 @@
+﻿id,category,triangles,meshes,material_slots_per_mesh,rig,notes,fbx
+Body_Undersuit,Characters/Parts,1064,1,1,SK_Human_A,,Characters/Parts/Body_Undersuit.fbx
+Torso_Bastion,Characters/Parts,500,1,1,SK_Human_A,,Characters/Parts/Torso_Bastion.fbx
+Waist_Bastion,Characters/Parts,308,1,1,SK_Human_A,,Characters/Parts/Waist_Bastion.fbx
+Shoulder_Bastion_L,Characters/Parts,260,1,1,SK_Human_A,,Characters/Parts/Shoulder_Bastion_L.fbx
+Arm_Bastion_L,Characters/Parts,280,1,1,SK_Human_A,,Characters/Parts/Arm_Bastion_L.fbx
+Leg_Bastion_L,Characters/Parts,224,1,1,SK_Human_A,,Characters/Parts/Leg_Bastion_L.fbx
+Boot_Bastion_L,Characters/Parts,88,1,1,SK_Human_A,,Characters/Parts/Boot_Bastion_L.fbx
+Shoulder_Bastion_R,Characters/Parts,260,1,1,SK_Human_A,,Characters/Parts/Shoulder_Bastion_R.fbx
+Arm_Bastion_R,Characters/Parts,280,1,1,SK_Human_A,,Characters/Parts/Arm_Bastion_R.fbx
+Leg_Bastion_R,Characters/Parts,224,1,1,SK_Human_A,,Characters/Parts/Leg_Bastion_R.fbx
+Boot_Bastion_R,Characters/Parts,88,1,1,SK_Human_A,,Characters/Parts/Boot_Bastion_R.fbx
+Torso_Unbound,Characters/Parts,500,1,1,SK_Human_A,,Characters/Parts/Torso_Unbound.fbx
+Waist_Unbound,Characters/Parts,308,1,1,SK_Human_A,,Characters/Parts/Waist_Unbound.fbx
+Shoulder_Unbound_L,Characters/Parts,296,1,1,SK_Human_A,,Characters/Parts/Shoulder_Unbound_L.fbx
+Arm_Unbound_L,Characters/Parts,280,1,1,SK_Human_A,,Characters/Parts/Arm_Unbound_L.fbx
+Leg_Unbound_L,Characters/Parts,224,1,1,SK_Human_A,,Characters/Parts/Leg_Unbound_L.fbx
+Boot_Unbound_L,Characters/Parts,88,1,1,SK_Human_A,,Characters/Parts/Boot_Unbound_L.fbx
+Shoulder_Unbound_R,Characters/Parts,296,1,1,SK_Human_A,,Characters/Parts/Shoulder_Unbound_R.fbx
+Arm_Unbound_R,Characters/Parts,280,1,1,SK_Human_A,,Characters/Parts/Arm_Unbound_R.fbx
+Leg_Unbound_R,Characters/Parts,224,1,1,SK_Human_A,,Characters/Parts/Leg_Unbound_R.fbx
+Boot_Unbound_R,Characters/Parts,88,1,1,SK_Human_A,,Characters/Parts/Boot_Unbound_R.fbx
+Torso_Ascendant,Characters/Parts,572,1,1,SK_Human_A,,Characters/Parts/Torso_Ascendant.fbx
+Waist_Ascendant,Characters/Parts,308,1,1,SK_Human_A,,Characters/Parts/Waist_Ascendant.fbx
+Shoulder_Ascendant_L,Characters/Parts,296,1,1,SK_Human_A,,Characters/Parts/Shoulder_Ascendant_L.fbx
+Arm_Ascendant_L,Characters/Parts,316,1,1,SK_Human_A,,Characters/Parts/Arm_Ascendant_L.fbx
+Leg_Ascendant_L,Characters/Parts,224,1,1,SK_Human_A,,Characters/Parts/Leg_Ascendant_L.fbx
+Boot_Ascendant_L,Characters/Parts,88,1,1,SK_Human_A,,Characters/Parts/Boot_Ascendant_L.fbx
+Shoulder_Ascendant_R,Characters/Parts,296,1,1,SK_Human_A,,Characters/Parts/Shoulder_Ascendant_R.fbx
+Arm_Ascendant_R,Characters/Parts,316,1,1,SK_Human_A,,Characters/Parts/Arm_Ascendant_R.fbx
+Leg_Ascendant_R,Characters/Parts,224,1,1,SK_Human_A,,Characters/Parts/Leg_Ascendant_R.fbx
+Boot_Ascendant_R,Characters/Parts,88,1,1,SK_Human_A,,Characters/Parts/Boot_Ascendant_R.fbx
+Hand_Glove_L,Characters/Parts,176,1,1,SK_Human_A,,Characters/Parts/Hand_Glove_L.fbx
+Hand_Glove_R,Characters/Parts,176,1,1,SK_Human_A,,Characters/Parts/Hand_Glove_R.fbx
+Helmet_Bastion,Characters/Parts,576,1,1,SK_Human_A,,Characters/Parts/Helmet_Bastion.fbx
+Helmet_Unbound,Characters/Parts,648,1,1,SK_Human_A,,Characters/Parts/Helmet_Unbound.fbx
+Helmet_Ascendant,Characters/Parts,648,1,1,SK_Human_A,,Characters/Parts/Helmet_Ascendant.fbx
+Head_Cranium,Characters/Parts,196,1,1,SK_Human_A,,Characters/Parts/Head_Cranium.fbx
+Face_Veteran,Characters/Parts,560,1,1,SK_Human_A,,Characters/Parts/Face_Veteran.fbx
+Face_Ashborn,Characters/Parts,560,1,1,SK_Human_A,,Characters/Parts/Face_Ashborn.fbx
+Hair_Cropped,Characters/Parts,80,1,1,SK_Human_A,,Characters/Parts/Hair_Cropped.fbx
+Face_Respirator,Characters/Parts,100,1,1,SK_Human_A,,Characters/Parts/Face_Respirator.fbx
+Torso_Scavenger,Characters/Parts,420,1,1,SK_Human_A,,Characters/Parts/Torso_Scavenger.fbx
+Waist_Scavenger,Characters/Parts,88,1,1,SK_Human_A,,Characters/Parts/Waist_Scavenger.fbx
+Arm_Scavenger_L,Characters/Parts,56,1,1,SK_Human_A,,Characters/Parts/Arm_Scavenger_L.fbx
+Leg_Scavenger_L,Characters/Parts,56,1,1,SK_Human_A,,Characters/Parts/Leg_Scavenger_L.fbx
+Boot_Scavenger_L,Characters/Parts,44,1,1,SK_Human_A,,Characters/Parts/Boot_Scavenger_L.fbx
+Arm_Scavenger_R,Characters/Parts,56,1,1,SK_Human_A,,Characters/Parts/Arm_Scavenger_R.fbx
+Leg_Scavenger_R,Characters/Parts,56,1,1,SK_Human_A,,Characters/Parts/Leg_Scavenger_R.fbx
+Boot_Scavenger_R,Characters/Parts,44,1,1,SK_Human_A,,Characters/Parts/Boot_Scavenger_R.fbx
+Back_Reactor,Characters/Parts,156,1,1,SK_Human_A,,Characters/Parts/Back_Reactor.fbx
+Back_FieldPack,Characters/Parts,88,1,1,SK_Human_A,,Characters/Parts/Back_FieldPack.fbx
+Tabard_Armored,Characters/Parts,16,1,1,SK_Human_A,,Characters/Parts/Tabard_Armored.fbx
+Human_Bastion,Characters/Presets,4676,16,1,SK_Human_A,Common skeleton; replace mesh slots without moving their origins.,Characters/Presets/Human_Bastion.fbx
+Human_Unbound,Characters/Presets,4820,16,1,SK_Human_A,Common skeleton; replace mesh slots without moving their origins.,Characters/Presets/Human_Unbound.fbx
+Human_Ascendant,Characters/Presets,4964,16,1,SK_Human_A,Common skeleton; replace mesh slots without moving their origins.,Characters/Presets/Human_Ascendant.fbx
+Human_Scavenger,Characters/Presets,3160,15,1,SK_Human_A,Common skeleton; replace mesh slots without moving their origins.,Characters/Presets/Human_Scavenger.fbx
+Minoris_Razorling,Creatures,4320,1,1,SK_Minoris_Razorling,,Creatures/Minoris_Razorling.fbx
+Minoris_Razorling_LOD1,Creatures,2358,1,1,SK_Minoris_Razorling,Distance LOD; same rest pose and weights.,Creatures/Minoris_Razorling_LOD1.fbx
+Minoris_Razorling_LOD2,Creatures,1128,1,1,SK_Minoris_Razorling,Distance LOD; same rest pose and weights.,Creatures/Minoris_Razorling_LOD2.fbx
+Minoris_Spitter,Creatures,4476,1,1,SK_Minoris_Spitter,,Creatures/Minoris_Spitter.fbx
+Minoris_Spitter_LOD1,Creatures,2442,1,1,SK_Minoris_Spitter,Distance LOD; same rest pose and weights.,Creatures/Minoris_Spitter_LOD1.fbx
+Minoris_Spitter_LOD2,Creatures,1169,1,1,SK_Minoris_Spitter,Distance LOD; same rest pose and weights.,Creatures/Minoris_Spitter_LOD2.fbx
+Majoris_Broodguard,Creatures,4392,1,1,SK_Majoris_Broodguard,,Creatures/Majoris_Broodguard.fbx
+Majoris_Broodguard_LOD1,Creatures,2396,1,1,SK_Majoris_Broodguard,Distance LOD; same rest pose and weights.,Creatures/Majoris_Broodguard_LOD1.fbx
+Majoris_Broodguard_LOD2,Creatures,1144,1,1,SK_Majoris_Broodguard,Distance LOD; same rest pose and weights.,Creatures/Majoris_Broodguard_LOD2.fbx
+Extremis_Veilreaper,Creatures,4632,1,1,SK_Extremis_Veilreaper,,Creatures/Extremis_Veilreaper.fbx
+Extremis_Veilreaper_LOD1,Creatures,2526,1,1,SK_Extremis_Veilreaper,Distance LOD; same rest pose and weights.,Creatures/Extremis_Veilreaper_LOD1.fbx
+Extremis_Veilreaper_LOD2,Creatures,1205,1,1,SK_Extremis_Veilreaper,Distance LOD; same rest pose and weights.,Creatures/Extremis_Veilreaper_LOD2.fbx
+Terminus_Siegeborn,Creatures,4644,1,1,SK_Terminus_Siegeborn,,Creatures/Terminus_Siegeborn.fbx
+Terminus_Siegeborn_LOD1,Creatures,2536,1,1,SK_Terminus_Siegeborn,Distance LOD; same rest pose and weights.,Creatures/Terminus_Siegeborn_LOD1.fbx
+Terminus_Siegeborn_LOD2,Creatures,1212,1,1,SK_Terminus_Siegeborn,Distance LOD; same rest pose and weights.,Creatures/Terminus_Siegeborn_LOD2.fbx
+Floor_4m,Environment/Architecture,44,1,1,,4m grid; top surface Z=0; origin is lower-left corner.,Environment/Architecture/Floor_4m.fbx
+Floor_2m,Environment/Architecture,44,1,1,,2m grid; top surface Z=0.,Environment/Architecture/Floor_2m.fbx
+Wall_Solid_4m,Environment/Architecture,132,1,1,,,Environment/Architecture/Wall_Solid_4m.fbx
+Wall_Door_4m,Environment/Architecture,132,1,1,,,Environment/Architecture/Wall_Door_4m.fbx
+Wall_Window_4m,Environment/Architecture,264,1,1,,,Environment/Architecture/Wall_Window_4m.fbx
+Wall_Ruined_4m_1,Environment/Architecture,124,1,1,,,Environment/Architecture/Wall_Ruined_4m_1.fbx
+Wall_Ruined_4m_2,Environment/Architecture,124,1,1,,,Environment/Architecture/Wall_Ruined_4m_2.fbx
+Pillar_Gothic_3m,Environment/Architecture,132,1,1,,,Environment/Architecture/Pillar_Gothic_3m.fbx
+Arch_Point_4m,Environment/Architecture,256,1,1,,Centered portal; 4m overall bay.,Environment/Architecture/Arch_Point_4m.fbx
+Buttress_3m,Environment/Architecture,20,1,1,,,Environment/Architecture/Buttress_3m.fbx
+Roof_Flat_4m,Environment/Architecture,88,1,1,,,Environment/Architecture/Roof_Flat_4m.fbx
+Stairs_2x3m,Environment/Architecture,528,1,1,,"12 steps, rise 0.25m; total height 3m, run 3m.",Environment/Architecture/Stairs_2x3m.fbx
+Beam_4m,Environment/Architecture,132,1,1,,,Environment/Architecture/Beam_4m.fbx
+Railing_2m,Environment/Architecture,196,1,1,,,Environment/Architecture/Railing_2m.fbx
+Pipe_Straight_2m,Environment/Architecture,108,1,1,,,Environment/Architecture/Pipe_Straight_2m.fbx
+Pipe_Elbow,Environment/Architecture,144,1,1,,,Environment/Architecture/Pipe_Elbow.fbx
+Road_4m,Environment/Architecture,56,1,1,,,Environment/Architecture/Road_4m.fbx
+Trench_Barricade,Environment/Architecture,56,1,1,,,Environment/Architecture/Trench_Barricade.fbx
+Table_Workbench,Environment/Props,220,1,1,,,Environment/Props/Table_Workbench.fbx
+Chair_Metal,Environment/Props,200,1,1,,,Environment/Props/Chair_Metal.fbx
+Bed_Field,Environment/Props,244,1,1,,,Environment/Props/Bed_Field.fbx
+Locker,Environment/Props,308,1,1,,,Environment/Props/Locker.fbx
+Crate_Supply,Environment/Props,132,1,1,,,Environment/Props/Crate_Supply.fbx
+Crate_Wood,Environment/Props,132,1,1,,,Environment/Props/Crate_Wood.fbx
+Barrel_Fuel,Environment/Props,176,1,1,,,Environment/Props/Barrel_Fuel.fbx
+Generator,Environment/Props,336,1,1,,,Environment/Props/Generator.fbx
+Terminal,Environment/Props,132,1,1,,,Environment/Props/Terminal.fbx
+Stove,Environment/Props,116,1,1,,,Environment/Props/Stove.fbx
+CookingPot,Environment/Props,188,1,1,,,Environment/Props/CookingPot.fbx
+Cup,Environment/Props,48,1,1,,,Environment/Props/Cup.fbx
+Lantern,Environment/Props,132,1,1,,,Environment/Props/Lantern.fbx
+Tool_Hammer,Environment/Props,72,1,1,,,Environment/Props/Tool_Hammer.fbx
+Tool_Shovel,Environment/Props,44,1,1,,,Environment/Props/Tool_Shovel.fbx
+Sandbag,Environment/Props,64,1,1,,,Environment/Props/Sandbag.fbx
+Mattress_Roll,Environment/Props,36,1,1,,,Environment/Props/Mattress_Roll.fbx
+Rubble_Cluster_1,Environment/Nature,180,1,1,,,Environment/Nature/Rubble_Cluster_1.fbx
+Rubble_Cluster_2,Environment/Nature,252,1,1,,,Environment/Nature/Rubble_Cluster_2.fbx
+Rubble_Cluster_3,Environment/Nature,324,1,1,,,Environment/Nature/Rubble_Cluster_3.fbx
+Rubble_Cluster_4,Environment/Nature,396,1,1,,,Environment/Nature/Rubble_Cluster_4.fbx
+DeadTree_1,Environment/Nature,104,1,1,,,Environment/Nature/DeadTree_1.fbx
+DeadTree_2,Environment/Nature,104,1,1,,,Environment/Nature/DeadTree_2.fbx
+DeadTree_3,Environment/Nature,104,1,1,,,Environment/Nature/DeadTree_3.fbx
+AshRock_1,Environment/Nature,56,1,1,,,Environment/Nature/AshRock_1.fbx
+AshRock_2,Environment/Nature,56,1,1,,,Environment/Nature/AshRock_2.fbx
+AshRock_3,Environment/Nature,56,1,1,,,Environment/Nature/AshRock_3.fbx
+DeadGrass_Clump,Environment/Nature,132,1,1,,,Environment/Nature/DeadGrass_Clump.fbx
+Impact_Crater,Environment/Nature,16,1,1,,Rim segment; rotate copies around blast centre.,Environment/Nature/Impact_Crater.fbx
+Receiver_Rifle,Weapons/Parts,88,1,1,,Common grip origin; forward -Y; modelled alignment retained.,Weapons/Parts/Receiver_Rifle.fbx
+Receiver_Heavy,Weapons/Parts,88,1,1,,Common grip origin; forward -Y; modelled alignment retained.,Weapons/Parts/Receiver_Heavy.fbx
+Receiver_Pistol,Weapons/Parts,44,1,1,,Common grip origin; forward -Y; modelled alignment retained.,Weapons/Parts/Receiver_Pistol.fbx
+Grip_Standard,Weapons/Parts,88,1,1,,Common grip origin; forward -Y; modelled alignment retained.,Weapons/Parts/Grip_Standard.fbx
+Barrel_Carbine,Weapons/Parts,72,1,1,,Common grip origin; forward -Y; modelled alignment retained.,Weapons/Parts/Barrel_Carbine.fbx
+Barrel_Long,Weapons/Parts,72,1,1,,Common grip origin; forward -Y; modelled alignment retained.,Weapons/Parts/Barrel_Long.fbx
+Barrel_Heavy,Weapons/Parts,72,1,1,,Common grip origin; forward -Y; modelled alignment retained.,Weapons/Parts/Barrel_Heavy.fbx
+Barrel_Pistol,Weapons/Parts,72,1,1,,Common grip origin; forward -Y; modelled alignment retained.,Weapons/Parts/Barrel_Pistol.fbx
+Stock_Full,Weapons/Parts,88,1,1,,Common grip origin; forward -Y; modelled alignment retained.,Weapons/Parts/Stock_Full.fbx
+Stock_Wire,Weapons/Parts,72,1,1,,Common grip origin; forward -Y; modelled alignment retained.,Weapons/Parts/Stock_Wire.fbx
+Magazine_Box,Weapons/Parts,88,1,1,,Common grip origin; forward -Y; modelled alignment retained.,Weapons/Parts/Magazine_Box.fbx
+Magazine_Drum,Weapons/Parts,36,1,1,,Common grip origin; forward -Y; modelled alignment retained.,Weapons/Parts/Magazine_Drum.fbx
+Sight_Reflex,Weapons/Parts,88,1,1,,Common grip origin; forward -Y; modelled alignment retained.,Weapons/Parts/Sight_Reflex.fbx
+Sight_Scope,Weapons/Parts,36,1,1,,Common grip origin; forward -Y; modelled alignment retained.,Weapons/Parts/Sight_Scope.fbx
+Rifle_Bastion,Weapons,512,1,1,,,Weapons/Rifle_Bastion.fbx
+Rifle_Marksman,Weapons,460,1,1,,,Weapons/Rifle_Marksman.fbx
+Gun_Siege,Weapons,444,1,1,,,Weapons/Gun_Siege.fbx
+Pistol_Service,Weapons,204,1,1,,,Weapons/Pistol_Service.fbx
+Sawblade_Sword,Weapons,308,1,1,,,Weapons/Sawblade_Sword.fbx
+Axe_Breacher,Weapons,48,1,1,,,Weapons/Axe_Breacher.fbx
+Blade_Combat,Weapons,104,1,1,,,Weapons/Blade_Combat.fbx
+Door_Armored,Environment/Architecture,88,1,1,SK_Door,,Environment/Architecture/Door_Armored.fbx
+Human_Bastion_Merged,Characters/Presets,4676,1,1,SK_Human_A,"One mesh, one shared material; optimized assembled preset.",Characters/Presets/Human_Bastion_Merged.fbx
+Human_Bastion_Merged_LOD1,Characters/Presets,2708,1,1,SK_Human_A,,Characters/Presets/Human_Bastion_Merged_LOD1.fbx
+Human_Bastion_Merged_LOD2,Characters/Presets,1294,1,1,SK_Human_A,,Characters/Presets/Human_Bastion_Merged_LOD2.fbx
+Human_Unbound_Merged,Characters/Presets,4820,1,1,SK_Human_A,"One mesh, one shared material; optimized assembled preset.",Characters/Presets/Human_Unbound_Merged.fbx
+Human_Unbound_Merged_LOD1,Characters/Presets,2796,1,1,SK_Human_A,,Characters/Presets/Human_Unbound_Merged_LOD1.fbx
+Human_Unbound_Merged_LOD2,Characters/Presets,1330,1,1,SK_Human_A,,Characters/Presets/Human_Unbound_Merged_LOD2.fbx
+Human_Ascendant_Merged,Characters/Presets,4964,1,1,SK_Human_A,"One mesh, one shared material; optimized assembled preset.",Characters/Presets/Human_Ascendant_Merged.fbx
+Human_Ascendant_Merged_LOD1,Characters/Presets,2880,1,1,SK_Human_A,,Characters/Presets/Human_Ascendant_Merged_LOD1.fbx
+Human_Ascendant_Merged_LOD2,Characters/Presets,1372,1,1,SK_Human_A,,Characters/Presets/Human_Ascendant_Merged_LOD2.fbx
+Human_Scavenger_Merged,Characters/Presets,3160,1,1,SK_Human_A,"One mesh, one shared material; optimized assembled preset.",Characters/Presets/Human_Scavenger_Merged.fbx
+Human_Scavenger_Merged_LOD1,Characters/Presets,1893,1,1,SK_Human_A,,Characters/Presets/Human_Scavenger_Merged_LOD1.fbx
+Human_Scavenger_Merged_LOD2,Characters/Presets,941,1,1,SK_Human_A,,Characters/Presets/Human_Scavenger_Merged_LOD2.fbx

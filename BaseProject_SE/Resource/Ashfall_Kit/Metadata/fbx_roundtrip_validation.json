@@ -1,0 +1,1567 @@
+{
+  "tool": "Blender 4.5.2 FBX exporter/importer roundtrip",
+  "asset_files": 152,
+  "animation_files": 92,
+  "errors": [],
+  "assets": [
+    {
+      "file": "Characters/Parts/Body_Undersuit.fbx",
+      "triangles": 1064,
+      "mesh_count": 1,
+      "bones": 20
+    },
+    {
+      "file": "Characters/Parts/Torso_Bastion.fbx",
+      "triangles": 500,
+      "mesh_count": 1,
+      "bones": 20
+    },
+    {
+      "file": "Characters/Parts/Waist_Bastion.fbx",
+      "triangles": 308,
+      "mesh_count": 1,
+      "bones": 20
+    },
+    {
+      "file": "Characters/Parts/Shoulder_Bastion_L.fbx",
+      "triangles": 260,
+      "mesh_count": 1,
+      "bones": 20
+    },
+    {
+      "file": "Characters/Parts/Arm_Bastion_L.fbx",
+      "triangles": 280,
+      "mesh_count": 1,
+      "bones": 20
+    },
+    {
+      "file": "Characters/Parts/Leg_Bastion_L.fbx",
+      "triangles": 224,
+      "mesh_count": 1,
+      "bones": 20
+    },
+    {
+      "file": "Characters/Parts/Boot_Bastion_L.fbx",
+      "triangles": 88,
+      "mesh_count": 1,
+      "bones": 20
+    },
+    {
+      "file": "Characters/Parts/Shoulder_Bastion_R.fbx",
+      "triangles": 260,
+      "mesh_count": 1,
+      "bones": 20
+    },
+    {
+      "file": "Characters/Parts/Arm_Bastion_R.fbx",
+      "triangles": 280,
+      "mesh_count": 1,
+      "bones": 20
+    },
+    {
+      "file": "Characters/Parts/Leg_Bastion_R.fbx",
+      "triangles": 224,
+      "mesh_count": 1,
+      "bones": 20
+    },
+    {
+      "file": "Characters/Parts/Boot_Bastion_R.fbx",
+      "triangles": 88,
+      "mesh_count": 1,
+      "bones": 20
+    },
+    {
+      "file": "Characters/Parts/Torso_Unbound.fbx",
+      "triangles": 500,
+      "mesh_count": 1,
+      "bones": 20
+    },
+    {
+      "file": "Characters/Parts/Waist_Unbound.fbx",
+      "triangles": 308,
+      "mesh_count": 1,
+      "bones": 20
+    },
+    {
+      "file": "Characters/Parts/Shoulder_Unbound_L.fbx",
+      "triangles": 296,
+      "mesh_count": 1,
+      "bones": 20
+    },
+    {
+      "file": "Characters/Parts/Arm_Unbound_L.fbx",
+      "triangles": 280,
+      "mesh_count": 1,
+      "bones": 20
+    },
+    {
+      "file": "Characters/Parts/Leg_Unbound_L.fbx",
+      "triangles": 224,
+      "mesh_count": 1,
+      "bones": 20
+    },
+    {
+      "file": "Characters/Parts/Boot_Unbound_L.fbx",
+      "triangles": 88,
+      "mesh_count": 1,
+      "bones": 20
+    },
+    {
+      "file": "Characters/Parts/Shoulder_Unbound_R.fbx",
+      "triangles": 296,
+      "mesh_count": 1,
+      "bones": 20
+    },
+    {
+      "file": "Characters/Parts/Arm_Unbound_R.fbx",
+      "triangles": 280,
+      "mesh_count": 1,
+      "bones": 20
+    },
+    {
+      "file": "Characters/Parts/Leg_Unbound_R.fbx",
+      "triangles": 224,
+      "mesh_count": 1,
+      "bones": 20
+    },
+    {
+      "file": "Characters/Parts/Boot_Unbound_R.fbx",
+      "triangles": 88,
+      "mesh_count": 1,
+      "bones": 20
+    },
+    {
+      "file": "Characters/Parts/Torso_Ascendant.fbx",
+      "triangles": 572,
+      "mesh_count": 1,
+      "bones": 20
+    },
+    {
+      "file": "Characters/Parts/Waist_Ascendant.fbx",
+      "triangles": 308,
+      "mesh_count": 1,
+      "bones": 20
+    },
+    {
+      "file": "Characters/Parts/Shoulder_Ascendant_L.fbx",
+      "triangles": 296,
+      "mesh_count": 1,
+      "bones": 20
+    },
+    {
+      "file": "Characters/Parts/Arm_Ascendant_L.fbx",
+      "triangles": 316,
+      "mesh_count": 1,
+      "bones": 20
+    },
+    {
+      "file": "Characters/Parts/Leg_Ascendant_L.fbx",
+      "triangles": 224,
+      "mesh_count": 1,
+      "bones": 20
+    },
+    {
+      "file": "Characters/Parts/Boot_Ascendant_L.fbx",
+      "triangles": 88,
+      "mesh_count": 1,
+      "bones": 20
+    },
+    {
+      "file": "Characters/Parts/Shoulder_Ascendant_R.fbx",
+      "triangles": 296,
+      "mesh_count": 1,
+      "bones": 20
+    },
+    {
+      "file": "Characters/Parts/Arm_Ascendant_R.fbx",
+      "triangles": 316,
+      "mesh_count": 1,
+      "bones": 20
+    },
+    {
+      "file": "Characters/Parts/Leg_Ascendant_R.fbx",
+      "triangles": 224,
+      "mesh_count": 1,
+      "bones": 20
+    },
+    {
+      "file": "Characters/Parts/Boot_Ascendant_R.fbx",
+      "triangles": 88,
+      "mesh_count": 1,
+      "bones": 20
+    },
+    {
+      "file": "Characters/Parts/Hand_Glove_L.fbx",
+      "triangles": 176,
+      "mesh_count": 1,
+      "bones": 20
+    },
+    {
+      "file": "Characters/Parts/Hand_Glove_R.fbx",
+      "triangles": 176,
+      "mesh_count": 1,
+      "bones": 20
+    },
+    {
+      "file": "Characters/Parts/Helmet_Bastion.fbx",
+      "triangles": 576,
+      "mesh_count": 1,
+      "bones": 20
+    },
+    {
+      "file": "Characters/Parts/Helmet_Unbound.fbx",
+      "triangles": 648,
+      "mesh_count": 1,
+      "bones": 20
+    },
+    {
+      "file": "Characters/Parts/Helmet_Ascendant.fbx",
+      "triangles": 648,
+      "mesh_count": 1,
+      "bones": 20
+    },
+    {
+      "file": "Characters/Parts/Head_Cranium.fbx",
+      "triangles": 196,
+      "mesh_count": 1,
+      "bones": 20
+    },
+    {
+      "file": "Characters/Parts/Face_Veteran.fbx",
+      "triangles": 560,
+      "mesh_count": 1,
+      "bones": 20
+    },
+    {
+      "file": "Characters/Parts/Face_Ashborn.fbx",
+      "triangles": 560,
+      "mesh_count": 1,
+      "bones": 20
+    },
+    {
+      "file": "Characters/Parts/Hair_Cropped.fbx",
+      "triangles": 80,
+      "mesh_count": 1,
+      "bones": 20
+    },
+    {
+      "file": "Characters/Parts/Face_Respirator.fbx",
+      "triangles": 100,
+      "mesh_count": 1,
+      "bones": 20
+    },
+    {
+      "file": "Characters/Parts/Torso_Scavenger.fbx",
+      "triangles": 420,
+      "mesh_count": 1,
+      "bones": 20
+    },
+    {
+      "file": "Characters/Parts/Waist_Scavenger.fbx",
+      "triangles": 88,
+      "mesh_count": 1,
+      "bones": 20
+    },
+    {
+      "file": "Characters/Parts/Arm_Scavenger_L.fbx",
+      "triangles": 56,
+      "mesh_count": 1,
+      "bones": 20
+    },
+    {
+      "file": "Characters/Parts/Leg_Scavenger_L.fbx",
+      "triangles": 56,
+      "mesh_count": 1,
+      "bones": 20
+    },
+    {
+      "file": "Characters/Parts/Boot_Scavenger_L.fbx",
+      "triangles": 44,
+      "mesh_count": 1,
+      "bones": 20
+    },
+    {
+      "file": "Characters/Parts/Arm_Scavenger_R.fbx",
+      "triangles": 56,
+      "mesh_count": 1,
+      "bones": 20
+    },
+    {
+      "file": "Characters/Parts/Leg_Scavenger_R.fbx",
+      "triangles": 56,
+      "mesh_count": 1,
+      "bones": 20
+    },
+    {
+      "file": "Characters/Parts/Boot_Scavenger_R.fbx",
+      "triangles": 44,
+      "mesh_count": 1,
+      "bones": 20
+    },
+    {
+      "file": "Characters/Parts/Back_Reactor.fbx",
+      "triangles": 156,
+      "mesh_count": 1,
+      "bones": 20
+    },
+    {
+      "file": "Characters/Parts/Back_FieldPack.fbx",
+      "triangles": 88,
+      "mesh_count": 1,
+      "bones": 20
+    },
+    {
+      "file": "Characters/Parts/Tabard_Armored.fbx",
+      "triangles": 16,
+      "mesh_count": 1,
+      "bones": 20
+    },
+    {
+      "file": "Characters/Presets/Human_Bastion.fbx",
+      "triangles": 4676,
+      "mesh_count": 16,
+      "bones": 20
+    },
+    {
+      "file": "Characters/Presets/Human_Unbound.fbx",
+      "triangles": 4820,
+      "mesh_count": 16,
+      "bones": 20
+    },
+    {
+      "file": "Characters/Presets/Human_Ascendant.fbx",
+      "triangles": 4964,
+      "mesh_count": 16,
+      "bones": 20
+    },
+    {
+      "file": "Characters/Presets/Human_Scavenger.fbx",
+      "triangles": 3160,
+      "mesh_count": 15,
+      "bones": 20
+    },
+    {
+      "file": "Creatures/Minoris_Razorling.fbx",
+      "triangles": 4320,
+      "mesh_count": 1,
+      "bones": 25
+    },
+    {
+      "file": "Creatures/Minoris_Razorling_LOD1.fbx",
+      "triangles": 2358,
+      "mesh_count": 1,
+      "bones": 25
+    },
+    {
+      "file": "Creatures/Minoris_Razorling_LOD2.fbx",
+      "triangles": 1128,
+      "mesh_count": 1,
+      "bones": 25
+    },
+    {
+      "file": "Creatures/Minoris_Spitter.fbx",
+      "triangles": 4476,
+      "mesh_count": 1,
+      "bones": 25
+    },
+    {
+      "file": "Creatures/Minoris_Spitter_LOD1.fbx",
+      "triangles": 2442,
+      "mesh_count": 1,
+      "bones": 25
+    },
+    {
+      "file": "Creatures/Minoris_Spitter_LOD2.fbx",
+      "triangles": 1169,
+      "mesh_count": 1,
+      "bones": 25
+    },
+    {
+      "file": "Creatures/Majoris_Broodguard.fbx",
+      "triangles": 4392,
+      "mesh_count": 1,
+      "bones": 25
+    },
+    {
+      "file": "Creatures/Majoris_Broodguard_LOD1.fbx",
+      "triangles": 2396,
+      "mesh_count": 1,
+      "bones": 25
+    },
+    {
+      "file": "Creatures/Majoris_Broodguard_LOD2.fbx",
+      "triangles": 1144,
+      "mesh_count": 1,
+      "bones": 25
+    },
+    {
+      "file": "Creatures/Extremis_Veilreaper.fbx",
+      "triangles": 4632,
+      "mesh_count": 1,
+      "bones": 25
+    },
+    {
+      "file": "Creatures/Extremis_Veilreaper_LOD1.fbx",
+      "triangles": 2526,
+      "mesh_count": 1,
+      "bones": 25
+    },
+    {
+      "file": "Creatures/Extremis_Veilreaper_LOD2.fbx",
+      "triangles": 1205,
+      "mesh_count": 1,
+      "bones": 25
+    },
+    {
+      "file": "Creatures/Terminus_Siegeborn.fbx",
+      "triangles": 4644,
+      "mesh_count": 1,
+      "bones": 25
+    },
+    {
+      "file": "Creatures/Terminus_Siegeborn_LOD1.fbx",
+      "triangles": 2536,
+      "mesh_count": 1,
+      "bones": 25
+    },
+    {
+      "file": "Creatures/Terminus_Siegeborn_LOD2.fbx",
+      "triangles": 1212,
+      "mesh_count": 1,
+      "bones": 25
+    },
+    {
+      "file": "Environment/Architecture/Floor_4m.fbx",
+      "triangles": 44,
+      "mesh_count": 1,
+      "bones": 0
+    },
+    {
+      "file": "Environment/Architecture/Floor_2m.fbx",
+      "triangles": 44,
+      "mesh_count": 1,
+      "bones": 0
+    },
+    {
+      "file": "Environment/Architecture/Wall_Solid_4m.fbx",
+      "triangles": 132,
+      "mesh_count": 1,
+      "bones": 0
+    },
+    {
+      "file": "Environment/Architecture/Wall_Door_4m.fbx",
+      "triangles": 132,
+      "mesh_count": 1,
+      "bones": 0
+    },
+    {
+      "file": "Environment/Architecture/Wall_Window_4m.fbx",
+      "triangles": 264,
+      "mesh_count": 1,
+      "bones": 0
+    },
+    {
+      "file": "Environment/Architecture/Wall_Ruined_4m_1.fbx",
+      "triangles": 124,
+      "mesh_count": 1,
+      "bones": 0
+    },
+    {
+      "file": "Environment/Architecture/Wall_Ruined_4m_2.fbx",
+      "triangles": 124,
+      "mesh_count": 1,
+      "bones": 0
+    },
+    {
+      "file": "Environment/Architecture/Pillar_Gothic_3m.fbx",
+      "triangles": 132,
+      "mesh_count": 1,
+      "bones": 0
+    },
+    {
+      "file": "Environment/Architecture/Arch_Point_4m.fbx",
+      "triangles": 256,
+      "mesh_count": 1,
+      "bones": 0
+    },
+    {
+      "file": "Environment/Architecture/Buttress_3m.fbx",
+      "triangles": 20,
+      "mesh_count": 1,
+      "bones": 0
+    },
+    {
+      "file": "Environment/Architecture/Roof_Flat_4m.fbx",
+      "triangles": 88,
+      "mesh_count": 1,
+      "bones": 0
+    },
+    {
+      "file": "Environment/Architecture/Stairs_2x3m.fbx",
+      "triangles": 528,
+      "mesh_count": 1,
+      "bones": 0
+    },
+    {
+      "file": "Environment/Architecture/Beam_4m.fbx",
+      "triangles": 132,
+      "mesh_count": 1,
+      "bones": 0
+    },
+    {
+      "file": "Environment/Architecture/Railing_2m.fbx",
+      "triangles": 196,
+      "mesh_count": 1,
+      "bones": 0
+    },
+    {
+      "file": "Environment/Architecture/Pipe_Straight_2m.fbx",
+      "triangles": 108,
+      "mesh_count": 1,
+      "bones": 0
+    },
+    {
+      "file": "Environment/Architecture/Pipe_Elbow.fbx",
+      "triangles": 144,
+      "mesh_count": 1,
+      "bones": 0
+    },
+    {
+      "file": "Environment/Architecture/Road_4m.fbx",
+      "triangles": 56,
+      "mesh_count": 1,
+      "bones": 0
+    },
+    {
+      "file": "Environment/Architecture/Trench_Barricade.fbx",
+      "triangles": 56,
+      "mesh_count": 1,
+      "bones": 0
+    },
+    {
+      "file": "Environment/Props/Table_Workbench.fbx",
+      "triangles": 220,
+      "mesh_count": 1,
+      "bones": 0
+    },
+    {
+      "file": "Environment/Props/Chair_Metal.fbx",
+      "triangles": 200,
+      "mesh_count": 1,
+      "bones": 0
+    },
+    {
+      "file": "Environment/Props/Bed_Field.fbx",
+      "triangles": 244,
+      "mesh_count": 1,
+      "bones": 0
+    },
+    {
+      "file": "Environment/Props/Locker.fbx",
+      "triangles": 308,
+      "mesh_count": 1,
+      "bones": 0
+    },
+    {
+      "file": "Environment/Props/Crate_Supply.fbx",
+      "triangles": 132,
+      "mesh_count": 1,
+      "bones": 0
+    },
+    {
+      "file": "Environment/Props/Crate_Wood.fbx",
+      "triangles": 132,
+      "mesh_count": 1,
+      "bones": 0
+    },
+    {
+      "file": "Environment/Props/Barrel_Fuel.fbx",
+      "triangles": 176,
+      "mesh_count": 1,
+      "bones": 0
+    },
+    {
+      "file": "Environment/Props/Generator.fbx",
+      "triangles": 336,
+      "mesh_count": 1,
+      "bones": 0
+    },
+    {
+      "file": "Environment/Props/Terminal.fbx",
+      "triangles": 132,
+      "mesh_count": 1,
+      "bones": 0
+    },
+    {
+      "file": "Environment/Props/Stove.fbx",
+      "triangles": 116,
+      "mesh_count": 1,
+      "bones": 0
+    },
+    {
+      "file": "Environment/Props/CookingPot.fbx",
+      "triangles": 188,
+      "mesh_count": 1,
+      "bones": 0
+    },
+    {
+      "file": "Environment/Props/Cup.fbx",
+      "triangles": 48,
+      "mesh_count": 1,
+      "bones": 0
+    },
+    {
+      "file": "Environment/Props/Lantern.fbx",
+      "triangles": 132,
+      "mesh_count": 1,
+      "bones": 0
+    },
+    {
+      "file": "Environment/Props/Tool_Hammer.fbx",
+      "triangles": 72,
+      "mesh_count": 1,
+      "bones": 0
+    },
+    {
+      "file": "Environment/Props/Tool_Shovel.fbx",
+      "triangles": 44,
+      "mesh_count": 1,
+      "bones": 0
+    },
+    {
+      "file": "Environment/Props/Sandbag.fbx",
+      "triangles": 64,
+      "mesh_count": 1,
+      "bones": 0
+    },
+    {
+      "file": "Environment/Props/Mattress_Roll.fbx",
+      "triangles": 36,
+      "mesh_count": 1,
+      "bones": 0
+    },
+    {
+      "file": "Environment/Nature/Rubble_Cluster_1.fbx",
+      "triangles": 180,
+      "mesh_count": 1,
+      "bones": 0
+    },
+    {
+      "file": "Environment/Nature/Rubble_Cluster_2.fbx",
+      "triangles": 252,
+      "mesh_count": 1,
+      "bones": 0
+    },
+    {
+      "file": "Environment/Nature/Rubble_Cluster_3.fbx",
+      "triangles": 324,
+      "mesh_count": 1,
+      "bones": 0
+    },
+    {
+      "file": "Environment/Nature/Rubble_Cluster_4.fbx",
+      "triangles": 396,
+      "mesh_count": 1,
+      "bones": 0
+    },
+    {
+      "file": "Environment/Nature/DeadTree_1.fbx",
+      "triangles": 104,
+      "mesh_count": 1,
+      "bones": 0
+    },
+    {
+      "file": "Environment/Nature/DeadTree_2.fbx",
+      "triangles": 104,
+      "mesh_count": 1,
+      "bones": 0
+    },
+    {
+      "file": "Environment/Nature/DeadTree_3.fbx",
+      "triangles": 104,
+      "mesh_count": 1,
+      "bones": 0
+    },
+    {
+      "file": "Environment/Nature/AshRock_1.fbx",
+      "triangles": 56,
+      "mesh_count": 1,
+      "bones": 0
+    },
+    {
+      "file": "Environment/Nature/AshRock_2.fbx",
+      "triangles": 56,
+      "mesh_count": 1,
+      "bones": 0
+    },
+    {
+      "file": "Environment/Nature/AshRock_3.fbx",
+      "triangles": 56,
+      "mesh_count": 1,
+      "bones": 0
+    },
+    {
+      "file": "Environment/Nature/DeadGrass_Clump.fbx",
+      "triangles": 132,
+      "mesh_count": 1,
+      "bones": 0
+    },
+    {
+      "file": "Environment/Nature/Impact_Crater.fbx",
+      "triangles": 16,
+      "mesh_count": 1,
+      "bones": 0
+    },
+    {
+      "file": "Weapons/Parts/Receiver_Rifle.fbx",
+      "triangles": 88,
+      "mesh_count": 1,
+      "bones": 0
+    },
+    {
+      "file": "Weapons/Parts/Receiver_Heavy.fbx",
+      "triangles": 88,
+      "mesh_count": 1,
+      "bones": 0
+    },
+    {
+      "file": "Weapons/Parts/Receiver_Pistol.fbx",
+      "triangles": 44,
+      "mesh_count": 1,
+      "bones": 0
+    },
+    {
+      "file": "Weapons/Parts/Grip_Standard.fbx",
+      "triangles": 88,
+      "mesh_count": 1,
+      "bones": 0
+    },
+    {
+      "file": "Weapons/Parts/Barrel_Carbine.fbx",
+      "triangles": 72,
+      "mesh_count": 1,
+      "bones": 0
+    },
+    {
+      "file": "Weapons/Parts/Barrel_Long.fbx",
+      "triangles": 72,
+      "mesh_count": 1,
+      "bones": 0
+    },
+    {
+      "file": "Weapons/Parts/Barrel_Heavy.fbx",
+      "triangles": 72,
+      "mesh_count": 1,
+      "bones": 0
+    },
+    {
+      "file": "Weapons/Parts/Barrel_Pistol.fbx",
+      "triangles": 72,
+      "mesh_count": 1,
+      "bones": 0
+    },
+    {
+      "file": "Weapons/Parts/Stock_Full.fbx",
+      "triangles": 88,
+      "mesh_count": 1,
+      "bones": 0
+    },
+    {
+      "file": "Weapons/Parts/Stock_Wire.fbx",
+      "triangles": 72,
+      "mesh_count": 1,
+      "bones": 0
+    },
+    {
+      "file": "Weapons/Parts/Magazine_Box.fbx",
+      "triangles": 88,
+      "mesh_count": 1,
+      "bones": 0
+    },
+    {
+      "file": "Weapons/Parts/Magazine_Drum.fbx",
+      "triangles": 36,
+      "mesh_count": 1,
+      "bones": 0
+    },
+    {
+      "file": "Weapons/Parts/Sight_Reflex.fbx",
+      "triangles": 88,
+      "mesh_count": 1,
+      "bones": 0
+    },
+    {
+      "file": "Weapons/Parts/Sight_Scope.fbx",
+      "triangles": 36,
+      "mesh_count": 1,
+      "bones": 0
+    },
+    {
+      "file": "Weapons/Rifle_Bastion.fbx",
+      "triangles": 512,
+      "mesh_count": 1,
+      "bones": 0
+    },
+    {
+      "file": "Weapons/Rifle_Marksman.fbx",
+      "triangles": 460,
+      "mesh_count": 1,
+      "bones": 0
+    },
+    {
+      "file": "Weapons/Gun_Siege.fbx",
+      "triangles": 444,
+      "mesh_count": 1,
+      "bones": 0
+    },
+    {
+      "file": "Weapons/Pistol_Service.fbx",
+      "triangles": 204,
+      "mesh_count": 1,
+      "bones": 0
+    },
+    {
+      "file": "Weapons/Sawblade_Sword.fbx",
+      "triangles": 308,
+      "mesh_count": 1,
+      "bones": 0
+    },
+    {
+      "file": "Weapons/Axe_Breacher.fbx",
+      "triangles": 48,
+      "mesh_count": 1,
+      "bones": 0
+    },
+    {
+      "file": "Weapons/Blade_Combat.fbx",
+      "triangles": 104,
+      "mesh_count": 1,
+      "bones": 0
+    },
+    {
+      "file": "Environment/Architecture/Door_Armored.fbx",
+      "triangles": 88,
+      "mesh_count": 1,
+      "bones": 2
+    },
+    {
+      "file": "Characters/Presets/Human_Bastion_Merged.fbx",
+      "triangles": 4676,
+      "mesh_count": 1,
+      "bones": 20
+    },
+    {
+      "file": "Characters/Presets/Human_Bastion_Merged_LOD1.fbx",
+      "triangles": 2708,
+      "mesh_count": 1,
+      "bones": 20
+    },
+    {
+      "file": "Characters/Presets/Human_Bastion_Merged_LOD2.fbx",
+      "triangles": 1294,
+      "mesh_count": 1,
+      "bones": 20
+    },
+    {
+      "file": "Characters/Presets/Human_Unbound_Merged.fbx",
+      "triangles": 4820,
+      "mesh_count": 1,
+      "bones": 20
+    },
+    {
+      "file": "Characters/Presets/Human_Unbound_Merged_LOD1.fbx",
+      "triangles": 2796,
+      "mesh_count": 1,
+      "bones": 20
+    },
+    {
+      "file": "Characters/Presets/Human_Unbound_Merged_LOD2.fbx",
+      "triangles": 1330,
+      "mesh_count": 1,
+      "bones": 20
+    },
+    {
+      "file": "Characters/Presets/Human_Ascendant_Merged.fbx",
+      "triangles": 4964,
+      "mesh_count": 1,
+      "bones": 20
+    },
+    {
+      "file": "Characters/Presets/Human_Ascendant_Merged_LOD1.fbx",
+      "triangles": 2880,
+      "mesh_count": 1,
+      "bones": 20
+    },
+    {
+      "file": "Characters/Presets/Human_Ascendant_Merged_LOD2.fbx",
+      "triangles": 1372,
+      "mesh_count": 1,
+      "bones": 20
+    },
+    {
+      "file": "Characters/Presets/Human_Scavenger_Merged.fbx",
+      "triangles": 3160,
+      "mesh_count": 1,
+      "bones": 20
+    },
+    {
+      "file": "Characters/Presets/Human_Scavenger_Merged_LOD1.fbx",
+      "triangles": 1893,
+      "mesh_count": 1,
+      "bones": 20
+    },
+    {
+      "file": "Characters/Presets/Human_Scavenger_Merged_LOD2.fbx",
+      "triangles": 941,
+      "mesh_count": 1,
+      "bones": 20
+    }
+  ],
+  "animations": [
+    {
+      "file": "Animations/SK_Human_A/Reference_A.fbx",
+      "frame_start": 2.0,
+      "frame_end": 3.0,
+      "bones": 20,
+      "fcurves": 209
+    },
+    {
+      "file": "Animations/SK_Human_A/TurnBasis_Left.fbx",
+      "frame_start": 2.0,
+      "frame_end": 3.0,
+      "bones": 20,
+      "fcurves": 209
+    },
+    {
+      "file": "Animations/SK_Human_A/TurnBasis_Right.fbx",
+      "frame_start": 2.0,
+      "frame_end": 3.0,
+      "bones": 20,
+      "fcurves": 209
+    },
+    {
+      "file": "Animations/SK_Human_A/Idle.fbx",
+      "frame_start": 2.0,
+      "frame_end": 62.0,
+      "bones": 20,
+      "fcurves": 209
+    },
+    {
+      "file": "Animations/SK_Human_A/Walk.fbx",
+      "frame_start": 2.0,
+      "frame_end": 34.0,
+      "bones": 20,
+      "fcurves": 209
+    },
+    {
+      "file": "Animations/SK_Human_A/Run.fbx",
+      "frame_start": 2.0,
+      "frame_end": 26.0,
+      "bones": 20,
+      "fcurves": 209
+    },
+    {
+      "file": "Animations/SK_Human_A/TurnLeft90.fbx",
+      "frame_start": 2.0,
+      "frame_end": 32.0,
+      "bones": 20,
+      "fcurves": 209
+    },
+    {
+      "file": "Animations/SK_Human_A/TurnRight90.fbx",
+      "frame_start": 2.0,
+      "frame_end": 32.0,
+      "bones": 20,
+      "fcurves": 209
+    },
+    {
+      "file": "Animations/SK_Human_A/Attack.fbx",
+      "frame_start": 2.0,
+      "frame_end": 32.0,
+      "bones": 20,
+      "fcurves": 209
+    },
+    {
+      "file": "Animations/SK_Human_A/SpinAttack.fbx",
+      "frame_start": 2.0,
+      "frame_end": 50.0,
+      "bones": 20,
+      "fcurves": 209
+    },
+    {
+      "file": "Animations/SK_Human_A/Jump_Start.fbx",
+      "frame_start": 2.0,
+      "frame_end": 20.0,
+      "bones": 20,
+      "fcurves": 209
+    },
+    {
+      "file": "Animations/SK_Human_A/Jump_Loop.fbx",
+      "frame_start": 2.0,
+      "frame_end": 26.0,
+      "bones": 20,
+      "fcurves": 209
+    },
+    {
+      "file": "Animations/SK_Human_A/Jump_Land.fbx",
+      "frame_start": 2.0,
+      "frame_end": 20.0,
+      "bones": 20,
+      "fcurves": 209
+    },
+    {
+      "file": "Animations/SK_Human_A/Hit.fbx",
+      "frame_start": 2.0,
+      "frame_end": 22.0,
+      "bones": 20,
+      "fcurves": 209
+    },
+    {
+      "file": "Animations/SK_Human_A/Death.fbx",
+      "frame_start": 2.0,
+      "frame_end": 56.0,
+      "bones": 20,
+      "fcurves": 209
+    },
+    {
+      "file": "Animations/SK_Minoris_Razorling/Reference_A.fbx",
+      "frame_start": 2.0,
+      "frame_end": 3.0,
+      "bones": 25,
+      "fcurves": 259
+    },
+    {
+      "file": "Animations/SK_Minoris_Razorling/TurnBasis_Left.fbx",
+      "frame_start": 2.0,
+      "frame_end": 3.0,
+      "bones": 25,
+      "fcurves": 259
+    },
+    {
+      "file": "Animations/SK_Minoris_Razorling/TurnBasis_Right.fbx",
+      "frame_start": 2.0,
+      "frame_end": 3.0,
+      "bones": 25,
+      "fcurves": 259
+    },
+    {
+      "file": "Animations/SK_Minoris_Razorling/Idle.fbx",
+      "frame_start": 2.0,
+      "frame_end": 62.0,
+      "bones": 25,
+      "fcurves": 259
+    },
+    {
+      "file": "Animations/SK_Minoris_Razorling/Walk.fbx",
+      "frame_start": 2.0,
+      "frame_end": 34.0,
+      "bones": 25,
+      "fcurves": 259
+    },
+    {
+      "file": "Animations/SK_Minoris_Razorling/Run.fbx",
+      "frame_start": 2.0,
+      "frame_end": 26.0,
+      "bones": 25,
+      "fcurves": 259
+    },
+    {
+      "file": "Animations/SK_Minoris_Razorling/TurnLeft90.fbx",
+      "frame_start": 2.0,
+      "frame_end": 32.0,
+      "bones": 25,
+      "fcurves": 259
+    },
+    {
+      "file": "Animations/SK_Minoris_Razorling/TurnRight90.fbx",
+      "frame_start": 2.0,
+      "frame_end": 32.0,
+      "bones": 25,
+      "fcurves": 259
+    },
+    {
+      "file": "Animations/SK_Minoris_Razorling/Attack.fbx",
+      "frame_start": 2.0,
+      "frame_end": 32.0,
+      "bones": 25,
+      "fcurves": 259
+    },
+    {
+      "file": "Animations/SK_Minoris_Razorling/SpinAttack.fbx",
+      "frame_start": 2.0,
+      "frame_end": 50.0,
+      "bones": 25,
+      "fcurves": 259
+    },
+    {
+      "file": "Animations/SK_Minoris_Razorling/Jump_Start.fbx",
+      "frame_start": 2.0,
+      "frame_end": 20.0,
+      "bones": 25,
+      "fcurves": 259
+    },
+    {
+      "file": "Animations/SK_Minoris_Razorling/Jump_Loop.fbx",
+      "frame_start": 2.0,
+      "frame_end": 26.0,
+      "bones": 25,
+      "fcurves": 259
+    },
+    {
+      "file": "Animations/SK_Minoris_Razorling/Jump_Land.fbx",
+      "frame_start": 2.0,
+      "frame_end": 20.0,
+      "bones": 25,
+      "fcurves": 259
+    },
+    {
+      "file": "Animations/SK_Minoris_Razorling/Hit.fbx",
+      "frame_start": 2.0,
+      "frame_end": 22.0,
+      "bones": 25,
+      "fcurves": 259
+    },
+    {
+      "file": "Animations/SK_Minoris_Razorling/Death.fbx",
+      "frame_start": 2.0,
+      "frame_end": 56.0,
+      "bones": 25,
+      "fcurves": 259
+    },
+    {
+      "file": "Animations/SK_Minoris_Spitter/Reference_A.fbx",
+      "frame_start": 2.0,
+      "frame_end": 3.0,
+      "bones": 25,
+      "fcurves": 259
+    },
+    {
+      "file": "Animations/SK_Minoris_Spitter/TurnBasis_Left.fbx",
+      "frame_start": 2.0,
+      "frame_end": 3.0,
+      "bones": 25,
+      "fcurves": 259
+    },
+    {
+      "file": "Animations/SK_Minoris_Spitter/TurnBasis_Right.fbx",
+      "frame_start": 2.0,
+      "frame_end": 3.0,
+      "bones": 25,
+      "fcurves": 259
+    },
+    {
+      "file": "Animations/SK_Minoris_Spitter/Idle.fbx",
+      "frame_start": 2.0,
+      "frame_end": 62.0,
+      "bones": 25,
+      "fcurves": 259
+    },
+    {
+      "file": "Animations/SK_Minoris_Spitter/Walk.fbx",
+      "frame_start": 2.0,
+      "frame_end": 34.0,
+      "bones": 25,
+      "fcurves": 259
+    },
+    {
+      "file": "Animations/SK_Minoris_Spitter/Run.fbx",
+      "frame_start": 2.0,
+      "frame_end": 26.0,
+      "bones": 25,
+      "fcurves": 259
+    },
+    {
+      "file": "Animations/SK_Minoris_Spitter/TurnLeft90.fbx",
+      "frame_start": 2.0,
+      "frame_end": 32.0,
+      "bones": 25,
+      "fcurves": 259
+    },
+    {
+      "file": "Animations/SK_Minoris_Spitter/TurnRight90.fbx",
+      "frame_start": 2.0,
+      "frame_end": 32.0,
+      "bones": 25,
+      "fcurves": 259
+    },
+    {
+      "file": "Animations/SK_Minoris_Spitter/Attack.fbx",
+      "frame_start": 2.0,
+      "frame_end": 32.0,
+      "bones": 25,
+      "fcurves": 259
+    },
+    {
+      "file": "Animations/SK_Minoris_Spitter/SpinAttack.fbx",
+      "frame_start": 2.0,
+      "frame_end": 50.0,
+      "bones": 25,
+      "fcurves": 259
+    },
+    {
+      "file": "Animations/SK_Minoris_Spitter/Jump_Start.fbx",
+      "frame_start": 2.0,
+      "frame_end": 20.0,
+      "bones": 25,
+      "fcurves": 259
+    },
+    {
+      "file": "Animations/SK_Minoris_Spitter/Jump_Loop.fbx",
+      "frame_start": 2.0,
+      "frame_end": 26.0,
+      "bones": 25,
+      "fcurves": 259
+    },
+    {
+      "file": "Animations/SK_Minoris_Spitter/Jump_Land.fbx",
+      "frame_start": 2.0,
+      "frame_end": 20.0,
+      "bones": 25,
+      "fcurves": 259
+    },
+    {
+      "file": "Animations/SK_Minoris_Spitter/Hit.fbx",
+      "frame_start": 2.0,
+      "frame_end": 22.0,
+      "bones": 25,
+      "fcurves": 259
+    },
+    {
+      "file": "Animations/SK_Minoris_Spitter/Death.fbx",
+      "frame_start": 2.0,
+      "frame_end": 56.0,
+      "bones": 25,
+      "fcurves": 259
+    },
+    {
+      "file": "Animations/SK_Majoris_Broodguard/Reference_A.fbx",
+      "frame_start": 2.0,
+      "frame_end": 3.0,
+      "bones": 25,
+      "fcurves": 259
+    },
+    {
+      "file": "Animations/SK_Majoris_Broodguard/TurnBasis_Left.fbx",
+      "frame_start": 2.0,
+      "frame_end": 3.0,
+      "bones": 25,
+      "fcurves": 259
+    },
+    {
+      "file": "Animations/SK_Majoris_Broodguard/TurnBasis_Right.fbx",
+      "frame_start": 2.0,
+      "frame_end": 3.0,
+      "bones": 25,
+      "fcurves": 259
+    },
+    {
+      "file": "Animations/SK_Majoris_Broodguard/Idle.fbx",
+      "frame_start": 2.0,
+      "frame_end": 62.0,
+      "bones": 25,
+      "fcurves": 259
+    },
+    {
+      "file": "Animations/SK_Majoris_Broodguard/Walk.fbx",
+      "frame_start": 2.0,
+      "frame_end": 34.0,
+      "bones": 25,
+      "fcurves": 259
+    },
+    {
+      "file": "Animations/SK_Majoris_Broodguard/Run.fbx",
+      "frame_start": 2.0,
+      "frame_end": 26.0,
+      "bones": 25,
+      "fcurves": 259
+    },
+    {
+      "file": "Animations/SK_Majoris_Broodguard/TurnLeft90.fbx",
+      "frame_start": 2.0,
+      "frame_end": 32.0,
+      "bones": 25,
+      "fcurves": 259
+    },
+    {
+      "file": "Animations/SK_Majoris_Broodguard/TurnRight90.fbx",
+      "frame_start": 2.0,
+      "frame_end": 32.0,
+      "bones": 25,
+      "fcurves": 259
+    },
+    {
+      "file": "Animations/SK_Majoris_Broodguard/Attack.fbx",
+      "frame_start": 2.0,
+      "frame_end": 32.0,
+      "bones": 25,
+      "fcurves": 259
+    },
+    {
+      "file": "Animations/SK_Majoris_Broodguard/SpinAttack.fbx",
+      "frame_start": 2.0,
+      "frame_end": 50.0,
+      "bones": 25,
+      "fcurves": 259
+    },
+    {
+      "file": "Animations/SK_Majoris_Broodguard/Jump_Start.fbx",
+      "frame_start": 2.0,
+      "frame_end": 20.0,
+      "bones": 25,
+      "fcurves": 259
+    },
+    {
+      "file": "Animations/SK_Majoris_Broodguard/Jump_Loop.fbx",
+      "frame_start": 2.0,
+      "frame_end": 26.0,
+      "bones": 25,
+      "fcurves": 259
+    },
+    {
+      "file": "Animations/SK_Majoris_Broodguard/Jump_Land.fbx",
+      "frame_start": 2.0,
+      "frame_end": 20.0,
+      "bones": 25,
+      "fcurves": 259
+    },
+    {
+      "file": "Animations/SK_Majoris_Broodguard/Hit.fbx",
+      "frame_start": 2.0,
+      "frame_end": 22.0,
+      "bones": 25,
+      "fcurves": 259
+    },
+    {
+      "file": "Animations/SK_Majoris_Broodguard/Death.fbx",
+      "frame_start": 2.0,
+      "frame_end": 56.0,
+      "bones": 25,
+      "fcurves": 259
+    },
+    {
+      "file": "Animations/SK_Extremis_Veilreaper/Reference_A.fbx",
+      "frame_start": 2.0,
+      "frame_end": 3.0,
+      "bones": 25,
+      "fcurves": 259
+    },
+    {
+      "file": "Animations/SK_Extremis_Veilreaper/TurnBasis_Left.fbx",
+      "frame_start": 2.0,
+      "frame_end": 3.0,
+      "bones": 25,
+      "fcurves": 259
+    },
+    {
+      "file": "Animations/SK_Extremis_Veilreaper/TurnBasis_Right.fbx",
+      "frame_start": 2.0,
+      "frame_end": 3.0,
+      "bones": 25,
+      "fcurves": 259
+    },
+    {
+      "file": "Animations/SK_Extremis_Veilreaper/Idle.fbx",
+      "frame_start": 2.0,
+      "frame_end": 62.0,
+      "bones": 25,
+      "fcurves": 259
+    },
+    {
+      "file": "Animations/SK_Extremis_Veilreaper/Walk.fbx",
+      "frame_start": 2.0,
+      "frame_end": 34.0,
+      "bones": 25,
+      "fcurves": 259
+    },
+    {
+      "file": "Animations/SK_Extremis_Veilreaper/Run.fbx",
+      "frame_start": 2.0,
+      "frame_end": 26.0,
+      "bones": 25,
+      "fcurves": 259
+    },
+    {
+      "file": "Animations/SK_Extremis_Veilreaper/TurnLeft90.fbx",
+      "frame_start": 2.0,
+      "frame_end": 32.0,
+      "bones": 25,
+      "fcurves": 259
+    },
+    {
+      "file": "Animations/SK_Extremis_Veilreaper/TurnRight90.fbx",
+      "frame_start": 2.0,
+      "frame_end": 32.0,
+      "bones": 25,
+      "fcurves": 259
+    },
+    {
+      "file": "Animations/SK_Extremis_Veilreaper/Attack.fbx",
+      "frame_start": 2.0,
+      "frame_end": 32.0,
+      "bones": 25,
+      "fcurves": 259
+    },
+    {
+      "file": "Animations/SK_Extremis_Veilreaper/SpinAttack.fbx",
+      "frame_start": 2.0,
+      "frame_end": 50.0,
+      "bones": 25,
+      "fcurves": 259
+    },
+    {
+      "file": "Animations/SK_Extremis_Veilreaper/Jump_Start.fbx",
+      "frame_start": 2.0,
+      "frame_end": 20.0,
+      "bones": 25,
+      "fcurves": 259
+    },
+    {
+      "file": "Animations/SK_Extremis_Veilreaper/Jump_Loop.fbx",
+      "frame_start": 2.0,
+      "frame_end": 26.0,
+      "bones": 25,
+      "fcurves": 259
+    },
+    {
+      "file": "Animations/SK_Extremis_Veilreaper/Jump_Land.fbx",
+      "frame_start": 2.0,
+      "frame_end": 20.0,
+      "bones": 25,
+      "fcurves": 259
+    },
+    {
+      "file": "Animations/SK_Extremis_Veilreaper/Hit.fbx",
+      "frame_start": 2.0,
+      "frame_end": 22.0,
+      "bones": 25,
+      "fcurves": 259
+    },
+    {
+      "file": "Animations/SK_Extremis_Veilreaper/Death.fbx",
+      "frame_start": 2.0,
+      "frame_end": 56.0,
+      "bones": 25,
+      "fcurves": 259
+    },
+    {
+      "file": "Animations/SK_Terminus_Siegeborn/Reference_A.fbx",
+      "frame_start": 2.0,
+      "frame_end": 3.0,
+      "bones": 25,
+      "fcurves": 259
+    },
+    {
+      "file": "Animations/SK_Terminus_Siegeborn/TurnBasis_Left.fbx",
+      "frame_start": 2.0,
+      "frame_end": 3.0,
+      "bones": 25,
+      "fcurves": 259
+    },
+    {
+      "file": "Animations/SK_Terminus_Siegeborn/TurnBasis_Right.fbx",
+      "frame_start": 2.0,
+      "frame_end": 3.0,
+      "bones": 25,
+      "fcurves": 259
+    },
+    {
+      "file": "Animations/SK_Terminus_Siegeborn/Idle.fbx",
+      "frame_start": 2.0,
+      "frame_end": 62.0,
+      "bones": 25,
+      "fcurves": 259
+    },
+    {
+      "file": "Animations/SK_Terminus_Siegeborn/Walk.fbx",
+      "frame_start": 2.0,
+      "frame_end": 34.0,
+      "bones": 25,
+      "fcurves": 259
+    },
+    {
+      "file": "Animations/SK_Terminus_Siegeborn/Run.fbx",
+      "frame_start": 2.0,
+      "frame_end": 26.0,
+      "bones": 25,
+      "fcurves": 259
+    },
+    {
+      "file": "Animations/SK_Terminus_Siegeborn/TurnLeft90.fbx",
+      "frame_start": 2.0,
+      "frame_end": 32.0,
+      "bones": 25,
+      "fcurves": 259
+    },
+    {
+      "file": "Animations/SK_Terminus_Siegeborn/TurnRight90.fbx",
+      "frame_start": 2.0,
+      "frame_end": 32.0,
+      "bones": 25,
+      "fcurves": 259
+    },
+    {
+      "file": "Animations/SK_Terminus_Siegeborn/Attack.fbx",
+      "frame_start": 2.0,
+      "frame_end": 32.0,
+      "bones": 25,
+      "fcurves": 259
+    },
+    {
+      "file": "Animations/SK_Terminus_Siegeborn/SpinAttack.fbx",
+      "frame_start": 2.0,
+      "frame_end": 50.0,
+      "bones": 25,
+      "fcurves": 259
+    },
+    {
+      "file": "Animations/SK_Terminus_Siegeborn/Jump_Start.fbx",
+      "frame_start": 2.0,
+      "frame_end": 20.0,
+      "bones": 25,
+      "fcurves": 259
+    },
+    {
+      "file": "Animations/SK_Terminus_Siegeborn/Jump_Loop.fbx",
+      "frame_start": 2.0,
+      "frame_end": 26.0,
+      "bones": 25,
+      "fcurves": 259
+    },
+    {
+      "file": "Animations/SK_Terminus_Siegeborn/Jump_Land.fbx",
+      "frame_start": 2.0,
+      "frame_end": 20.0,
+      "bones": 25,
+      "fcurves": 259
+    },
+    {
+      "file": "Animations/SK_Terminus_Siegeborn/Hit.fbx",
+      "frame_start": 2.0,
+      "frame_end": 22.0,
+      "bones": 25,
+      "fcurves": 259
+    },
+    {
+      "file": "Animations/SK_Terminus_Siegeborn/Death.fbx",
+      "frame_start": 2.0,
+      "frame_end": 56.0,
+      "bones": 25,
+      "fcurves": 259
+    },
+    {
+      "file": "Animations/SK_Door/Open.fbx",
+      "frame_start": 2.0,
+      "frame_end": 32.0,
+      "bones": 2,
+      "fcurves": 29
+    },
+    {
+      "file": "Animations/SK_Door/Close.fbx",
+      "frame_start": 2.0,
+      "frame_end": 32.0,
+      "bones": 2,
+      "fcurves": 29
+    }
+  ],
+  "passed": true
+}

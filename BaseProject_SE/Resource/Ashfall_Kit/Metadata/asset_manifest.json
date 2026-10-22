@@ -1,0 +1,1522 @@
+[
+  {
+    "id": "Body_Undersuit",
+    "category": "Characters/Parts",
+    "triangles": 1064,
+    "meshes": 1,
+    "material_slots_per_mesh": 1,
+    "rig": "SK_Human_A",
+    "notes": "",
+    "fbx": "Characters/Parts/Body_Undersuit.fbx"
+  },
+  {
+    "id": "Torso_Bastion",
+    "category": "Characters/Parts",
+    "triangles": 500,
+    "meshes": 1,
+    "material_slots_per_mesh": 1,
+    "rig": "SK_Human_A",
+    "notes": "",
+    "fbx": "Characters/Parts/Torso_Bastion.fbx"
+  },
+  {
+    "id": "Waist_Bastion",
+    "category": "Characters/Parts",
+    "triangles": 308,
+    "meshes": 1,
+    "material_slots_per_mesh": 1,
+    "rig": "SK_Human_A",
+    "notes": "",
+    "fbx": "Characters/Parts/Waist_Bastion.fbx"
+  },
+  {
+    "id": "Shoulder_Bastion_L",
+    "category": "Characters/Parts",
+    "triangles": 260,
+    "meshes": 1,
+    "material_slots_per_mesh": 1,
+    "rig": "SK_Human_A",
+    "notes": "",
+    "fbx": "Characters/Parts/Shoulder_Bastion_L.fbx"
+  },
+  {
+    "id": "Arm_Bastion_L",
+    "category": "Characters/Parts",
+    "triangles": 280,
+    "meshes": 1,
+    "material_slots_per_mesh": 1,
+    "rig": "SK_Human_A",
+    "notes": "",
+    "fbx": "Characters/Parts/Arm_Bastion_L.fbx"
+  },
+  {
+    "id": "Leg_Bastion_L",
+    "category": "Characters/Parts",
+    "triangles": 224,
+    "meshes": 1,
+    "material_slots_per_mesh": 1,
+    "rig": "SK_Human_A",
+    "notes": "",
+    "fbx": "Characters/Parts/Leg_Bastion_L.fbx"
+  },
+  {
+    "id": "Boot_Bastion_L",
+    "category": "Characters/Parts",
+    "triangles": 88,
+    "meshes": 1,
+    "material_slots_per_mesh": 1,
+    "rig": "SK_Human_A",
+    "notes": "",
+    "fbx": "Characters/Parts/Boot_Bastion_L.fbx"
+  },
+  {
+    "id": "Shoulder_Bastion_R",
+    "category": "Characters/Parts",
+    "triangles": 260,
+    "meshes": 1,
+    "material_slots_per_mesh": 1,
+    "rig": "SK_Human_A",
+    "notes": "",
+    "fbx": "Characters/Parts/Shoulder_Bastion_R.fbx"
+  },
+  {
+    "id": "Arm_Bastion_R",
+    "category": "Characters/Parts",
+    "triangles": 280,
+    "meshes": 1,
+    "material_slots_per_mesh": 1,
+    "rig": "SK_Human_A",
+    "notes": "",
+    "fbx": "Characters/Parts/Arm_Bastion_R.fbx"
+  },
+  {
+    "id": "Leg_Bastion_R",
+    "category": "Characters/Parts",
+    "triangles": 224,
+    "meshes": 1,
+    "material_slots_per_mesh": 1,
+    "rig": "SK_Human_A",
+    "notes": "",
+    "fbx": "Characters/Parts/Leg_Bastion_R.fbx"
+  },
+  {
+    "id": "Boot_Bastion_R",
+    "category": "Characters/Parts",
+    "triangles": 88,
+    "meshes": 1,
+    "material_slots_per_mesh": 1,
+    "rig": "SK_Human_A",
+    "notes": "",
+    "fbx": "Characters/Parts/Boot_Bastion_R.fbx"
+  },
+  {
+    "id": "Torso_Unbound",
+    "category": "Characters/Parts",
+    "triangles": 500,
+    "meshes": 1,
+    "material_slots_per_mesh": 1,
+    "rig": "SK_Human_A",
+    "notes": "",
+    "fbx": "Characters/Parts/Torso_Unbound.fbx"
+  },
+  {
+    "id": "Waist_Unbound",
+    "category": "Characters/Parts",
+    "triangles": 308,
+    "meshes": 1,
+    "material_slots_per_mesh": 1,
+    "rig": "SK_Human_A",
+    "notes": "",
+    "fbx": "Characters/Parts/Waist_Unbound.fbx"
+  },
+  {
+    "id": "Shoulder_Unbound_L",
+    "category": "Characters/Parts",
+    "triangles": 296,
+    "meshes": 1,
+    "material_slots_per_mesh": 1,
+    "rig": "SK_Human_A",
+    "notes": "",
+    "fbx": "Characters/Parts/Shoulder_Unbound_L.fbx"
+  },
+  {
+    "id": "Arm_Unbound_L",
+    "category": "Characters/Parts",
+    "triangles": 280,
+    "meshes": 1,
+    "material_slots_per_mesh": 1,
+    "rig": "SK_Human_A",
+    "notes": "",
+    "fbx": "Characters/Parts/Arm_Unbound_L.fbx"
+  },
+  {
+    "id": "Leg_Unbound_L",
+    "category": "Characters/Parts",
+    "triangles": 224,
+    "meshes": 1,
+    "material_slots_per_mesh": 1,
+    "rig": "SK_Human_A",
+    "notes": "",
+    "fbx": "Characters/Parts/Leg_Unbound_L.fbx"
+  },
+  {
+    "id": "Boot_Unbound_L",
+    "category": "Characters/Parts",
+    "triangles": 88,
+    "meshes": 1,
+    "material_slots_per_mesh": 1,
+    "rig": "SK_Human_A",
+    "notes": "",
+    "fbx": "Characters/Parts/Boot_Unbound_L.fbx"
+  },
+  {
+    "id": "Shoulder_Unbound_R",
+    "category": "Characters/Parts",
+    "triangles": 296,
+    "meshes": 1,
+    "material_slots_per_mesh": 1,
+    "rig": "SK_Human_A",
+    "notes": "",
+    "fbx": "Characters/Parts/Shoulder_Unbound_R.fbx"
+  },
+  {
+    "id": "Arm_Unbound_R",
+    "category": "Characters/Parts",
+    "triangles": 280,
+    "meshes": 1,
+    "material_slots_per_mesh": 1,
+    "rig": "SK_Human_A",
+    "notes": "",
+    "fbx": "Characters/Parts/Arm_Unbound_R.fbx"
+  },
+  {
+    "id": "Leg_Unbound_R",
+    "category": "Characters/Parts",
+    "triangles": 224,
+    "meshes": 1,
+    "material_slots_per_mesh": 1,
+    "rig": "SK_Human_A",
+    "notes": "",
+    "fbx": "Characters/Parts/Leg_Unbound_R.fbx"
+  },
+  {
+    "id": "Boot_Unbound_R",
+    "category": "Characters/Parts",
+    "triangles": 88,
+    "meshes": 1,
+    "material_slots_per_mesh": 1,
+    "rig": "SK_Human_A",
+    "notes": "",
+    "fbx": "Characters/Parts/Boot_Unbound_R.fbx"
+  },
+  {
+    "id": "Torso_Ascendant",
+    "category": "Characters/Parts",
+    "triangles": 572,
+    "meshes": 1,
+    "material_slots_per_mesh": 1,
+    "rig": "SK_Human_A",
+    "notes": "",
+    "fbx": "Characters/Parts/Torso_Ascendant.fbx"
+  },
+  {
+    "id": "Waist_Ascendant",
+    "category": "Characters/Parts",
+    "triangles": 308,
+    "meshes": 1,
+    "material_slots_per_mesh": 1,
+    "rig": "SK_Human_A",
+    "notes": "",
+    "fbx": "Characters/Parts/Waist_Ascendant.fbx"
+  },
+  {
+    "id": "Shoulder_Ascendant_L",
+    "category": "Characters/Parts",
+    "triangles": 296,
+    "meshes": 1,
+    "material_slots_per_mesh": 1,
+    "rig": "SK_Human_A",
+    "notes": "",
+    "fbx": "Characters/Parts/Shoulder_Ascendant_L.fbx"
+  },
+  {
+    "id": "Arm_Ascendant_L",
+    "category": "Characters/Parts",
+    "triangles": 316,
+    "meshes": 1,
+    "material_slots_per_mesh": 1,
+    "rig": "SK_Human_A",
+    "notes": "",
+    "fbx": "Characters/Parts/Arm_Ascendant_L.fbx"
+  },
+  {
+    "id": "Leg_Ascendant_L",
+    "category": "Characters/Parts",
+    "triangles": 224,
+    "meshes": 1,
+    "material_slots_per_mesh": 1,
+    "rig": "SK_Human_A",
+    "notes": "",
+    "fbx": "Characters/Parts/Leg_Ascendant_L.fbx"
+  },
+  {
+    "id": "Boot_Ascendant_L",
+    "category": "Characters/Parts",
+    "triangles": 88,
+    "meshes": 1,
+    "material_slots_per_mesh": 1,
+    "rig": "SK_Human_A",
+    "notes": "",
+    "fbx": "Characters/Parts/Boot_Ascendant_L.fbx"
+  },
+  {
+    "id": "Shoulder_Ascendant_R",
+    "category": "Characters/Parts",
+    "triangles": 296,
+    "meshes": 1,
+    "material_slots_per_mesh": 1,
+    "rig": "SK_Human_A",
+    "notes": "",
+    "fbx": "Characters/Parts/Shoulder_Ascendant_R.fbx"
+  },
+  {
+    "id": "Arm_Ascendant_R",
+    "category": "Characters/Parts",
+    "triangles": 316,
+    "meshes": 1,
+    "material_slots_per_mesh": 1,
+    "rig": "SK_Human_A",
+    "notes": "",
+    "fbx": "Characters/Parts/Arm_Ascendant_R.fbx"
+  },
+  {
+    "id": "Leg_Ascendant_R",
+    "category": "Characters/Parts",
+    "triangles": 224,
+    "meshes": 1,
+    "material_slots_per_mesh": 1,
+    "rig": "SK_Human_A",
+    "notes": "",
+    "fbx": "Characters/Parts/Leg_Ascendant_R.fbx"
+  },
+  {
+    "id": "Boot_Ascendant_R",
+    "category": "Characters/Parts",
+    "triangles": 88,
+    "meshes": 1,
+    "material_slots_per_mesh": 1,
+    "rig": "SK_Human_A",
+    "notes": "",
+    "fbx": "Characters/Parts/Boot_Ascendant_R.fbx"
+  },
+  {
+    "id": "Hand_Glove_L",
+    "category": "Characters/Parts",
+    "triangles": 176,
+    "meshes": 1,
+    "material_slots_per_mesh": 1,
+    "rig": "SK_Human_A",
+    "notes": "",
+    "fbx": "Characters/Parts/Hand_Glove_L.fbx"
+  },
+  {
+    "id": "Hand_Glove_R",
+    "category": "Characters/Parts",
+    "triangles": 176,
+    "meshes": 1,
+    "material_slots_per_mesh": 1,
+    "rig": "SK_Human_A",
+    "notes": "",
+    "fbx": "Characters/Parts/Hand_Glove_R.fbx"
+  },
+  {
+    "id": "Helmet_Bastion",
+    "category": "Characters/Parts",
+    "triangles": 576,
+    "meshes": 1,
+    "material_slots_per_mesh": 1,
+    "rig": "SK_Human_A",
+    "notes": "",
+    "fbx": "Characters/Parts/Helmet_Bastion.fbx"
+  },
+  {
+    "id": "Helmet_Unbound",
+    "category": "Characters/Parts",
+    "triangles": 648,
+    "meshes": 1,
+    "material_slots_per_mesh": 1,
+    "rig": "SK_Human_A",
+    "notes": "",
+    "fbx": "Characters/Parts/Helmet_Unbound.fbx"
+  },
+  {
+    "id": "Helmet_Ascendant",
+    "category": "Characters/Parts",
+    "triangles": 648,
+    "meshes": 1,
+    "material_slots_per_mesh": 1,
+    "rig": "SK_Human_A",
+    "notes": "",
+    "fbx": "Characters/Parts/Helmet_Ascendant.fbx"
+  },
+  {
+    "id": "Head_Cranium",
+    "category": "Characters/Parts",
+    "triangles": 196,
+    "meshes": 1,
+    "material_slots_per_mesh": 1,
+    "rig": "SK_Human_A",
+    "notes": "",
+    "fbx": "Characters/Parts/Head_Cranium.fbx"
+  },
+  {
+    "id": "Face_Veteran",
+    "category": "Characters/Parts",
+    "triangles": 560,
+    "meshes": 1,
+    "material_slots_per_mesh": 1,
+    "rig": "SK_Human_A",
+    "notes": "",
+    "fbx": "Characters/Parts/Face_Veteran.fbx"
+  },
+  {
+    "id": "Face_Ashborn",
+    "category": "Characters/Parts",
+    "triangles": 560,
+    "meshes": 1,
+    "material_slots_per_mesh": 1,
+    "rig": "SK_Human_A",
+    "notes": "",
+    "fbx": "Characters/Parts/Face_Ashborn.fbx"
+  },
+  {
+    "id": "Hair_Cropped",
+    "category": "Characters/Parts",
+    "triangles": 80,
+    "meshes": 1,
+    "material_slots_per_mesh": 1,
+    "rig": "SK_Human_A",
+    "notes": "",
+    "fbx": "Characters/Parts/Hair_Cropped.fbx"
+  },
+  {
+    "id": "Face_Respirator",
+    "category": "Characters/Parts",
+    "triangles": 100,
+    "meshes": 1,
+    "material_slots_per_mesh": 1,
+    "rig": "SK_Human_A",
+    "notes": "",
+    "fbx": "Characters/Parts/Face_Respirator.fbx"
+  },
+  {
+    "id": "Torso_Scavenger",
+    "category": "Characters/Parts",
+    "triangles": 420,
+    "meshes": 1,
+    "material_slots_per_mesh": 1,
+    "rig": "SK_Human_A",
+    "notes": "",
+    "fbx": "Characters/Parts/Torso_Scavenger.fbx"
+  },
+  {
+    "id": "Waist_Scavenger",
+    "category": "Characters/Parts",
+    "triangles": 88,
+    "meshes": 1,
+    "material_slots_per_mesh": 1,
+    "rig": "SK_Human_A",
+    "notes": "",
+    "fbx": "Characters/Parts/Waist_Scavenger.fbx"
+  },
+  {
+    "id": "Arm_Scavenger_L",
+    "category": "Characters/Parts",
+    "triangles": 56,
+    "meshes": 1,
+    "material_slots_per_mesh": 1,
+    "rig": "SK_Human_A",
+    "notes": "",
+    "fbx": "Characters/Parts/Arm_Scavenger_L.fbx"
+  },
+  {
+    "id": "Leg_Scavenger_L",
+    "category": "Characters/Parts",
+    "triangles": 56,
+    "meshes": 1,
+    "material_slots_per_mesh": 1,
+    "rig": "SK_Human_A",
+    "notes": "",
+    "fbx": "Characters/Parts/Leg_Scavenger_L.fbx"
+  },
+  {
+    "id": "Boot_Scavenger_L",
+    "category": "Characters/Parts",
+    "triangles": 44,
+    "meshes": 1,
+    "material_slots_per_mesh": 1,
+    "rig": "SK_Human_A",
+    "notes": "",
+    "fbx": "Characters/Parts/Boot_Scavenger_L.fbx"
+  },
+  {
+    "id": "Arm_Scavenger_R",
+    "category": "Characters/Parts",
+    "triangles": 56,
+    "meshes": 1,
+    "material_slots_per_mesh": 1,
+    "rig": "SK_Human_A",
+    "notes": "",
+    "fbx": "Characters/Parts/Arm_Scavenger_R.fbx"
+  },
+  {
+    "id": "Leg_Scavenger_R",
+    "category": "Characters/Parts",
+    "triangles": 56,
+    "meshes": 1,
+    "material_slots_per_mesh": 1,
+    "rig": "SK_Human_A",
+    "notes": "",
+    "fbx": "Characters/Parts/Leg_Scavenger_R.fbx"
+  },
+  {
+    "id": "Boot_Scavenger_R",
+    "category": "Characters/Parts",
+    "triangles": 44,
+    "meshes": 1,
+    "material_slots_per_mesh": 1,
+    "rig": "SK_Human_A",
+    "notes": "",
+    "fbx": "Characters/Parts/Boot_Scavenger_R.fbx"
+  },
+  {
+    "id": "Back_Reactor",
+    "category": "Characters/Parts",
+    "triangles": 156,
+    "meshes": 1,
+    "material_slots_per_mesh": 1,
+    "rig": "SK_Human_A",
+    "notes": "",
+    "fbx": "Characters/Parts/Back_Reactor.fbx"
+  },
+  {
+    "id": "Back_FieldPack",
+    "category": "Characters/Parts",
+    "triangles": 88,
+    "meshes": 1,
+    "material_slots_per_mesh": 1,
+    "rig": "SK_Human_A",
+    "notes": "",
+    "fbx": "Characters/Parts/Back_FieldPack.fbx"
+  },
+  {
+    "id": "Tabard_Armored",
+    "category": "Characters/Parts",
+    "triangles": 16,
+    "meshes": 1,
+    "material_slots_per_mesh": 1,
+    "rig": "SK_Human_A",
+    "notes": "",
+    "fbx": "Characters/Parts/Tabard_Armored.fbx"
+  },
+  {
+    "id": "Human_Bastion",
+    "category": "Characters/Presets",
+    "triangles": 4676,
+    "meshes": 16,
+    "material_slots_per_mesh": 1,
+    "rig": "SK_Human_A",
+    "notes": "Common skeleton; replace mesh slots without moving their origins.",
+    "fbx": "Characters/Presets/Human_Bastion.fbx"
+  },
+  {
+    "id": "Human_Unbound",
+    "category": "Characters/Presets",
+    "triangles": 4820,
+    "meshes": 16,
+    "material_slots_per_mesh": 1,
+    "rig": "SK_Human_A",
+    "notes": "Common skeleton; replace mesh slots without moving their origins.",
+    "fbx": "Characters/Presets/Human_Unbound.fbx"
+  },
+  {
+    "id": "Human_Ascendant",
+    "category": "Characters/Presets",
+    "triangles": 4964,
+    "meshes": 16,
+    "material_slots_per_mesh": 1,
+    "rig": "SK_Human_A",
+    "notes": "Common skeleton; replace mesh slots without moving their origins.",
+    "fbx": "Characters/Presets/Human_Ascendant.fbx"
+  },
+  {
+    "id": "Human_Scavenger",
+    "category": "Characters/Presets",
+    "triangles": 3160,
+    "meshes": 15,
+    "material_slots_per_mesh": 1,
+    "rig": "SK_Human_A",
+    "notes": "Common skeleton; replace mesh slots without moving their origins.",
+    "fbx": "Characters/Presets/Human_Scavenger.fbx"
+  },
+  {
+    "id": "Minoris_Razorling",
+    "category": "Creatures",
+    "triangles": 4320,
+    "meshes": 1,
+    "material_slots_per_mesh": 1,
+    "rig": "SK_Minoris_Razorling",
+    "notes": "",
+    "fbx": "Creatures/Minoris_Razorling.fbx"
+  },
+  {
+    "id": "Minoris_Razorling_LOD1",
+    "category": "Creatures",
+    "triangles": 2358,
+    "meshes": 1,
+    "material_slots_per_mesh": 1,
+    "rig": "SK_Minoris_Razorling",
+    "notes": "Distance LOD; same rest pose and weights.",
+    "fbx": "Creatures/Minoris_Razorling_LOD1.fbx"
+  },
+  {
+    "id": "Minoris_Razorling_LOD2",
+    "category": "Creatures",
+    "triangles": 1128,
+    "meshes": 1,
+    "material_slots_per_mesh": 1,
+    "rig": "SK_Minoris_Razorling",
+    "notes": "Distance LOD; same rest pose and weights.",
+    "fbx": "Creatures/Minoris_Razorling_LOD2.fbx"
+  },
+  {
+    "id": "Minoris_Spitter",
+    "category": "Creatures",
+    "triangles": 4476,
+    "meshes": 1,
+    "material_slots_per_mesh": 1,
+    "rig": "SK_Minoris_Spitter",
+    "notes": "",
+    "fbx": "Creatures/Minoris_Spitter.fbx"
+  },
+  {
+    "id": "Minoris_Spitter_LOD1",
+    "category": "Creatures",
+    "triangles": 2442,
+    "meshes": 1,
+    "material_slots_per_mesh": 1,
+    "rig": "SK_Minoris_Spitter",
+    "notes": "Distance LOD; same rest pose and weights.",
+    "fbx": "Creatures/Minoris_Spitter_LOD1.fbx"
+  },
+  {
+    "id": "Minoris_Spitter_LOD2",
+    "category": "Creatures",
+    "triangles": 1169,
+    "meshes": 1,
+    "material_slots_per_mesh": 1,
+    "rig": "SK_Minoris_Spitter",
+    "notes": "Distance LOD; same rest pose and weights.",
+    "fbx": "Creatures/Minoris_Spitter_LOD2.fbx"
+  },
+  {
+    "id": "Majoris_Broodguard",
+    "category": "Creatures",
+    "triangles": 4392,
+    "meshes": 1,
+    "material_slots_per_mesh": 1,
+    "rig": "SK_Majoris_Broodguard",
+    "notes": "",
+    "fbx": "Creatures/Majoris_Broodguard.fbx"
+  },
+  {
+    "id": "Majoris_Broodguard_LOD1",
+    "category": "Creatures",
+    "triangles": 2396,
+    "meshes": 1,
+    "material_slots_per_mesh": 1,
+    "rig": "SK_Majoris_Broodguard",
+    "notes": "Distance LOD; same rest pose and weights.",
+    "fbx": "Creatures/Majoris_Broodguard_LOD1.fbx"
+  },
+  {
+    "id": "Majoris_Broodguard_LOD2",
+    "category": "Creatures",
+    "triangles": 1144,
+    "meshes": 1,
+    "material_slots_per_mesh": 1,
+    "rig": "SK_Majoris_Broodguard",
+    "notes": "Distance LOD; same rest pose and weights.",
+    "fbx": "Creatures/Majoris_Broodguard_LOD2.fbx"
+  },
+  {
+    "id": "Extremis_Veilreaper",
+    "category": "Creatures",
+    "triangles": 4632,
+    "meshes": 1,
+    "material_slots_per_mesh": 1,
+    "rig": "SK_Extremis_Veilreaper",
+    "notes": "",
+    "fbx": "Creatures/Extremis_Veilreaper.fbx"
+  },
+  {
+    "id": "Extremis_Veilreaper_LOD1",
+    "category": "Creatures",
+    "triangles": 2526,
+    "meshes": 1,
+    "material_slots_per_mesh": 1,
+    "rig": "SK_Extremis_Veilreaper",
+    "notes": "Distance LOD; same rest pose and weights.",
+    "fbx": "Creatures/Extremis_Veilreaper_LOD1.fbx"
+  },
+  {
+    "id": "Extremis_Veilreaper_LOD2",
+    "category": "Creatures",
+    "triangles": 1205,
+    "meshes": 1,
+    "material_slots_per_mesh": 1,
+    "rig": "SK_Extremis_Veilreaper",
+    "notes": "Distance LOD; same rest pose and weights.",
+    "fbx": "Creatures/Extremis_Veilreaper_LOD2.fbx"
+  },
+  {
+    "id": "Terminus_Siegeborn",
+    "category": "Creatures",
+    "triangles": 4644,
+    "meshes": 1,
+    "material_slots_per_mesh": 1,
+    "rig": "SK_Terminus_Siegeborn",
+    "notes": "",
+    "fbx": "Creatures/Terminus_Siegeborn.fbx"
+  },
+  {
+    "id": "Terminus_Siegeborn_LOD1",
+    "category": "Creatures",
+    "triangles": 2536,
+    "meshes": 1,
+    "material_slots_per_mesh": 1,
+    "rig": "SK_Terminus_Siegeborn",
+    "notes": "Distance LOD; same rest pose and weights.",
+    "fbx": "Creatures/Terminus_Siegeborn_LOD1.fbx"
+  },
+  {
+    "id": "Terminus_Siegeborn_LOD2",
+    "category": "Creatures",
+    "triangles": 1212,
+    "meshes": 1,
+    "material_slots_per_mesh": 1,
+    "rig": "SK_Terminus_Siegeborn",
+    "notes": "Distance LOD; same rest pose and weights.",
+    "fbx": "Creatures/Terminus_Siegeborn_LOD2.fbx"
+  },
+  {
+    "id": "Floor_4m",
+    "category": "Environment/Architecture",
+    "triangles": 44,
+    "meshes": 1,
+    "material_slots_per_mesh": 1,
+    "rig": null,
+    "notes": "4m grid; top surface Z=0; origin is lower-left corner.",
+    "fbx": "Environment/Architecture/Floor_4m.fbx"
+  },
+  {
+    "id": "Floor_2m",
+    "category": "Environment/Architecture",
+    "triangles": 44,
+    "meshes": 1,
+    "material_slots_per_mesh": 1,
+    "rig": null,
+    "notes": "2m grid; top surface Z=0.",
+    "fbx": "Environment/Architecture/Floor_2m.fbx"
+  },
+  {
+    "id": "Wall_Solid_4m",
+    "category": "Environment/Architecture",
+    "triangles": 132,
+    "meshes": 1,
+    "material_slots_per_mesh": 1,
+    "rig": null,
+    "notes": "",
+    "fbx": "Environment/Architecture/Wall_Solid_4m.fbx"
+  },
+  {
+    "id": "Wall_Door_4m",
+    "category": "Environment/Architecture",
+    "triangles": 132,
+    "meshes": 1,
+    "material_slots_per_mesh": 1,
+    "rig": null,
+    "notes": "",
+    "fbx": "Environment/Architecture/Wall_Door_4m.fbx"
+  },
+  {
+    "id": "Wall_Window_4m",
+    "category": "Environment/Architecture",
+    "triangles": 264,
+    "meshes": 1,
+    "material_slots_per_mesh": 1,
+    "rig": null,
+    "notes": "",
+    "fbx": "Environment/Architecture/Wall_Window_4m.fbx"
+  },
+  {
+    "id": "Wall_Ruined_4m_1",
+    "category": "Environment/Architecture",
+    "triangles": 124,
+    "meshes": 1,
+    "material_slots_per_mesh": 1,
+    "rig": null,
+    "notes": "",
+    "fbx": "Environment/Architecture/Wall_Ruined_4m_1.fbx"
+  },
+  {
+    "id": "Wall_Ruined_4m_2",
+    "category": "Environment/Architecture",
+    "triangles": 124,
+    "meshes": 1,
+    "material_slots_per_mesh": 1,
+    "rig": null,
+    "notes": "",
+    "fbx": "Environment/Architecture/Wall_Ruined_4m_2.fbx"
+  },
+  {
+    "id": "Pillar_Gothic_3m",
+    "category": "Environment/Architecture",
+    "triangles": 132,
+    "meshes": 1,
+    "material_slots_per_mesh": 1,
+    "rig": null,
+    "notes": "",
+    "fbx": "Environment/Architecture/Pillar_Gothic_3m.fbx"
+  },
+  {
+    "id": "Arch_Point_4m",
+    "category": "Environment/Architecture",
+    "triangles": 256,
+    "meshes": 1,
+    "material_slots_per_mesh": 1,
+    "rig": null,
+    "notes": "Centered portal; 4m overall bay.",
+    "fbx": "Environment/Architecture/Arch_Point_4m.fbx"
+  },
+  {
+    "id": "Buttress_3m",
+    "category": "Environment/Architecture",
+    "triangles": 20,
+    "meshes": 1,
+    "material_slots_per_mesh": 1,
+    "rig": null,
+    "notes": "",
+    "fbx": "Environment/Architecture/Buttress_3m.fbx"
+  },
+  {
+    "id": "Roof_Flat_4m",
+    "category": "Environment/Architecture",
+    "triangles": 88,
+    "meshes": 1,
+    "material_slots_per_mesh": 1,
+    "rig": null,
+    "notes": "",
+    "fbx": "Environment/Architecture/Roof_Flat_4m.fbx"
+  },
+  {
+    "id": "Stairs_2x3m",
+    "category": "Environment/Architecture",
+    "triangles": 528,
+    "meshes": 1,
+    "material_slots_per_mesh": 1,
+    "rig": null,
+    "notes": "12 steps, rise 0.25m; total height 3m, run 3m.",
+    "fbx": "Environment/Architecture/Stairs_2x3m.fbx"
+  },
+  {
+    "id": "Beam_4m",
+    "category": "Environment/Architecture",
+    "triangles": 132,
+    "meshes": 1,
+    "material_slots_per_mesh": 1,
+    "rig": null,
+    "notes": "",
+    "fbx": "Environment/Architecture/Beam_4m.fbx"
+  },
+  {
+    "id": "Railing_2m",
+    "category": "Environment/Architecture",
+    "triangles": 196,
+    "meshes": 1,
+    "material_slots_per_mesh": 1,
+    "rig": null,
+    "notes": "",
+    "fbx": "Environment/Architecture/Railing_2m.fbx"
+  },
+  {
+    "id": "Pipe_Straight_2m",
+    "category": "Environment/Architecture",
+    "triangles": 108,
+    "meshes": 1,
+    "material_slots_per_mesh": 1,
+    "rig": null,
+    "notes": "",
+    "fbx": "Environment/Architecture/Pipe_Straight_2m.fbx"
+  },
+  {
+    "id": "Pipe_Elbow",
+    "category": "Environment/Architecture",
+    "triangles": 144,
+    "meshes": 1,
+    "material_slots_per_mesh": 1,
+    "rig": null,
+    "notes": "",
+    "fbx": "Environment/Architecture/Pipe_Elbow.fbx"
+  },
+  {
+    "id": "Road_4m",
+    "category": "Environment/Architecture",
+    "triangles": 56,
+    "meshes": 1,
+    "material_slots_per_mesh": 1,
+    "rig": null,
+    "notes": "",
+    "fbx": "Environment/Architecture/Road_4m.fbx"
+  },
+  {
+    "id": "Trench_Barricade",
+    "category": "Environment/Architecture",
+    "triangles": 56,
+    "meshes": 1,
+    "material_slots_per_mesh": 1,
+    "rig": null,
+    "notes": "",
+    "fbx": "Environment/Architecture/Trench_Barricade.fbx"
+  },
+  {
+    "id": "Table_Workbench",
+    "category": "Environment/Props",
+    "triangles": 220,
+    "meshes": 1,
+    "material_slots_per_mesh": 1,
+    "rig": null,
+    "notes": "",
+    "fbx": "Environment/Props/Table_Workbench.fbx"
+  },
+  {
+    "id": "Chair_Metal",
+    "category": "Environment/Props",
+    "triangles": 200,
+    "meshes": 1,
+    "material_slots_per_mesh": 1,
+    "rig": null,
+    "notes": "",
+    "fbx": "Environment/Props/Chair_Metal.fbx"
+  },
+  {
+    "id": "Bed_Field",
+    "category": "Environment/Props",
+    "triangles": 244,
+    "meshes": 1,
+    "material_slots_per_mesh": 1,
+    "rig": null,
+    "notes": "",
+    "fbx": "Environment/Props/Bed_Field.fbx"
+  },
+  {
+    "id": "Locker",
+    "category": "Environment/Props",
+    "triangles": 308,
+    "meshes": 1,
+    "material_slots_per_mesh": 1,
+    "rig": null,
+    "notes": "",
+    "fbx": "Environment/Props/Locker.fbx"
+  },
+  {
+    "id": "Crate_Supply",
+    "category": "Environment/Props",
+    "triangles": 132,
+    "meshes": 1,
+    "material_slots_per_mesh": 1,
+    "rig": null,
+    "notes": "",
+    "fbx": "Environment/Props/Crate_Supply.fbx"
+  },
+  {
+    "id": "Crate_Wood",
+    "category": "Environment/Props",
+    "triangles": 132,
+    "meshes": 1,
+    "material_slots_per_mesh": 1,
+    "rig": null,
+    "notes": "",
+    "fbx": "Environment/Props/Crate_Wood.fbx"
+  },
+  {
+    "id": "Barrel_Fuel",
+    "category": "Environment/Props",
+    "triangles": 176,
+    "meshes": 1,
+    "material_slots_per_mesh": 1,
+    "rig": null,
+    "notes": "",
+    "fbx": "Environment/Props/Barrel_Fuel.fbx"
+  },
+  {
+    "id": "Generator",
+    "category": "Environment/Props",
+    "triangles": 336,
+    "meshes": 1,
+    "material_slots_per_mesh": 1,
+    "rig": null,
+    "notes": "",
+    "fbx": "Environment/Props/Generator.fbx"
+  },
+  {
+    "id": "Terminal",
+    "category": "Environment/Props",
+    "triangles": 132,
+    "meshes": 1,
+    "material_slots_per_mesh": 1,
+    "rig": null,
+    "notes": "",
+    "fbx": "Environment/Props/Terminal.fbx"
+  },
+  {
+    "id": "Stove",
+    "category": "Environment/Props",
+    "triangles": 116,
+    "meshes": 1,
+    "material_slots_per_mesh": 1,
+    "rig": null,
+    "notes": "",
+    "fbx": "Environment/Props/Stove.fbx"
+  },
+  {
+    "id": "CookingPot",
+    "category": "Environment/Props",
+    "triangles": 188,
+    "meshes": 1,
+    "material_slots_per_mesh": 1,
+    "rig": null,
+    "notes": "",
+    "fbx": "Environment/Props/CookingPot.fbx"
+  },
+  {
+    "id": "Cup",
+    "category": "Environment/Props",
+    "triangles": 48,
+    "meshes": 1,
+    "material_slots_per_mesh": 1,
+    "rig": null,
+    "notes": "",
+    "fbx": "Environment/Props/Cup.fbx"
+  },
+  {
+    "id": "Lantern",
+    "category": "Environment/Props",
+    "triangles": 132,
+    "meshes": 1,
+    "material_slots_per_mesh": 1,
+    "rig": null,
+    "notes": "",
+    "fbx": "Environment/Props/Lantern.fbx"
+  },
+  {
+    "id": "Tool_Hammer",
+    "category": "Environment/Props",
+    "triangles": 72,
+    "meshes": 1,
+    "material_slots_per_mesh": 1,
+    "rig": null,
+    "notes": "",
+    "fbx": "Environment/Props/Tool_Hammer.fbx"
+  },
+  {
+    "id": "Tool_Shovel",
+    "category": "Environment/Props",
+    "triangles": 44,
+    "meshes": 1,
+    "material_slots_per_mesh": 1,
+    "rig": null,
+    "notes": "",
+    "fbx": "Environment/Props/Tool_Shovel.fbx"
+  },
+  {
+    "id": "Sandbag",
+    "category": "Environment/Props",
+    "triangles": 64,
+    "meshes": 1,
+    "material_slots_per_mesh": 1,
+    "rig": null,
+    "notes": "",
+    "fbx": "Environment/Props/Sandbag.fbx"
+  },
+  {
+    "id": "Mattress_Roll",
+    "category": "Environment/Props",
+    "triangles": 36,
+    "meshes": 1,
+    "material_slots_per_mesh": 1,
+    "rig": null,
+    "notes": "",
+    "fbx": "Environment/Props/Mattress_Roll.fbx"
+  },
+  {
+    "id": "Rubble_Cluster_1",
+    "category": "Environment/Nature",
+    "triangles": 180,
+    "meshes": 1,
+    "material_slots_per_mesh": 1,
+    "rig": null,
+    "notes": "",
+    "fbx": "Environment/Nature/Rubble_Cluster_1.fbx"
+  },
+  {
+    "id": "Rubble_Cluster_2",
+    "category": "Environment/Nature",
+    "triangles": 252,
+    "meshes": 1,
+    "material_slots_per_mesh": 1,
+    "rig": null,
+    "notes": "",
+    "fbx": "Environment/Nature/Rubble_Cluster_2.fbx"
+  },
+  {
+    "id": "Rubble_Cluster_3",
+    "category": "Environment/Nature",
+    "triangles": 324,
+    "meshes": 1,
+    "material_slots_per_mesh": 1,
+    "rig": null,
+    "notes": "",
+    "fbx": "Environment/Nature/Rubble_Cluster_3.fbx"
+  },
+  {
+    "id": "Rubble_Cluster_4",
+    "category": "Environment/Nature",
+    "triangles": 396,
+    "meshes": 1,
+    "material_slots_per_mesh": 1,
+    "rig": null,
+    "notes": "",
+    "fbx": "Environment/Nature/Rubble_Cluster_4.fbx"
+  },
+  {
+    "id": "DeadTree_1",
+    "category": "Environment/Nature",
+    "triangles": 104,
+    "meshes": 1,
+    "material_slots_per_mesh": 1,
+    "rig": null,
+    "notes": "",
+    "fbx": "Environment/Nature/DeadTree_1.fbx"
+  },
+  {
+    "id": "DeadTree_2",
+    "category": "Environment/Nature",
+    "triangles": 104,
+    "meshes": 1,
+    "material_slots_per_mesh": 1,
+    "rig": null,
+    "notes": "",
+    "fbx": "Environment/Nature/DeadTree_2.fbx"
+  },
+  {
+    "id": "DeadTree_3",
+    "category": "Environment/Nature",
+    "triangles": 104,
+    "meshes": 1,
+    "material_slots_per_mesh": 1,
+    "rig": null,
+    "notes": "",
+    "fbx": "Environment/Nature/DeadTree_3.fbx"
+  },
+  {
+    "id": "AshRock_1",
+    "category": "Environment/Nature",
+    "triangles": 56,
+    "meshes": 1,
+    "material_slots_per_mesh": 1,
+    "rig": null,
+    "notes": "",
+    "fbx": "Environment/Nature/AshRock_1.fbx"
+  },
+  {
+    "id": "AshRock_2",
+    "category": "Environment/Nature",
+    "triangles": 56,
+    "meshes": 1,
+    "material_slots_per_mesh": 1,
+    "rig": null,
+    "notes": "",
+    "fbx": "Environment/Nature/AshRock_2.fbx"
+  },
+  {
+    "id": "AshRock_3",
+    "category": "Environment/Nature",
+    "triangles": 56,
+    "meshes": 1,
+    "material_slots_per_mesh": 1,
+    "rig": null,
+    "notes": "",
+    "fbx": "Environment/Nature/AshRock_3.fbx"
+  },
+  {
+    "id": "DeadGrass_Clump",
+    "category": "Environment/Nature",
+    "triangles": 132,
+    "meshes": 1,
+    "material_slots_per_mesh": 1,
+    "rig": null,
+    "notes": "",
+    "fbx": "Environment/Nature/DeadGrass_Clump.fbx"
+  },
+  {
+    "id": "Impact_Crater",
+    "category": "Environment/Nature",
+    "triangles": 16,
+    "meshes": 1,
+    "material_slots_per_mesh": 1,
+    "rig": null,
+    "notes": "Rim segment; rotate copies around blast centre.",
+    "fbx": "Environment/Nature/Impact_Crater.fbx"
+  },
+  {
+    "id": "Receiver_Rifle",
+    "category": "Weapons/Parts",
+    "triangles": 88,
+    "meshes": 1,
+    "material_slots_per_mesh": 1,
+    "rig": null,
+    "notes": "Common grip origin; forward -Y; modelled alignment retained.",
+    "fbx": "Weapons/Parts/Receiver_Rifle.fbx"
+  },
+  {
+    "id": "Receiver_Heavy",
+    "category": "Weapons/Parts",
+    "triangles": 88,
+    "meshes": 1,
+    "material_slots_per_mesh": 1,
+    "rig": null,
+    "notes": "Common grip origin; forward -Y; modelled alignment retained.",
+    "fbx": "Weapons/Parts/Receiver_Heavy.fbx"
+  },
+  {
+    "id": "Receiver_Pistol",
+    "category": "Weapons/Parts",
+    "triangles": 44,
+    "meshes": 1,
+    "material_slots_per_mesh": 1,
+    "rig": null,
+    "notes": "Common grip origin; forward -Y; modelled alignment retained.",
+    "fbx": "Weapons/Parts/Receiver_Pistol.fbx"
+  },
+  {
+    "id": "Grip_Standard",
+    "category": "Weapons/Parts",
+    "triangles": 88,
+    "meshes": 1,
+    "material_slots_per_mesh": 1,
+    "rig": null,
+    "notes": "Common grip origin; forward -Y; modelled alignment retained.",
+    "fbx": "Weapons/Parts/Grip_Standard.fbx"
+  },
+  {
+    "id": "Barrel_Carbine",
+    "category": "Weapons/Parts",
+    "triangles": 72,
+    "meshes": 1,
+    "material_slots_per_mesh": 1,
+    "rig": null,
+    "notes": "Common grip origin; forward -Y; modelled alignment retained.",
+    "fbx": "Weapons/Parts/Barrel_Carbine.fbx"
+  },
+  {
+    "id": "Barrel_Long",
+    "category": "Weapons/Parts",
+    "triangles": 72,
+    "meshes": 1,
+    "material_slots_per_mesh": 1,
+    "rig": null,
+    "notes": "Common grip origin; forward -Y; modelled alignment retained.",
+    "fbx": "Weapons/Parts/Barrel_Long.fbx"
+  },
+  {
+    "id": "Barrel_Heavy",
+    "category": "Weapons/Parts",
+    "triangles": 72,
+    "meshes": 1,
+    "material_slots_per_mesh": 1,
+    "rig": null,
+    "notes": "Common grip origin; forward -Y; modelled alignment retained.",
+    "fbx": "Weapons/Parts/Barrel_Heavy.fbx"
+  },
+  {
+    "id": "Barrel_Pistol",
+    "category": "Weapons/Parts",
+    "triangles": 72,
+    "meshes": 1,
+    "material_slots_per_mesh": 1,
+    "rig": null,
+    "notes": "Common grip origin; forward -Y; modelled alignment retained.",
+    "fbx": "Weapons/Parts/Barrel_Pistol.fbx"
+  },
+  {
+    "id": "Stock_Full",
+    "category": "Weapons/Parts",
+    "triangles": 88,
+    "meshes": 1,
+    "material_slots_per_mesh": 1,
+    "rig": null,
+    "notes": "Common grip origin; forward -Y; modelled alignment retained.",
+    "fbx": "Weapons/Parts/Stock_Full.fbx"
+  },
+  {
+    "id": "Stock_Wire",
+    "category": "Weapons/Parts",
+    "triangles": 72,
+    "meshes": 1,
+    "material_slots_per_mesh": 1,
+    "rig": null,
+    "notes": "Common grip origin; forward -Y; modelled alignment retained.",
+    "fbx": "Weapons/Parts/Stock_Wire.fbx"
+  },
+  {
+    "id": "Magazine_Box",
+    "category": "Weapons/Parts",
+    "triangles": 88,
+    "meshes": 1,
+    "material_slots_per_mesh": 1,
+    "rig": null,
+    "notes": "Common grip origin; forward -Y; modelled alignment retained.",
+    "fbx": "Weapons/Parts/Magazine_Box.fbx"
+  },
+  {
+    "id": "Magazine_Drum",
+    "category": "Weapons/Parts",
+    "triangles": 36,
+    "meshes": 1,
+    "material_slots_per_mesh": 1,
+    "rig": null,
+    "notes": "Common grip origin; forward -Y; modelled alignment retained.",
+    "fbx": "Weapons/Parts/Magazine_Drum.fbx"
+  },
+  {
+    "id": "Sight_Reflex",
+    "category": "Weapons/Parts",
+    "triangles": 88,
+    "meshes": 1,
+    "material_slots_per_mesh": 1,
+    "rig": null,
+    "notes": "Common grip origin; forward -Y; modelled alignment retained.",
+    "fbx": "Weapons/Parts/Sight_Reflex.fbx"
+  },
+  {
+    "id": "Sight_Scope",
+    "category": "Weapons/Parts",
+    "triangles": 36,
+    "meshes": 1,
+    "material_slots_per_mesh": 1,
+    "rig": null,
+    "notes": "Common grip origin; forward -Y; modelled alignment retained.",
+    "fbx": "Weapons/Parts/Sight_Scope.fbx"
+  },
+  {
+    "id": "Rifle_Bastion",
+    "category": "Weapons",
+    "triangles": 512,
+    "meshes": 1,
+    "material_slots_per_mesh": 1,
+    "rig": null,
+    "notes": "",
+    "fbx": "Weapons/Rifle_Bastion.fbx"
+  },
+  {
+    "id": "Rifle_Marksman",
+    "category": "Weapons",
+    "triangles": 460,
+    "meshes": 1,
+    "material_slots_per_mesh": 1,
+    "rig": null,
+    "notes": "",
+    "fbx": "Weapons/Rifle_Marksman.fbx"
+  },
+  {
+    "id": "Gun_Siege",
+    "category": "Weapons",
+    "triangles": 444,
+    "meshes": 1,
+    "material_slots_per_mesh": 1,
+    "rig": null,
+    "notes": "",
+    "fbx": "Weapons/Gun_Siege.fbx"
+  },
+  {
+    "id": "Pistol_Service",
+    "category": "Weapons",
+    "triangles": 204,
+    "meshes": 1,
+    "material_slots_per_mesh": 1,
+    "rig": null,
+    "notes": "",
+    "fbx": "Weapons/Pistol_Service.fbx"
+  },
+  {
+    "id": "Sawblade_Sword",
+    "category": "Weapons",
+    "triangles": 308,
+    "meshes": 1,
+    "material_slots_per_mesh": 1,
+    "rig": null,
+    "notes": "",
+    "fbx": "Weapons/Sawblade_Sword.fbx"
+  },
+  {
+    "id": "Axe_Breacher",
+    "category": "Weapons",
+    "triangles": 48,
+    "meshes": 1,
+    "material_slots_per_mesh": 1,
+    "rig": null,
+    "notes": "",
+    "fbx": "Weapons/Axe_Breacher.fbx"
+  },
+  {
+    "id": "Blade_Combat",
+    "category": "Weapons",
+    "triangles": 104,
+    "meshes": 1,
+    "material_slots_per_mesh": 1,
+    "rig": null,
+    "notes": "",
+    "fbx": "Weapons/Blade_Combat.fbx"
+  },
+  {
+    "id": "Door_Armored",
+    "category": "Environment/Architecture",
+    "triangles": 88,
+    "meshes": 1,
+    "material_slots_per_mesh": 1,
+    "rig": "SK_Door",
+    "notes": "",
+    "fbx": "Environment/Architecture/Door_Armored.fbx"
+  },
+  {
+    "id": "Human_Bastion_Merged",
+    "category": "Characters/Presets",
+    "triangles": 4676,
+    "meshes": 1,
+    "material_slots_per_mesh": 1,
+    "rig": "SK_Human_A",
+    "notes": "One mesh, one shared material; optimized assembled preset.",
+    "fbx": "Characters/Presets/Human_Bastion_Merged.fbx"
+  },
+  {
+    "id": "Human_Bastion_Merged_LOD1",
+    "category": "Characters/Presets",
+    "triangles": 2708,
+    "meshes": 1,
+    "material_slots_per_mesh": 1,
+    "rig": "SK_Human_A",
+    "notes": "",
+    "fbx": "Characters/Presets/Human_Bastion_Merged_LOD1.fbx"
+  },
+  {
+    "id": "Human_Bastion_Merged_LOD2",
+    "category": "Characters/Presets",
+    "triangles": 1294,
+    "meshes": 1,
+    "material_slots_per_mesh": 1,
+    "rig": "SK_Human_A",
+    "notes": "",
+    "fbx": "Characters/Presets/Human_Bastion_Merged_LOD2.fbx"
+  },
+  {
+    "id": "Human_Unbound_Merged",
+    "category": "Characters/Presets",
+    "triangles": 4820,
+    "meshes": 1,
+    "material_slots_per_mesh": 1,
+    "rig": "SK_Human_A",
+    "notes": "One mesh, one shared material; optimized assembled preset.",
+    "fbx": "Characters/Presets/Human_Unbound_Merged.fbx"
+  },
+  {
+    "id": "Human_Unbound_Merged_LOD1",
+    "category": "Characters/Presets",
+    "triangles": 2796,
+    "meshes": 1,
+    "material_slots_per_mesh": 1,
+    "rig": "SK_Human_A",
+    "notes": "",
+    "fbx": "Characters/Presets/Human_Unbound_Merged_LOD1.fbx"
+  },
+  {
+    "id": "Human_Unbound_Merged_LOD2",
+    "category": "Characters/Presets",
+    "triangles": 1330,
+    "meshes": 1,
+    "material_slots_per_mesh": 1,
+    "rig": "SK_Human_A",
+    "notes": "",
+    "fbx": "Characters/Presets/Human_Unbound_Merged_LOD2.fbx"
+  },
+  {
+    "id": "Human_Ascendant_Merged",
+    "category": "Characters/Presets",
+    "triangles": 4964,
+    "meshes": 1,
+    "material_slots_per_mesh": 1,
+    "rig": "SK_Human_A",
+    "notes": "One mesh, one shared material; optimized assembled preset.",
+    "fbx": "Characters/Presets/Human_Ascendant_Merged.fbx"
+  },
+  {
+    "id": "Human_Ascendant_Merged_LOD1",
+    "category": "Characters/Presets",
+    "triangles": 2880,
+    "meshes": 1,
+    "material_slots_per_mesh": 1,
+    "rig": "SK_Human_A",
+    "notes": "",
+    "fbx": "Characters/Presets/Human_Ascendant_Merged_LOD1.fbx"
+  },
+  {
+    "id": "Human_Ascendant_Merged_LOD2",
+    "category": "Characters/Presets",
+    "triangles": 1372,
+    "meshes": 1,
+    "material_slots_per_mesh": 1,
+    "rig": "SK_Human_A",
+    "notes": "",
+    "fbx": "Characters/Presets/Human_Ascendant_Merged_LOD2.fbx"
+  },
+  {
+    "id": "Human_Scavenger_Merged",
+    "category": "Characters/Presets",
+    "triangles": 3160,
+    "meshes": 1,
+    "material_slots_per_mesh": 1,
+    "rig": "SK_Human_A",
+    "notes": "One mesh, one shared material; optimized assembled preset.",
+    "fbx": "Characters/Presets/Human_Scavenger_Merged.fbx"
+  },
+  {
+    "id": "Human_Scavenger_Merged_LOD1",
+    "category": "Characters/Presets",
+    "triangles": 1893,
+    "meshes": 1,
+    "material_slots_per_mesh": 1,
+    "rig": "SK_Human_A",
+    "notes": "",
+    "fbx": "Characters/Presets/Human_Scavenger_Merged_LOD1.fbx"
+  },
+  {
+    "id": "Human_Scavenger_Merged_LOD2",
+    "category": "Characters/Presets",
+    "triangles": 941,
+    "meshes": 1,
+    "material_slots_per_mesh": 1,
+    "rig": "SK_Human_A",
+    "notes": "",
+    "fbx": "Characters/Presets/Human_Scavenger_Merged_LOD2.fbx"
+  }
+]

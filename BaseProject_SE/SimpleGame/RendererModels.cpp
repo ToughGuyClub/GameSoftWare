@@ -2,6 +2,129 @@
 #include "Renderer.h"
 #include "RuntimeCache.h"
 #include <algorithm>
+#include <cstdio>
+#include <cstring>
+#ifndef NOMINMAX
+#define NOMINMAX
+#endif
+#include <windows.h>
+
+const Renderer::Model3D& Renderer::LoadModel(const char* name)
+{
+    auto found = assetModels.find(name);
+    if (found == assetModels.end())
+    {
+        Model3D model;
+        wchar_t module[32768]{};
+        GetModuleFileNameW(nullptr, module, 32768);
+        std::wstring path(module);
+        path = path.substr(0, path.find_last_of(L"\\/")) + L"\\Assets\\Models\\";
+        for (const char* character = name; *character; ++character)
+        {
+            path += static_cast<wchar_t>(*character);
+        }
+        path += L".obj";
+        FILE* file = nullptr;
+        _wfopen_s(&file, path.c_str(), L"rb");
+        if (!file)
+        {
+            std::string fallback = std::string("Assets/Models/") + name + ".obj";
+            fopen_s(&file, fallback.c_str(), "rb");
+        }
+        if (file)
+        {
+            char line[256]{};
+            while (fgets(line, sizeof(line), file))
+            {
+                float x = 0, y = 0, z = 0;
+                int a = 0, b = 0, c = 0;
+                float red = 1, green = 1, blue = 1;
+                if (sscanf_s(line, "v %f %f %f", &x, &y, &z) == 3 && model.positions.size() < 4096)
+                {
+                    model.positions.push_back({x, y, z});
+                }
+                else if (sscanf_s(line, "f %d %d %d %f %f %f", &a, &b, &c, &red, &green, &blue) >= 3 &&
+                         model.faces.size() < 4096 && a > 0 &&
+                         b > 0 && c > 0 && static_cast<size_t>((std::max)({a, b, c})) <= model.positions.size())
+                {
+                    model.faces.push_back({{a - 1, b - 1, c - 1}, Color(red, green, blue)});
+                }
+            }
+            fclose(file);
+        }
+        found = assetModels.emplace(name, std::move(model)).first;
+    }
+    return found->second;
+}
+
+bool Renderer::PreloadModel(const char* name)
+{
+    return !LoadModel(name).faces.empty();
+}
+
+void Renderer::DrawModel(const char* name, Vec2 origin, Vec2 facing, Color tint)
+{
+    const Model3D& model = LoadModel(name);
+    if (model.faces.empty())
+    {
+        CachedPrism(origin + Vec2(0, -25), .45f, .45f, 44, tint, 2);
+        return;
+    }
+    // Eight headings bound the projection/sort cache while matching the quarter-view artwork.
+    constexpr float Pi = 3.14159265358979323846f;
+    Vec2 worldFacing = Isometric::UnprojectGround(facing);
+    if (Length(worldFacing) < .0001f)
+    {
+        worldFacing = {0, -1};
+    }
+    int direction = static_cast<int>(std::round(std::atan2(worldFacing.y, worldFacing.x) * 4 / Pi));
+    direction = (direction % 8 + 8) % 8;
+    float angle = direction * Pi / 4;
+    // Ashfall's local forward is -Y.
+    const float cs = -std::sin(angle), sn = std::cos(angle);
+    auto& faces = model.directionalProjection[direction];
+    if (faces.empty())
+    {
+        faces.reserve(model.faces.size());
+        for (const auto& indices : model.faces)
+        {
+            Model3D::ProjectedFace face{};
+            float depth = 0;
+            for (int i = 0; i < 3; ++i)
+            {
+                const auto& vertex = model.positions[indices.indices[i]];
+                float x = vertex[0] * cs - vertex[1] * sn;
+                float y = vertex[0] * sn + vertex[1] * cs;
+                face.points[i] = Isometric::Project({x, y}, vertex[2] * 40);
+                depth += x + y + vertex[2] * .4f;
+            }
+            face.depth = depth / 3;
+            face.color = indices.color;
+            face.shade = .72f + .2f * ((face.points[1].x - face.points[0].x) *
+                                               (face.points[2].y - face.points[0].y) -
+                                           (face.points[1].y - face.points[0].y) *
+                                               (face.points[2].x - face.points[0].x) >
+                                       0);
+            faces.push_back(face);
+        }
+        std::sort(faces.begin(), faces.end(),
+                  [](const Model3D::ProjectedFace& a, const Model3D::ProjectedFace& b) { return a.depth < b.depth; });
+    }
+    for (const auto& face : faces)
+    {
+        Triangle(origin + face.points[0], origin + face.points[1], origin + face.points[2],
+                 Color(face.color.r * tint.r, face.color.g * tint.g, face.color.b * tint.b, tint.a).Shade(face.shade));
+    }
+}
+
+void Renderer::DrawAnimatedModel(const char* name, const char* clip, float phase, Vec2 origin, Vec2 facing, Color tint)
+{
+    int count = std::strcmp(clip, "idle") == 0 ? 6 : std::strcmp(clip, "walk") == 0 ? 12 :
+                std::strcmp(clip, "run") == 0 ? 10 : std::strcmp(clip, "attack") == 0 ? 8 : 4;
+    int frame = (std::min)(count - 1, (std::max)(0, static_cast<int>(phase * count)));
+    std::string frameName = std::string(name) + "_" + clip + "_" + std::to_string(frame);
+    DrawModel(frameName.c_str(), origin, facing, tint);
+}
 
 const std::vector<Renderer::Vertex>& Renderer::PrismModel(float w, float d, float h, Color color, int material)
 {

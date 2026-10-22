@@ -243,6 +243,11 @@ Monitoring::Snapshot TutorialLevel::CaptureMonitorSnapshot() const
                          : village.monstersInside > 0                                 ? "danger"
                          : village.monstersNearby > 0 || village.alertedResidents > 0 ? "watch"
                                                                                       : "quiet";
+        int pressure = village.monstersInside * 18 + village.monstersNearby * 4 + village.alertedResidents * 3 +
+                       village.inactive * 5 + village.away;
+        int support = (std::min)(village.supplies / 8, 12) + village.supportingGuards * 3;
+        village.moodScore = (std::max)(0, (std::min)(100, 75 + support - pressure));
+        village.moodLabel = village.moodScore >= 70 ? "안정" : village.moodScore >= 40 ? "불안" : "공포";
     }
     return result;
 }

@@ -6,6 +6,7 @@
 #include "SceneGraph.h"
 #include "MonitorSnapshot.h"
 #include <array>
+#include <map>
 
 class TutorialLevel
 {
@@ -48,6 +49,7 @@ private:
     std::vector<Bolt*> bolts;
     std::vector<Burst*> bursts;
     std::vector<Vec2> spawnPoints;
+    mutable std::map<int, std::vector<int>> sharedMonsterPaths;
     std::array<bool, 256> keys{};
     Vec2 camera{0, 0}, facing{0, 1}, mouse{640, 300};
     float elapsed = 0, worldTime = 0, stride = 0, shotCooldown = 0, hurtTime = 0, health = 100;
@@ -61,7 +63,7 @@ private:
     std::vector<std::string> dialogue;
     std::string speaker;
     int dialogueLine = 0, selected = -1;
-    static constexpr int MonsterPopulation = 80;
+    static constexpr int MonsterPopulation = 100;
     void Reset(bool freshMap);
     void BuildScene();
     Actor* ChunkAt(Vec2 position) const;

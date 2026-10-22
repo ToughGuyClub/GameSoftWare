@@ -10,17 +10,18 @@ struct VillageDefinition
 
 namespace VillageLayout
 {
-    constexpr int Count = 4;
-    constexpr int ResidentsPerVillage = 5;
+    constexpr int Count = 5;
+    constexpr int ResidentsPerVillage = 20;
     constexpr int Extent = 10;
     constexpr float RefugeRadius = 4.5f;
 
     inline const std::array<VillageDefinition, Count>& Villages()
     {
         static const std::array<VillageDefinition, Count> villages = {{{"중앙 재가동촌", {0, 0}},
-                                                                       {"서부 회수촌", {-28, 8}},
-                                                                       {"동부 중계촌", {24, -22}},
-                                                                       {"남부 정비촌", {18, 30}}}};
+                                                                       {"서부 회수촌", {-55, 0}},
+                                                                       {"동부 중계촌", {55, 0}},
+                                                                       {"남부 정비촌", {0, 55}},
+                                                                       {"북부 관측촌", {0, -55}}}};
         return villages;
     }
 

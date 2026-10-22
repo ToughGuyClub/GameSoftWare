@@ -7,13 +7,13 @@
 class WorldLayout
 {
 public:
-    static constexpr int Half = 51;
+    static constexpr int Half = 82;
     static constexpr int Side = Half * 2 + 1;
     static constexpr int Count = Side * Side;
     static constexpr int ChunkSize = 8;
     static constexpr int ChunkSide = (Side + ChunkSize - 1) / ChunkSize;
     static constexpr int ChunkCount = ChunkSide * ChunkSide;
-    static constexpr uint32_t CacheVersion = 2;
+    static constexpr uint32_t CacheVersion = 3;
     enum Tile : unsigned char
     {
         Ground,

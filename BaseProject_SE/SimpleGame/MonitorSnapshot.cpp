@@ -111,7 +111,8 @@ std::string Monitoring::Serialize(const Snapshot& s)
         json.Number(v.extent);
         o << ",\"watchRadius\":";
         json.Number(v.watchRadius);
-        o << ",\"status\":" << Quote(v.status) << ",\"administrator\":{\"id\":" << Quote(v.administratorId)
+        o << ",\"status\":" << Quote(v.status) << ",\"mood\":{\"score\":" << v.moodScore
+          << ",\"label\":" << Quote(v.moodLabel) << "},\"administrator\":{\"id\":" << Quote(v.administratorId)
           << ",\"name\":" << Quote(v.administratorName) << ",\"active\":" << v.administratorActive
           << ",\"present\":" << v.administratorPresent << "},\"residents\":" << v.residents
           << ",\"present\":" << v.present << ",\"visitors\":" << v.visitors << ",\"away\":" << v.away

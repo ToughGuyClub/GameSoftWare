@@ -15,7 +15,7 @@ void TutorialLevel::Draw(Renderer& r)
     playerActor->facing = facing;
     playerActor->stride = stride;
     playerActor->moving = moving;
-    playerActor->recoil = shotCooldown > .15f ? -2.f : 0.f;
+    playerActor->recoil = shotCooldown;
     playerActor->hurt = hurtTime;
     Vec2 target;
     bool hasTarget = Target(target);
@@ -63,7 +63,7 @@ void TutorialLevel::DrawMinimapContents(Renderer& r)
             r.Ellipse(p, 1.7f, 1.7f, Color(.5f, .75f, 1));
         }
     }
-    const char* labels[] = {"중앙", "서부", "동부", "남부"};
+    const char* labels[] = {"중앙", "서부", "동부", "남부", "북부"};
     for (int i = 0; i < VillageLayout::Count; ++i)
     {
         Vec2 p = point(VillageLayout::Villages()[i].center);

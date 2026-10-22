@@ -109,14 +109,32 @@ Vec2 TutorialLevel::Navigate(Vec2 from, Vec2 destination, CharacterNavigation& n
         return from;
     }
     int targetCell = WorldLayout::Index(targetX, targetY);
-    if (navigation.targetCell != targetCell || navigation.distances.empty() || navigation.avoidsRefuges != avoidRefuges)
+    const std::vector<int>* distances = nullptr;
+    if (avoidRefuges)
     {
-        layout.Distances(destination, navigation.distances, avoidRefuges);
-        navigation.targetCell = targetCell;
-        navigation.avoidsRefuges = avoidRefuges;
+        if (sharedMonsterPaths.size() > 24)
+        {
+            sharedMonsterPaths.clear();
+        }
+        auto& field = sharedMonsterPaths[targetCell];
+        if (field.empty())
+        {
+            layout.Distances(destination, field, true);
+        }
+        distances = &field;
+    }
+    else
+    {
+        if (navigation.targetCell != targetCell || navigation.distances.empty() || navigation.avoidsRefuges)
+        {
+            layout.Distances(destination, navigation.distances, false);
+            navigation.targetCell = targetCell;
+            navigation.avoidsRefuges = false;
+        }
+        distances = &navigation.distances;
     }
     int current = WorldLayout::Index(x, y);
-    int best = navigation.distances[current];
+    int best = (*distances)[current];
     if (best < 0)
     {
         return from;
@@ -131,7 +149,7 @@ Vec2 TutorialLevel::Navigate(Vec2 from, Vec2 destination, CharacterNavigation& n
             int nx = x + static_cast<int>(offset.x), ny = y + static_cast<int>(offset.y);
             if (!layout.Blocked(nx, ny))
             {
-                int candidate = navigation.distances[WorldLayout::Index(nx, ny)];
+                int candidate = (*distances)[WorldLayout::Index(nx, ny)];
                 if (candidate >= 0 && candidate < best)
                 {
                     best = candidate;

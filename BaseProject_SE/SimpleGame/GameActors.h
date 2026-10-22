@@ -30,7 +30,9 @@ public:
         Fire,
         Building,
         Workbench,
-        Relay
+        Relay,
+        Barrel,
+        Lantern
     };
     PropActor(Kind kind, Vec2 p, float w, float d, float h, Color color, bool solid);
     void Draw(Renderer& r, const ActorView& view) const override;
@@ -94,6 +96,7 @@ public:
     float wanderTime = 0;
     float lastPlayerHit = -1000;
     int wanderStep = 0;
+    bool moving = false;
 };
 
 class BoltActor : public Actor

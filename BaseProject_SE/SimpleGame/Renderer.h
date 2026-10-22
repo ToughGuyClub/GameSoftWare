@@ -51,10 +51,13 @@ public:
     void Flame(Vec2 base, float width, float height, float phase);
     void PreparePrism(float w, float d, float h, Color color, int material);
     void CachedPrism(Vec2 origin, float w, float d, float h, Color color, int material);
+    bool PreloadModel(const char* name);
+    void DrawModel(const char* name, Vec2 origin, Vec2 facing, Color tint);
+    void DrawAnimatedModel(const char* name, const char* clip, float phase, Vec2 origin, Vec2 facing, Color tint);
     bool SaveModels();
     size_t LoadedModelCount() const
     {
-        return loadedModelCount;
+        return assetModels.size();
     }
     void Sprite(Vec2 feet, int direction, int frame, float recoil = 0, Color tint = Color());
     void ZombieSprite(Vec2 feet, int direction, int frame, Color tint = Color());
@@ -79,6 +82,24 @@ private:
     std::vector<Lamp> lamps;
     using ModelKey = std::array<float, 8>;
     std::map<ModelKey, std::vector<Vertex>> models;
+    struct Model3D
+    {
+        struct Face
+        {
+            std::array<int, 3> indices;
+            Color color;
+        };
+        struct ProjectedFace
+        {
+            Vec2 points[3];
+            float depth, shade;
+            Color color;
+        };
+        std::vector<std::array<float, 3>> positions;
+        std::vector<Face> faces;
+        mutable std::array<std::vector<ProjectedFace>, 8> directionalProjection;
+    };
+    std::map<std::string, Model3D> assetModels;
     size_t loadedModelCount = 0;
     bool modelsDirty = false;
     GLuint program = 0, postProgram = 0, buffer = 0, vao = 0;
@@ -109,5 +130,6 @@ private:
     bool MakeTarget(GLuint& fbo, GLuint& tex, int w, int h);
     void PostPass(GLuint target, int w, int h, int mode, GLuint input, GLuint bloom, float dx, float dy);
     const std::vector<Vertex>& PrismModel(float w, float d, float h, Color color, int material);
+    const Model3D& LoadModel(const char* name);
     void LoadModels();
 };

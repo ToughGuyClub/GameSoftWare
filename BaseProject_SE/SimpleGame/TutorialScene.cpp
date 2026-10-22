@@ -31,7 +31,7 @@ void TutorialLevel::Reset(bool freshMap)
     layout.Initialize(freshMap);
     BuildScene();
     BuildWorld();
-    notice = "마을 테스트 · 네 마을에 관리자 포함 5명씩 생활합니다. E 대화 · M 지도 · H 안내";
+    notice = "마을 테스트 · 다섯 마을에 관리자 포함 20명씩 생활합니다. E 대화 · M 지도 · H 안내";
     noticeTime = 8;
 }
 

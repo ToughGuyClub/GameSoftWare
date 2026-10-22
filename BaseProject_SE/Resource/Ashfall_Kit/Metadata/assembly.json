@@ -1,0 +1,930 @@
+{
+  "human": {
+    "origin": "shared rig origin at feet, metres, front -Y, up +Z",
+    "slots": [
+      {
+        "id": "Body_Undersuit",
+        "slot": "body",
+        "variant": "universal",
+        "rig": "SK_Human_A",
+        "bone_weights": [
+          "pelvis",
+          "spine",
+          "chest",
+          "neck",
+          "upper_arm.L",
+          "forearm.L",
+          "thigh.L",
+          "shin.L",
+          "upper_arm.R",
+          "forearm.R",
+          "thigh.R",
+          "shin.R"
+        ],
+        "origin": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "Torso_Bastion",
+        "slot": "torso",
+        "variant": "Bastion",
+        "rig": "SK_Human_A",
+        "bone_weights": [
+          "chest",
+          "spine"
+        ],
+        "origin": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "Waist_Bastion",
+        "slot": "waist",
+        "variant": "Bastion",
+        "rig": "SK_Human_A",
+        "bone_weights": [
+          "spine",
+          "pelvis"
+        ],
+        "origin": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "Shoulder_Bastion_L",
+        "slot": "shoulder.L",
+        "variant": "Bastion",
+        "rig": "SK_Human_A",
+        "bone_weights": [
+          "upper_arm.L"
+        ],
+        "origin": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "Arm_Bastion_L",
+        "slot": "arm.L",
+        "variant": "Bastion",
+        "rig": "SK_Human_A",
+        "bone_weights": [
+          "upper_arm.L",
+          "forearm.L"
+        ],
+        "origin": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "Leg_Bastion_L",
+        "slot": "leg.L",
+        "variant": "Bastion",
+        "rig": "SK_Human_A",
+        "bone_weights": [
+          "thigh.L",
+          "shin.L"
+        ],
+        "origin": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "Boot_Bastion_L",
+        "slot": "boot.L",
+        "variant": "Bastion",
+        "rig": "SK_Human_A",
+        "bone_weights": [
+          "foot.L"
+        ],
+        "origin": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "Shoulder_Bastion_R",
+        "slot": "shoulder.R",
+        "variant": "Bastion",
+        "rig": "SK_Human_A",
+        "bone_weights": [
+          "upper_arm.R"
+        ],
+        "origin": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "Arm_Bastion_R",
+        "slot": "arm.R",
+        "variant": "Bastion",
+        "rig": "SK_Human_A",
+        "bone_weights": [
+          "upper_arm.R",
+          "forearm.R"
+        ],
+        "origin": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "Leg_Bastion_R",
+        "slot": "leg.R",
+        "variant": "Bastion",
+        "rig": "SK_Human_A",
+        "bone_weights": [
+          "thigh.R",
+          "shin.R"
+        ],
+        "origin": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "Boot_Bastion_R",
+        "slot": "boot.R",
+        "variant": "Bastion",
+        "rig": "SK_Human_A",
+        "bone_weights": [
+          "foot.R"
+        ],
+        "origin": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "Torso_Unbound",
+        "slot": "torso",
+        "variant": "Unbound",
+        "rig": "SK_Human_A",
+        "bone_weights": [
+          "chest",
+          "spine"
+        ],
+        "origin": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "Waist_Unbound",
+        "slot": "waist",
+        "variant": "Unbound",
+        "rig": "SK_Human_A",
+        "bone_weights": [
+          "spine",
+          "pelvis"
+        ],
+        "origin": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "Shoulder_Unbound_L",
+        "slot": "shoulder.L",
+        "variant": "Unbound",
+        "rig": "SK_Human_A",
+        "bone_weights": [
+          "upper_arm.L"
+        ],
+        "origin": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "Arm_Unbound_L",
+        "slot": "arm.L",
+        "variant": "Unbound",
+        "rig": "SK_Human_A",
+        "bone_weights": [
+          "upper_arm.L",
+          "forearm.L"
+        ],
+        "origin": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "Leg_Unbound_L",
+        "slot": "leg.L",
+        "variant": "Unbound",
+        "rig": "SK_Human_A",
+        "bone_weights": [
+          "thigh.L",
+          "shin.L"
+        ],
+        "origin": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "Boot_Unbound_L",
+        "slot": "boot.L",
+        "variant": "Unbound",
+        "rig": "SK_Human_A",
+        "bone_weights": [
+          "foot.L"
+        ],
+        "origin": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "Shoulder_Unbound_R",
+        "slot": "shoulder.R",
+        "variant": "Unbound",
+        "rig": "SK_Human_A",
+        "bone_weights": [
+          "upper_arm.R"
+        ],
+        "origin": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "Arm_Unbound_R",
+        "slot": "arm.R",
+        "variant": "Unbound",
+        "rig": "SK_Human_A",
+        "bone_weights": [
+          "upper_arm.R",
+          "forearm.R"
+        ],
+        "origin": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "Leg_Unbound_R",
+        "slot": "leg.R",
+        "variant": "Unbound",
+        "rig": "SK_Human_A",
+        "bone_weights": [
+          "thigh.R",
+          "shin.R"
+        ],
+        "origin": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "Boot_Unbound_R",
+        "slot": "boot.R",
+        "variant": "Unbound",
+        "rig": "SK_Human_A",
+        "bone_weights": [
+          "foot.R"
+        ],
+        "origin": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "Torso_Ascendant",
+        "slot": "torso",
+        "variant": "Ascendant",
+        "rig": "SK_Human_A",
+        "bone_weights": [
+          "chest",
+          "spine"
+        ],
+        "origin": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "Waist_Ascendant",
+        "slot": "waist",
+        "variant": "Ascendant",
+        "rig": "SK_Human_A",
+        "bone_weights": [
+          "spine",
+          "pelvis"
+        ],
+        "origin": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "Shoulder_Ascendant_L",
+        "slot": "shoulder.L",
+        "variant": "Ascendant",
+        "rig": "SK_Human_A",
+        "bone_weights": [
+          "upper_arm.L"
+        ],
+        "origin": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "Arm_Ascendant_L",
+        "slot": "arm.L",
+        "variant": "Ascendant",
+        "rig": "SK_Human_A",
+        "bone_weights": [
+          "upper_arm.L",
+          "forearm.L"
+        ],
+        "origin": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "Leg_Ascendant_L",
+        "slot": "leg.L",
+        "variant": "Ascendant",
+        "rig": "SK_Human_A",
+        "bone_weights": [
+          "thigh.L",
+          "shin.L"
+        ],
+        "origin": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "Boot_Ascendant_L",
+        "slot": "boot.L",
+        "variant": "Ascendant",
+        "rig": "SK_Human_A",
+        "bone_weights": [
+          "foot.L"
+        ],
+        "origin": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "Shoulder_Ascendant_R",
+        "slot": "shoulder.R",
+        "variant": "Ascendant",
+        "rig": "SK_Human_A",
+        "bone_weights": [
+          "upper_arm.R"
+        ],
+        "origin": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "Arm_Ascendant_R",
+        "slot": "arm.R",
+        "variant": "Ascendant",
+        "rig": "SK_Human_A",
+        "bone_weights": [
+          "upper_arm.R",
+          "forearm.R"
+        ],
+        "origin": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "Leg_Ascendant_R",
+        "slot": "leg.R",
+        "variant": "Ascendant",
+        "rig": "SK_Human_A",
+        "bone_weights": [
+          "thigh.R",
+          "shin.R"
+        ],
+        "origin": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "Boot_Ascendant_R",
+        "slot": "boot.R",
+        "variant": "Ascendant",
+        "rig": "SK_Human_A",
+        "bone_weights": [
+          "foot.R"
+        ],
+        "origin": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "Hand_Glove_L",
+        "slot": "hand.L",
+        "variant": "universal",
+        "rig": "SK_Human_A",
+        "bone_weights": [
+          "hand.L"
+        ],
+        "origin": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "Hand_Glove_R",
+        "slot": "hand.R",
+        "variant": "universal",
+        "rig": "SK_Human_A",
+        "bone_weights": [
+          "hand.R"
+        ],
+        "origin": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "Helmet_Bastion",
+        "slot": "head",
+        "variant": "helmet",
+        "rig": "SK_Human_A",
+        "bone_weights": [
+          "head"
+        ],
+        "origin": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "Helmet_Unbound",
+        "slot": "head",
+        "variant": "helmet",
+        "rig": "SK_Human_A",
+        "bone_weights": [
+          "head"
+        ],
+        "origin": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "Helmet_Ascendant",
+        "slot": "head",
+        "variant": "helmet",
+        "rig": "SK_Human_A",
+        "bone_weights": [
+          "head"
+        ],
+        "origin": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "Head_Cranium",
+        "slot": "head",
+        "variant": "bare",
+        "rig": "SK_Human_A",
+        "bone_weights": [
+          "head",
+          "neck"
+        ],
+        "origin": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "Face_Veteran",
+        "slot": "face",
+        "variant": "Veteran",
+        "rig": "SK_Human_A",
+        "bone_weights": [
+          "head"
+        ],
+        "origin": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "Face_Ashborn",
+        "slot": "face",
+        "variant": "Ashborn",
+        "rig": "SK_Human_A",
+        "bone_weights": [
+          "head"
+        ],
+        "origin": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "Hair_Cropped",
+        "slot": "hair",
+        "variant": "bare_head_only",
+        "rig": "SK_Human_A",
+        "bone_weights": [
+          "head"
+        ],
+        "origin": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "Face_Respirator",
+        "slot": "face_cover",
+        "variant": "bare_head_only",
+        "rig": "SK_Human_A",
+        "bone_weights": [
+          "head"
+        ],
+        "origin": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "Torso_Scavenger",
+        "slot": "torso",
+        "variant": "Scavenger",
+        "rig": "SK_Human_A",
+        "bone_weights": [
+          "chest",
+          "spine"
+        ],
+        "origin": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "Waist_Scavenger",
+        "slot": "waist",
+        "variant": "Scavenger",
+        "rig": "SK_Human_A",
+        "bone_weights": [
+          "pelvis"
+        ],
+        "origin": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "Arm_Scavenger_L",
+        "slot": "arm.L",
+        "variant": "Scavenger",
+        "rig": "SK_Human_A",
+        "bone_weights": [
+          "upper_arm.L",
+          "forearm.L"
+        ],
+        "origin": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "Leg_Scavenger_L",
+        "slot": "leg.L",
+        "variant": "Scavenger",
+        "rig": "SK_Human_A",
+        "bone_weights": [
+          "thigh.L",
+          "shin.L"
+        ],
+        "origin": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "Boot_Scavenger_L",
+        "slot": "boot.L",
+        "variant": "Scavenger",
+        "rig": "SK_Human_A",
+        "bone_weights": [
+          "foot.L"
+        ],
+        "origin": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "Arm_Scavenger_R",
+        "slot": "arm.R",
+        "variant": "Scavenger",
+        "rig": "SK_Human_A",
+        "bone_weights": [
+          "upper_arm.R",
+          "forearm.R"
+        ],
+        "origin": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "Leg_Scavenger_R",
+        "slot": "leg.R",
+        "variant": "Scavenger",
+        "rig": "SK_Human_A",
+        "bone_weights": [
+          "thigh.R",
+          "shin.R"
+        ],
+        "origin": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "Boot_Scavenger_R",
+        "slot": "boot.R",
+        "variant": "Scavenger",
+        "rig": "SK_Human_A",
+        "bone_weights": [
+          "foot.R"
+        ],
+        "origin": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "Back_Reactor",
+        "slot": "back",
+        "variant": "heavy",
+        "rig": "SK_Human_A",
+        "bone_weights": [
+          "chest"
+        ],
+        "origin": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "Back_FieldPack",
+        "slot": "back",
+        "variant": "light",
+        "rig": "SK_Human_A",
+        "bone_weights": [
+          "chest"
+        ],
+        "origin": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "Tabard_Armored",
+        "slot": "tabard",
+        "variant": "heavy",
+        "rig": "SK_Human_A",
+        "bone_weights": [
+          "pelvis"
+        ],
+        "origin": [
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "presets": {
+      "Bastion": [
+        "Body_Undersuit",
+        "Torso_Bastion",
+        "Waist_Bastion",
+        "Arm_Bastion_L",
+        "Leg_Bastion_L",
+        "Boot_Bastion_L",
+        "Hand_Glove_L",
+        "Shoulder_Bastion_L",
+        "Arm_Bastion_R",
+        "Leg_Bastion_R",
+        "Boot_Bastion_R",
+        "Hand_Glove_R",
+        "Shoulder_Bastion_R",
+        "Helmet_Bastion",
+        "Back_Reactor",
+        "Tabard_Armored"
+      ],
+      "Unbound": [
+        "Body_Undersuit",
+        "Torso_Unbound",
+        "Waist_Unbound",
+        "Arm_Unbound_L",
+        "Leg_Unbound_L",
+        "Boot_Unbound_L",
+        "Hand_Glove_L",
+        "Shoulder_Unbound_L",
+        "Arm_Unbound_R",
+        "Leg_Unbound_R",
+        "Boot_Unbound_R",
+        "Hand_Glove_R",
+        "Shoulder_Unbound_R",
+        "Helmet_Unbound",
+        "Back_Reactor",
+        "Tabard_Armored"
+      ],
+      "Ascendant": [
+        "Body_Undersuit",
+        "Torso_Ascendant",
+        "Waist_Ascendant",
+        "Arm_Ascendant_L",
+        "Leg_Ascendant_L",
+        "Boot_Ascendant_L",
+        "Hand_Glove_L",
+        "Shoulder_Ascendant_L",
+        "Arm_Ascendant_R",
+        "Leg_Ascendant_R",
+        "Boot_Ascendant_R",
+        "Hand_Glove_R",
+        "Shoulder_Ascendant_R",
+        "Helmet_Ascendant",
+        "Back_Reactor",
+        "Tabard_Armored"
+      ],
+      "Scavenger": [
+        "Body_Undersuit",
+        "Torso_Scavenger",
+        "Waist_Scavenger",
+        "Arm_Scavenger_L",
+        "Leg_Scavenger_L",
+        "Boot_Scavenger_L",
+        "Hand_Glove_L",
+        "Arm_Scavenger_R",
+        "Leg_Scavenger_R",
+        "Boot_Scavenger_R",
+        "Hand_Glove_R",
+        "Head_Cranium",
+        "Face_Veteran",
+        "Hair_Cropped",
+        "Back_FieldPack"
+      ]
+    },
+    "rules": [
+      "Choose exactly one body, torso, waist, arm per side, leg per side, boot per side and hand per side.",
+      "Head slot: one Helmet OR Head_Cranium. Face and hair require Head_Cranium.",
+      "Shoulder, back, tabard and face_cover are optional. Use Scavenger without heavy shoulders.",
+      "Reuse SK_Human_A bones by exact name and bind matrices. Do not parent each imported part rig as a separate skeleton.",
+      "All parts retain common origin. Do not recenter parts at mesh bounds."
+    ],
+    "weapon_socket": {
+      "bone": "hand.R",
+      "alignment": "weapon local -Y forward, +Z up; grip at origin; calibrate per hand pose in engine"
+    }
+  },
+  "weapons": {
+    "presets": {
+      "Rifle_Bastion": [
+        "Receiver_Rifle",
+        "Grip_Standard",
+        "Barrel_Carbine",
+        "Stock_Full",
+        "Magazine_Box",
+        "Sight_Reflex"
+      ],
+      "Rifle_Marksman": [
+        "Receiver_Rifle",
+        "Grip_Standard",
+        "Barrel_Long",
+        "Stock_Full",
+        "Magazine_Box",
+        "Sight_Scope"
+      ],
+      "Gun_Siege": [
+        "Receiver_Heavy",
+        "Grip_Standard",
+        "Barrel_Heavy",
+        "Stock_Wire",
+        "Magazine_Drum",
+        "Sight_Reflex"
+      ],
+      "Pistol_Service": [
+        "Receiver_Pistol",
+        "Grip_Standard",
+        "Barrel_Pistol"
+      ]
+    },
+    "slots": [
+      "receiver",
+      "grip",
+      "barrel",
+      "stock",
+      "magazine",
+      "sight"
+    ],
+    "origin": "grip at [0,0,0]; common model-space alignment"
+  },
+  "architecture": {
+    "grid_m": 2,
+    "bay_m": 4,
+    "storey_m": 3,
+    "wall_origin": "lower left, Y=0 outside surface",
+    "floor_origin": "lower left, Z=0 walking surface"
+  },
+  "creatures": {
+    "Minoris_Razorling": {
+      "height_design_m": 1.0,
+      "rig": "SK_Minoris_Razorling",
+      "tier": "Minoris"
+    },
+    "Minoris_Spitter": {
+      "height_design_m": 1.12,
+      "rig": "SK_Minoris_Spitter",
+      "tier": "Minoris"
+    },
+    "Majoris_Broodguard": {
+      "height_design_m": 1.95,
+      "rig": "SK_Majoris_Broodguard",
+      "tier": "Majoris"
+    },
+    "Extremis_Veilreaper": {
+      "height_design_m": 2.35,
+      "rig": "SK_Extremis_Veilreaper",
+      "tier": "Extremis"
+    },
+    "Terminus_Siegeborn": {
+      "height_design_m": 3.25,
+      "rig": "SK_Terminus_Siegeborn",
+      "tier": "Terminus"
+    }
+  }
+}

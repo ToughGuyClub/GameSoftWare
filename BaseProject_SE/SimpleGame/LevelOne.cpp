@@ -28,9 +28,29 @@ void TutorialLevel::BuildWorld()
     bolts.clear();
     bursts.clear();
     spawnPoints.clear();
+    sharedMonsterPaths.clear();
     auto add = [&](Kind kind, Vec2 pos, float w, float d, float h, Color color, bool solid)
     {
         objects.push_back(&scene.Create<PropActor>(ChunkAt(pos), kind, pos, w, d, h, color, solid));
+    };
+    auto betweenVillages = [](Vec2 p)
+    {
+        for (int i = 1; i < VillageLayout::Count; ++i)
+        {
+            Vec2 destination = VillageLayout::Villages()[i].center;
+            if (std::abs(destination.x) > std::abs(destination.y))
+            {
+                if (p.x * destination.x > 0 && std::abs(p.x) < std::abs(destination.x) && std::abs(p.y) <= 12)
+                {
+                    return true;
+                }
+            }
+            else if (p.y * destination.y > 0 && std::abs(p.y) < std::abs(destination.y) && std::abs(p.x) <= 12)
+            {
+                return true;
+            }
+        }
+        return false;
     };
     for (int index = 0; index < WorldLayout::Count; ++index)
     {
@@ -45,8 +65,8 @@ void TutorialLevel::BuildWorld()
             Color color(.25f + variant * .008f, .28f + variant * .006f, .29f + variant * .004f);
             add(wall ? Kind::Pillar : Kind::Rubble, p, 1, 1, height, color, true);
         }
-        else if (VillageLayout::VillageAt(p, 11) < 0 && std::abs(p.x) < WorldLayout::Half - 2 &&
-                 std::abs(p.y) < WorldLayout::Half - 2 && index % 3 == 0 && layout.CanStand(p, .3f))
+        else if (VillageLayout::VillageAt(p, 11) < 0 && betweenVillages(p) && index % 3 == 0 &&
+                 layout.CanStand(p, .3f))
         {
             spawnPoints.push_back(p);
         }
@@ -79,28 +99,35 @@ void TutorialLevel::BuildWorld()
 
 void TutorialLevel::Prepare(Renderer& r)
 {
-    for (const Object* oPtr : objects)
+    const char* assets[] = {"warden", "survivor", "guard", "administrator", "infected", "spitter", "rubble_a",
+                            "rubble_b", "rubble_c", "pillar", "wall_fragment", "medicine", "cell", "fire_stove", "building",
+                            "building_ruined", "workbench", "relay", "barrel", "lantern", "floor", "road"};
+    modelCacheSaved = true;
+    for (const char* asset : assets)
     {
-        const Object& o = *oPtr;
-        if (o.kind == Kind::Survivor)
-        {
-            continue;
-        }
-        int material =
-            (o.kind == Kind::Pillar || o.kind == Kind::Rubble || o.kind == Kind::Fire || o.kind == Kind::Building) ? 1
-                                                                                                                   : 2;
-        r.PreparePrism(o.w, o.d, o.h, o.color, material);
+        modelCacheSaved = r.PreloadModel(asset) && modelCacheSaved;
     }
-    // 전투 중 드롭 모델도 처음 실행 때 미리 생성한다.
-    r.PreparePrism(.65f, .5f, 19, Color(.45f, .48f, .36f), 2);
-    r.PreparePrism(.5f, .5f, 15, Color(.25f, .48f, .60f), 2);
-    modelCacheSaved = r.SaveModels();
+    const char* characters[] = {"warden", "survivor", "guard", "administrator", "infected", "spitter"};
+    const char* clips[] = {"idle", "walk", "run", "attack", "hit"};
+    for (const char* character : characters)
+    {
+        for (const char* clip : clips)
+        {
+            const int frames = std::string(clip) == "idle" ? 6 : std::string(clip) == "walk" ? 12 :
+                               std::string(clip) == "run" ? 10 : std::string(clip) == "attack" ? 8 : 4;
+            for (int frame = 0; frame < frames; ++frame)
+            {
+                std::string asset = std::string(character) + "_" + clip + "_" + std::to_string(frame);
+                modelCacheSaved = r.PreloadModel(asset.c_str()) && modelCacheSaved;
+            }
+        }
+    }
     modelsPrepared = true;
     std::cout << (layout.LoadedFromCache() ? "맵 캐시 로드" : "새 랜덤 맵 생성") << " / 시드 " << layout.Seed()
-              << " / 모델 캐시 " << r.LoadedModelCount() << "종 로드" << std::endl;
+              << " / Ashfall 모델 " << r.LoadedModelCount() << "종 로드" << std::endl;
     if (!layout.CacheSaved() || !modelCacheSaved)
     {
-        std::cerr << "캐시 저장 실패: 실행 파일 옆 Cache 폴더의 쓰기 권한을 확인하세요. 현재 게임은 계속 진행됩니다."
+        std::cerr << "맵 캐시 저장 또는 Ashfall 모델 로드 실패: Assets/Models 폴더를 확인하세요."
                   << std::endl;
     }
 }
@@ -121,7 +148,7 @@ void TutorialLevel::SpawnWave()
             ++alive;
         }
     }
-    int wanted = alive == 0 ? MonsterPopulation : (std::min)(8, MonsterPopulation - alive);
+    int wanted = alive == 0 ? MonsterPopulation : (std::min)(12, MonsterPopulation - alive);
     if (wanted <= 0 || spawnPoints.empty())
     {
         return;
@@ -574,6 +601,7 @@ void TutorialLevel::UpdateCombat(float dt)
         }
         z.cooldown = (std::max)(0.f, z.cooldown - dt);
         z.hit = (std::max)(0.f, z.hit - dt);
+        z.moving = false;
         const auto* knownTarget = z.awareness.Nearest(CharacterKind::Player, z.Position(), worldTime);
         Vec2 rememberedPosition;
         if (!knownTarget)
@@ -612,6 +640,7 @@ void TutorialLevel::UpdateCombat(float dt)
                 }
                 if (!crowded)
                 {
+                    z.moving = Length(next - z.Position()) > .001f;
                     z.SetPosition(next);
                     z.phase += dt * 5;
                 }
@@ -724,7 +753,7 @@ void TutorialLevel::UpdateCombat(float dt)
                                  }),
                   zombies.end());
     respawnTime += dt;
-    if (zombies.size() < MonsterPopulation && respawnTime >= 12)
+    if (zombies.size() < MonsterPopulation && respawnTime >= 3)
     {
         ++wave;
         SpawnWave();

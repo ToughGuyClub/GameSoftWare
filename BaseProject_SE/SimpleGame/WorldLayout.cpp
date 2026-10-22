@@ -232,7 +232,7 @@ void WorldLayout::Generate(uint32_t newSeed)
     loaded = saved = false;
     tiles.fill(Ground);
     Random random{seed};
-    for (int building = 0; building < 260; ++building)
+    for (int building = 0; building < 680; ++building)
     {
         int x = random.Range(-Half + 2, Half - 6), y = random.Range(-Half + 2, Half - 6);
         int w = random.Range(2, 5), h = random.Range(2, 5);
@@ -262,7 +262,7 @@ void WorldLayout::Generate(uint32_t newSeed)
         }
     }
     // 물웅덩이는 얕은 물이다. 이동을 막지 않아 통로의 연결성을 바꾸지 않는다.
-    for (int pool = 0; pool < 72; ++pool)
+    for (int pool = 0; pool < 180; ++pool)
     {
         int x = random.Range(-Half + 2, Half - 2), y = random.Range(-Half + 2, Half - 2);
         for (int dy = -1; dy <= 1; ++dy)
