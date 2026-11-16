@@ -192,12 +192,17 @@ void NpcActor::Draw(Renderer& r, const ActorView& view) const
     r.Ellipse(body.origin + Vec2(4, 2), 12, 7, Color(0, 0, 0, .30f));
     const char* appearance = behavior.Role() == NpcRole::Guard ? "guard" :
                              behavior.Role() == NpcRole::Administrator ? "administrator" : "survivor";
-    const char* clip = muzzleFlash > 0 ? "attack" : moving ? "walk" : "idle";
-    float phase = muzzleFlash > 0 ? 1 - muzzleFlash / .12f :
+    const char* clip = counterattack > 0 ? "attack" : hurt > .55f ? "hit" : muzzleFlash > 0 ? "attack" : moving ? "walk" : "idle";
+    float phase = counterattack > 0 ? 1 - counterattack / .25f : hurt > .55f ? (.75f - hurt) / .2f : muzzleFlash > 0 ? 1 - muzzleFlash / .12f :
                   moving ? stride / 6.2831853f : view.time / 2.f + Id() * .11f;
-    phase = muzzleFlash > 0 ? (std::min)(.999f, (std::max)(0.f, phase)) : phase - std::floor(phase);
+    phase = (counterattack > 0 || hurt > .55f || muzzleFlash > 0) ? (std::min)(.999f, (std::max)(0.f, phase)) : phase - std::floor(phase);
     r.DrawAnimatedModel(appearance, clip, phase, body.origin, facing, Color(1, 1, 1));
     Vec2 p = body.origin;
+    if (hp < MaxHealth)
+    {
+        r.Rect(p.x - 15, p.y - 58, 30, 3, Color(.16f, .16f, .15f));
+        r.Rect(p.x - 15, p.y - 58, 30 * hp / MaxHealth, 3, Color(.35f, .8f, .4f));
+    }
     if (behavior.Role() == NpcRole::Administrator)
     {
         r.Quad(p + Vec2(0, -56), p + Vec2(6, -50), p + Vec2(0, -44), p + Vec2(-6, -50), Amber);

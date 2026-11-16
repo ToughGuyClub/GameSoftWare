@@ -64,6 +64,9 @@ public:
     VillageInteraction interaction;
     std::string displayName;
     Vec2 facing{0, 1};
+    static constexpr int MaxHealth = 60;
+    float hp = MaxHealth;
+    float hurt = 0, counterattack = 0;
     float stride = 0;
     float shotCooldown = 0, muzzleFlash = 0;
     int defeatedMonsters = 0;

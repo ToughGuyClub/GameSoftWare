@@ -196,6 +196,8 @@ void TutorialLevel::UpdateNpcs(float dt)
         {
             continue;
         }
+        npc->hurt = (std::max)(0.f, npc->hurt - dt);
+        npc->counterattack = (std::max)(0.f, npc->counterattack - dt);
         const auto* visitor = npc->awareness.Find(playerActor->Id());
         bool canSeeVisitor = visitor && visitor->visible && playerActor->ActiveInHierarchy() &&
                              Length(npc->Position() - PlayerPosition()) <= npc->awareness.Profile().sightRadius &&
@@ -225,7 +227,9 @@ void TutorialLevel::UpdateNpcs(float dt)
                 }
             }
         }
-        bool needsSupplies = npc->behavior.Role() == NpcRole::Guard && npc->interaction.Ammo() <= 4;
+        int ammo = npc->interaction.Ammo();
+        bool needsSupplies = npc->behavior.Role() == NpcRole::Guard && ammo <= 4 &&
+                             (ammo == 0 || !GuardCombat::SelectTarget(npc->awareness, npc->Position(), worldTime));
         npc->behavior.Decide(npc->Position(), npc->awareness, worldTime, canSeeVisitor && health < growth.MaxHealth(),
                              needsSupplies);
         Vec2 before = npc->Position();
@@ -401,9 +405,9 @@ void TutorialLevel::TalkToNpc(NpcActor& npc)
     ClearInput();
 }
 
-void TutorialLevel::ReportDefeat(const Zombie& victim)
+void TutorialLevel::ReportDefeat(const ContactBody& victim)
 {
-    contacts.WitnessDefeat({victim.Id(), CharacterKind::Zombie, "감염자", victim.Position(), nullptr}, ContactBodies(),
+    contacts.WitnessDefeat(victim, ContactBodies(),
                            worldTime,
                            [this](Vec2 a, Vec2 b)
                            {

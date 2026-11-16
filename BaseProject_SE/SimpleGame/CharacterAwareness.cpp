@@ -1,6 +1,7 @@
 #include "stdafx.h"
 #include "CharacterAwareness.h"
 #include <utility>
+#include "VillageLayout.h"
 
 namespace
 {
@@ -75,6 +76,29 @@ const CharacterMemory* CharacterAwareness::Nearest(CharacterKind kind, Vec2 from
         }
     }
     return result;
+}
+
+const CharacterMemory* CharacterAwareness::ZombiePrey(Vec2 from, float now) const
+{
+    const CharacterMemory* best = nullptr;
+    float bestDistance = 0;
+    for (const auto& memory : memories)
+    {
+        if ((memory.kind != CharacterKind::Player && memory.kind != CharacterKind::Survivor) ||
+            !memory.alive || memory.hops != 0 || memory.Confidence(now) < .15f ||
+            VillageLayout::IsRefuge(memory.position))
+        {
+            continue;
+        }
+        float distance = Length(memory.position - from);
+        if (!best || (memory.visible && !best->visible) ||
+            (memory.visible == best->visible && distance < bestDistance))
+        {
+            best = &memory;
+            bestDistance = distance;
+        }
+    }
+    return best;
 }
 
 void CharacterAwareness::BeginObservation(float now)

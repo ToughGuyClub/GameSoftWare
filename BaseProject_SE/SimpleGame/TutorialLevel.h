@@ -83,7 +83,8 @@ private:
     Vec2 Navigate(Vec2 from, Vec2 destination, CharacterNavigation& navigation, float speed, float dt,
                   bool avoidRefuges = false) const;
     void TalkToNpc(NpcActor& npc);
-    void ReportDefeat(const Zombie& victim);
+    void ReportDefeat(const ContactBody& victim);
+    void DamageZombie(Zombie& zombie, float damage, ActorId attacker);
     void SelectInteraction();
     void AddExperience(int amount);
     void Allocate(PlayerProgress::Stat stat);

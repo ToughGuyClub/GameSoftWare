@@ -90,6 +90,24 @@ namespace
         Require(!a.Find(99) && !b.Find(99) && !c.Find(99), "Relayed memories expire even while speakers stay together");
     }
 
+    void CheckZombiePrey()
+    {
+        CharacterAwareness zombie({7, 0, 12, false});
+        Vec2 origin{8, 0};
+        zombie.Observe(1, 2, CharacterKind::Player, "Player", {12, 0}, 1);
+        zombie.Observe(1, 3, CharacterKind::Survivor, "Guard", {9, 0}, 1);
+        zombie.Observe(1, 4, CharacterKind::Zombie, "Ally", origin, 1);
+        auto prey = zombie.ZombiePrey(origin, 1);
+        Require(prey && prey->subject == 3, "A visible nearby guard is prey even when the player is visible");
+        zombie.BeginObservation(2);
+        zombie.Observe(1, 2, CharacterKind::Player, "Player", {12, 0}, 2);
+        prey = zombie.ZombiePrey(origin, 2);
+        Require(prey && prey->subject == 2, "A visible player takes priority over a last known position");
+        zombie.Observe(1, 2, CharacterKind::Player, "Player", {4, 0}, 3);
+        zombie.Observe(1, 3, CharacterKind::Survivor, "Guard", {9, 0}, 3, false);
+        Require(!zombie.ZombiePrey(origin, 3), "Protected and defeated targets cannot be selected");
+    }
+
     void CheckLocalDefeatAndLimits()
     {
         CharacterAwareness witness({4, 2, 10, true}), distant({4, 2, 10, true}), blocked({4, 2, 10, true});
@@ -125,6 +143,7 @@ int main()
     try
     {
         CheckPersonalSight();
+        CheckZombiePrey();
         CheckRumorChain();
         CheckLocalDefeatAndLimits();
         std::cout << "PASS: local perception, rumor provenance/aging/relay, witnessed defeats, bounded memory\n";

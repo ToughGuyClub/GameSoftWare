@@ -580,6 +580,38 @@ void TutorialLevel::Shoot()
     shotCooldown = .23f;
 }
 
+void TutorialLevel::DamageZombie(Zombie& z, float damage, ActorId attacker)
+{
+    z.hp = (std::max)(0.f, z.hp - damage);
+    z.hit = .2f;
+    if (attacker == playerActor->Id())
+    {
+        z.lastPlayerHit = worldTime;
+    }
+    if (z.hp <= 0)
+    {
+        ReportDefeat({z.Id(), CharacterKind::Zombie, "감염자", z.Position(), nullptr});
+        if (auto* npc = dynamic_cast<NpcActor*>(scene.Find(attacker)))
+        {
+            ++npc->defeatedMonsters;
+        }
+        // 경비의 독자 처치는 플레이어 성장에 합산하지 않는다. 최근에 직접 맞힌 적은 협공으로 인정한다.
+        if (attacker == playerActor->Id() || worldTime - z.lastPlayerHit <= 8)
+        {
+            ++kills;
+            AddExperience(20);
+            bool medicine = kills % 3 == 0;
+            if (objects.size() < static_cast<size_t>(WorldLayout::Count + 512))
+            {
+                objects.push_back(&scene.Create<PropActor>(
+                    dynamicRoot, medicine ? Kind::Medicine : Kind::Cell, z.Position(),
+                    medicine ? .65f : .5f, .5f, medicine ? 19.f : 15.f,
+                    medicine ? Color(.45f, .48f, .36f) : Color(.25f, .48f, .60f), false));
+            }
+        }
+    }
+}
+
 void TutorialLevel::UpdateCombat(float dt)
 {
     shotCooldown = (std::max)(0.f, shotCooldown - dt);
@@ -602,7 +634,7 @@ void TutorialLevel::UpdateCombat(float dt)
         z.cooldown = (std::max)(0.f, z.cooldown - dt);
         z.hit = (std::max)(0.f, z.hit - dt);
         z.moving = false;
-        const auto* knownTarget = z.awareness.Nearest(CharacterKind::Player, z.Position(), worldTime);
+        const auto* knownTarget = z.awareness.ZombiePrey(z.Position(), worldTime);
         Vec2 rememberedPosition;
         if (!knownTarget)
         {
@@ -647,14 +679,43 @@ void TutorialLevel::UpdateCombat(float dt)
             }
         }
         // 피해 판정만 실제 충돌 위치를 확인한다. 인식하지 못한 상대를 추적/공격하지 않는다.
-        if (knownTarget && knownTarget->visible && knownTarget->subject == playerActor->Id() &&
-            playerActor->ActiveInHierarchy() && !VillageLayout::IsRefuge(PlayerPosition()) &&
-            Length(PlayerPosition() - z.Position()) < .65f && z.cooldown <= 0 && hurtTime <= 0 &&
-            layout.ClearSight(z.Position(), PlayerPosition()))
+        if (!knownTarget || !knownTarget->visible || z.cooldown > 0)
+        {
+            continue;
+        }
+        Actor* victim = scene.Find(knownTarget->subject);
+        if (!victim || !victim->ActiveInHierarchy() || VillageLayout::IsRefuge(victim->Position()) ||
+            Length(victim->Position() - z.Position()) >= .65f || !layout.ClearSight(z.Position(), victim->Position()))
+        {
+            continue;
+        }
+        if (victim == playerActor && health > 0 && hurtTime <= 0)
         {
             health = (std::max)(0.f, health - 12);
             hurtTime = .75f;
             z.cooldown = 1;
+        }
+        else if (auto* npc = dynamic_cast<NpcActor*>(victim))
+        {
+            if (npc->hurt > 0 || npc->hp <= 0)
+            {
+                continue;
+            }
+            z.cooldown = 1;
+            npc->hp = (std::max)(0.f, npc->hp - 12);
+            npc->hurt = .75f;
+            npc->awareness.Observe(npc->Id(), z.Id(), CharacterKind::Zombie, "감염자", z.Position(), worldTime);
+            if (npc->hp <= 0)
+            {
+                ReportDefeat({npc->Id(), CharacterKind::Survivor, npc->displayName, npc->Position(), nullptr});
+                npc->Destroy();
+            }
+            else if (npc->behavior.Role() != NpcRole::Guard || npc->interaction.Ammo() == 0)
+            {
+                npc->counterattack = .25f;
+                npc->facing = Isometric::Project(z.Position() - npc->Position());
+                DamageZombie(z, 6, npc->Id());
+            }
         }
     }
     for (Bolt* boltPtr : bolts)
@@ -688,34 +749,7 @@ void TutorialLevel::UpdateCombat(float dt)
                 {
                     continue;
                 }
-                z.hp = (std::max)(0.f, z.hp - bolt.damage);
-                z.hit = .2f;
-                if (bolt.owner == playerActor->Id())
-                {
-                    z.lastPlayerHit = worldTime;
-                }
-                if (z.hp <= 0)
-                {
-                    ReportDefeat(z);
-                    if (auto* guard = dynamic_cast<NpcActor*>(scene.Find(bolt.owner)))
-                    {
-                        ++guard->defeatedMonsters;
-                    }
-                    // 경비의 독자 처치는 플레이어 성장에 합산하지 않는다. 최근에 직접 맞힌 적은 협공으로 인정한다.
-                    if (bolt.owner == playerActor->Id() || worldTime - z.lastPlayerHit <= 8)
-                    {
-                        ++kills;
-                        AddExperience(20);
-                        bool medicine = kills % 3 == 0;
-                        if (objects.size() < static_cast<size_t>(WorldLayout::Count + 512))
-                        {
-                            objects.push_back(&scene.Create<PropActor>(
-                                dynamicRoot, medicine ? Kind::Medicine : Kind::Cell, z.Position(),
-                                medicine ? .65f : .5f, .5f, medicine ? 19.f : 15.f,
-                                medicine ? Color(.45f, .48f, .36f) : Color(.25f, .48f, .60f), false));
-                        }
-                    }
-                }
+                DamageZombie(z, bolt.damage, bolt.owner);
                 SpawnBurst(z.Position());
                 bolt.life = 0;
                 break;

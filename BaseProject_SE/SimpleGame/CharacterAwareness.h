@@ -38,6 +38,7 @@ public:
     const std::vector<CharacterMemory>& Memories() const;
     const CharacterMemory* Find(ActorId subject) const;
     const CharacterMemory* Nearest(CharacterKind kind, Vec2 from, float now) const;
+    const CharacterMemory* ZombiePrey(Vec2 from, float now) const;
     void BeginObservation(float now);
     void Observe(ActorId self, ActorId subject, CharacterKind kind, const std::string& name, Vec2 position, float now,
                  bool alive = true);
