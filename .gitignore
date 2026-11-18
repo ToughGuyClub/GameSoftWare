@@ -19,6 +19,12 @@ ipch/
 [Rr]elWithDebInfo/*
 [Mm]inSizeRel/*
 
+# Visual Studio copies runtime assets and licenses into these output trees.
+/BaseProject_SE/Debug/
+/BaseProject_SE/Release/
+/BaseProject_SE/x64/Debug/
+/BaseProject_SE/x64/Release/
+
 # Compiler / linker intermediate files
 *.obj
 *.o
@@ -37,17 +43,6 @@ ipch/
 *.exp
 *.log
 
-# Keep supplied libraries and runtime dependencies needed to build/run.
-# Do not ignore x64/ globally: Dependencies/x64 contains required libraries.
-!/BaseProject_SE/Debug/freeglut.dll
-!/BaseProject_SE/Debug/glew32.dll
-!/BaseProject_SE/Release/freeglut.dll
-!/BaseProject_SE/Release/glew32.dll
-!/BaseProject_SE/x64/Debug/freeglut.dll
-!/BaseProject_SE/x64/Debug/glew32.dll
-!/BaseProject_SE/x64/Release/freeglut.dll
-!/BaseProject_SE/x64/Release/glew32.dll
-
 # Runtime-generated map and model caches
 **/Cache/
 
@@ -55,3 +50,10 @@ ipch/
 Thumbs.db
 Desktop.ini
 .DS_Store
+
+# CMake out-of-source build and packaged distribution
+/build/
+/dist/
+
+# Runtime Wavefront models are assets, not compiler object files.
+!/BaseProject_SE/SimpleGame/Assets/Models/*.obj

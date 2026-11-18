@@ -1,0 +1,7 @@
+# Ashfall_Kit/Environment/Architecture/Road_4m.fbx; static rest-pose render mesh
+v -0.50000 -0.50000 0.00000
+v 0.50000 -0.50000 0.00000
+v 0.50000 0.50000 0.00000
+v -0.50000 0.50000 0.00000
+f 1 2 3 0.4118 0.3936 0.3378
+f 1 3 4 0.4118 0.3936 0.3378

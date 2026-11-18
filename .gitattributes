@@ -3,3 +3,9 @@
 
 # Keep embedded GLSL raw strings stable under clang-format on Windows.
 BaseProject_SE/SimpleGame/RendererShaders.h text eol=lf
+
+# Preserve upstream bytes checked by tools/verify_dependencies.py on checkout.
+third_party/glfw-3.4/** -text
+third_party/glew-2.1.0/** -text
+BaseProject_SE/SimpleGame/Assets/Fonts/OFL.txt text eol=lf
+BaseProject_SE/SimpleGame/Dependencies/glew.h text eol=crlf
