@@ -11,10 +11,27 @@
 class TutorialLevel
 {
 public:
+    struct RenderProfile
+    {
+        double worldMilliseconds = 0;
+        double postMilliseconds = 0;
+        double interfaceMilliseconds = 0;
+        double uploadMilliseconds = 0;
+        size_t visibleWorldActors = 0;
+        size_t visitedWorldActors = 0;
+    };
     explicit TutorialLevel(bool freshMap = false);
     void Prepare(Renderer& r);
     void Update(float dt);
     void Draw(Renderer& r);
+    const RenderProfile& LastRenderProfile() const
+    {
+        return renderProfile;
+    }
+    size_t DistanceFieldBuilds() const
+    {
+        return distanceFieldBuilds;
+    }
     void SetFrameTiming(double fps, double frameMilliseconds);
     void KeyDown(unsigned char key);
     void KeyUp(unsigned char key);
@@ -60,6 +77,8 @@ private:
     bool confirmNewMap = false;
     std::string notice;
     std::string frameTimingText = "FPS 측정 중...";
+    RenderProfile renderProfile;
+    mutable size_t distanceFieldBuilds = 0;
     std::vector<std::string> dialogue;
     std::string speaker;
     int dialogueLine = 0, selected = -1;

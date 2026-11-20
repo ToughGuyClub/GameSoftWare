@@ -9,6 +9,7 @@ void TutorialLevel::Reset(bool freshMap)
     zombies.clear();
     bolts.clear();
     bursts.clear();
+    sharedMonsterPaths.clear();
     scene.Clear();
     contacts.Reset();
     villageAdministrators.fill(0);

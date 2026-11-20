@@ -315,6 +315,7 @@ void TutorialLevel::KeyUp(unsigned char key)
 
 void TutorialLevel::Update(float dt)
 {
+    distanceFieldBuilds = 0;
     if (paused || health <= 0 || help || statsOpen || !dialogue.empty())
     {
         return;

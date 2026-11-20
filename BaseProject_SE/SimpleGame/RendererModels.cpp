@@ -110,10 +110,25 @@ void Renderer::DrawModel(const char* name, Vec2 origin, Vec2 facing, Color tint)
         std::sort(faces.begin(), faces.end(),
                   [](const Model3D::ProjectedFace& a, const Model3D::ProjectedFace& b) { return a.depth < b.depth; });
     }
-    for (const auto& face : faces)
+    auto& mesh = model.directionalVertices[direction];
+    if (mesh.empty())
     {
-        Triangle(origin + face.points[0], origin + face.points[1], origin + face.points[2],
-                 Color(face.color.r * tint.r, face.color.g * tint.g, face.color.b * tint.b, tint.a).Shade(face.shade));
+        mesh.reserve(faces.size() * 3);
+        for (const auto& face : faces)
+        {
+            for (Vec2 point : face.points)
+            {
+                mesh.push_back({point.x, point.y, 0, 0, face.color.r * face.shade,
+                                face.color.g * face.shade, face.color.b * face.shade, 1, 0});
+            }
+        }
+    }
+    Texture(0, 0);
+    vertices.reserve(vertices.size() + mesh.size());
+    for (const Vertex& source : mesh)
+    {
+        vertices.push_back({source.x + origin.x, source.y + origin.y, 0, 0, source.r * tint.r,
+                            source.g * tint.g, source.b * tint.b, tint.a, 0});
     }
 }
 

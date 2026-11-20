@@ -112,22 +112,35 @@ Vec2 TutorialLevel::Navigate(Vec2 from, Vec2 destination, CharacterNavigation& n
     const std::vector<int>* distances = nullptr;
     if (avoidRefuges)
     {
-        if (sharedMonsterPaths.size() > 24)
+        // 같은 목표 셀은 공유하고, 캐시가 찬 뒤에도 각 몬스터의 직전 경로를 유지한다.
+        // 종전에는 25번째 목표마다 전체 캐시가 지워져 100마리가 매 프레임 BFS를 반복할 수 있었다.
+        if (navigation.targetCell != targetCell || navigation.distances.empty() || !navigation.avoidsRefuges)
         {
-            sharedMonsterPaths.clear();
+            auto found = sharedMonsterPaths.find(targetCell);
+            if (found != sharedMonsterPaths.end())
+            {
+                navigation.distances = found->second;
+            }
+            else
+            {
+                layout.Distances(destination, navigation.distances, true);
+                ++distanceFieldBuilds;
+                if (sharedMonsterPaths.size() < 128)
+                {
+                    sharedMonsterPaths.emplace(targetCell, navigation.distances);
+                }
+            }
+            navigation.targetCell = targetCell;
+            navigation.avoidsRefuges = true;
         }
-        auto& field = sharedMonsterPaths[targetCell];
-        if (field.empty())
-        {
-            layout.Distances(destination, field, true);
-        }
-        distances = &field;
+        distances = &navigation.distances;
     }
     else
     {
         if (navigation.targetCell != targetCell || navigation.distances.empty() || navigation.avoidsRefuges)
         {
             layout.Distances(destination, navigation.distances, false);
+            ++distanceFieldBuilds;
             navigation.targetCell = targetCell;
             navigation.avoidsRefuges = false;
         }

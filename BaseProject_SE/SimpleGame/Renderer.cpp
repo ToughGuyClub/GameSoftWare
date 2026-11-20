@@ -146,6 +146,12 @@ struct Renderer::FontState
     unsigned char* bits = nullptr;
     GLuint atlas = 0;
     std::map<wchar_t, Glyph> glyphs;
+    std::wstring privateFontPath;
+    static int CALLBACK FontAvailable(const LOGFONTW*, const TEXTMETRICW*, DWORD, LPARAM found)
+    {
+        *reinterpret_cast<bool*>(found) = true;
+        return 0;
+    }
     static const int Cell = 48, Size = 2048;
     bool Initialize()
     {
@@ -160,8 +166,34 @@ struct Renderer::FontState
         info.bmiHeader.biBitCount = 32;
         info.bmiHeader.biCompression = BI_RGB;
         bitmap = CreateDIBSection(dc, &info, DIB_RGB_COLORS, reinterpret_cast<void**>(&bits), nullptr, 0);
+        LOGFONTW query{};
+        query.lfCharSet = DEFAULT_CHARSET;
+        wcscpy_s(query.lfFaceName, L"맑은 고딕");
+        bool hasMalgun = false;
+        EnumFontFamiliesExW(dc, &query, FontAvailable, reinterpret_cast<LPARAM>(&hasMalgun), 0);
+        const wchar_t* family = L"맑은 고딕";
+        if (!hasMalgun)
+        {
+            wcscpy_s(query.lfFaceName, L"Malgun Gothic");
+            EnumFontFamiliesExW(dc, &query, FontAvailable, reinterpret_cast<LPARAM>(&hasMalgun), 0);
+            family = L"Malgun Gothic";
+        }
+        if (!hasMalgun)
+        {
+            wchar_t executable[32768]{};
+            GetModuleFileNameW(nullptr, executable, 32768);
+            std::wstring path(executable);
+            path = path.substr(0, path.find_last_of(L"\\/")) + L"\\Assets\\Fonts\\NanumGothic-Regular.ttf";
+            if (!AddFontResourceExW(path.c_str(), FR_PRIVATE, nullptr))
+            {
+                std::cerr << "한글 대체 글꼴 로딩 실패: Assets/Fonts/NanumGothic-Regular.ttf\n";
+                return false;
+            }
+            privateFontPath = path;
+            family = L"NanumGothic";
+        }
         face = CreateFontW(-28, 0, 0, 0, FW_MEDIUM, FALSE, FALSE, FALSE, HANGUL_CHARSET, OUT_DEFAULT_PRECIS,
-                           CLIP_DEFAULT_PRECIS, ANTIALIASED_QUALITY, DEFAULT_PITCH, L"맑은 고딕");
+                           CLIP_DEFAULT_PRECIS, ANTIALIASED_QUALITY, DEFAULT_PITCH, family);
         if (!bitmap || !face || !bits)
             return false;
         oldBitmap = SelectObject(dc, bitmap);
@@ -222,6 +254,10 @@ struct Renderer::FontState
             DeleteObject(bitmap);
         if (dc)
             DeleteDC(dc);
+        if (!privateFontPath.empty())
+        {
+            RemoveFontResourceExW(privateFontPath.c_str(), FR_PRIVATE, nullptr);
+        }
     }
 };
 

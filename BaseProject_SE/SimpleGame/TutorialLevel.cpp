@@ -1,5 +1,6 @@
 #include "stdafx.h"
 #include "TutorialLevel.h"
+#include <chrono>
 
 Vec2 TutorialLevel::Screen(Vec2 p, float z) const
 {
@@ -23,10 +24,26 @@ void TutorialLevel::Draw(Renderer& r)
     targetActor->SetVisible(hasTarget && !trainingComplete && growth.AvailablePoints() == 0);
     minimapActor->SetVisible(showMap);
     r.Begin(worldTime);
+    const auto worldStart = std::chrono::steady_clock::now();
     scene.Render(r, ScenePass::World, camera, worldTime);
+    const auto postStart = std::chrono::steady_clock::now();
+    const auto worldActors = scene.Stats(ScenePass::World);
     r.EndWorld();
+    const auto interfaceStart = std::chrono::steady_clock::now();
     scene.Render(r, ScenePass::Interface, camera, worldTime);
+    const auto uploadStart = std::chrono::steady_clock::now();
     r.Flush();
+    const auto end = std::chrono::steady_clock::now();
+    auto milliseconds = [](auto start, auto finish)
+    {
+        return std::chrono::duration<double, std::milli>(finish - start).count();
+    };
+    renderProfile.worldMilliseconds = milliseconds(worldStart, postStart);
+    renderProfile.postMilliseconds = milliseconds(postStart, interfaceStart);
+    renderProfile.interfaceMilliseconds = milliseconds(interfaceStart, uploadStart);
+    renderProfile.uploadMilliseconds = milliseconds(uploadStart, end);
+    renderProfile.visibleWorldActors = worldActors.submitted;
+    renderProfile.visitedWorldActors = worldActors.visited;
 }
 
 void TutorialLevel::DrawMinimap(Renderer& r)

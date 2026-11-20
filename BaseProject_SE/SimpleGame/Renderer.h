@@ -98,6 +98,7 @@ private:
         std::vector<std::array<float, 3>> positions;
         std::vector<Face> faces;
         mutable std::array<std::vector<ProjectedFace>, 8> directionalProjection;
+        mutable std::array<std::vector<Vertex>, 8> directionalVertices;
     };
     std::map<std::string, Model3D> assetModels;
     size_t loadedModelCount = 0;

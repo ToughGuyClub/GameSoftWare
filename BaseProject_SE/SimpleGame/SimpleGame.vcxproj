@@ -70,6 +70,9 @@
     <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
   </ImportGroup>
   <PropertyGroup Label="UserMacros" />
+  <PropertyGroup>
+    <RuntimeDebugSuffix Condition="'$(Configuration)'=='Debug'">Debug</RuntimeDebugSuffix>
+  </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
     <LinkIncremental>true</LinkIncremental>
     <ExecutablePath>$(ExecutablePath)</ExecutablePath>
@@ -85,45 +88,51 @@
   </PropertyGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
     <ClCompile>
+      <AdditionalIncludeDirectories>$(ProjectDir)..\..\third_party\glfw-3.4\include;$(ProjectDir)..\..\third_party\glew-2.1.0\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <RuntimeLibrary>MultiThreaded$(RuntimeDebugSuffix)</RuntimeLibrary>
       <PrecompiledHeader>Use</PrecompiledHeader>
       <AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions>
       <WarningLevel>Level3</WarningLevel>
       <Optimization>Disabled</Optimization>
-      <PreprocessorDefinitions>WIN32;_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <PreprocessorDefinitions>GLEW_STATIC;_GLFW_WIN32;_CRT_SECURE_NO_WARNINGS;WIN32;_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <SDLCheck>true</SDLCheck>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
       <GenerateDebugInformation>true</GenerateDebugInformation>
       <AdditionalLibraryDirectories>.\Dependencies;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
-      <AdditionalDependencies>ws2_32.lib;windowscodecs.lib;kernel32.lib;user32.lib;gdi32.lib;winspool.lib;comdlg32.lib;advapi32.lib;shell32.lib;ole32.lib;oleaut32.lib;uuid.lib;odbc32.lib;odbccp32.lib;%(AdditionalDependencies);opengl32.lib;freeglut.lib;glew32.lib;</AdditionalDependencies>
+      <AdditionalDependencies>ws2_32.lib;windowscodecs.lib;kernel32.lib;user32.lib;gdi32.lib;winspool.lib;comdlg32.lib;advapi32.lib;shell32.lib;ole32.lib;oleaut32.lib;uuid.lib;odbc32.lib;odbccp32.lib;%(AdditionalDependencies);opengl32.lib;</AdditionalDependencies>
     </Link>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
     <ClCompile>
+      <AdditionalIncludeDirectories>$(ProjectDir)..\..\third_party\glfw-3.4\include;$(ProjectDir)..\..\third_party\glew-2.1.0\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <RuntimeLibrary>MultiThreaded$(RuntimeDebugSuffix)</RuntimeLibrary>
       <PrecompiledHeader>Use</PrecompiledHeader>
       <AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions>
       <WarningLevel>Level3</WarningLevel>
       <Optimization>Disabled</Optimization>
-      <PreprocessorDefinitions>_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <PreprocessorDefinitions>GLEW_STATIC;_GLFW_WIN32;_CRT_SECURE_NO_WARNINGS;_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <SDLCheck>true</SDLCheck>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
       <GenerateDebugInformation>true</GenerateDebugInformation>
       <AdditionalLibraryDirectories>.\Dependencies\x64;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
-      <AdditionalDependencies>ws2_32.lib;windowscodecs.lib;opengl32.lib;kernel32.lib;user32.lib;gdi32.lib;winspool.lib;comdlg32.lib;advapi32.lib;shell32.lib;ole32.lib;oleaut32.lib;uuid.lib;odbc32.lib;odbccp32.lib;%(AdditionalDependencies);freeglut.lib;glew32.lib;</AdditionalDependencies>
+      <AdditionalDependencies>ws2_32.lib;windowscodecs.lib;opengl32.lib;kernel32.lib;user32.lib;gdi32.lib;winspool.lib;comdlg32.lib;advapi32.lib;shell32.lib;ole32.lib;oleaut32.lib;uuid.lib;odbc32.lib;odbccp32.lib;%(AdditionalDependencies);</AdditionalDependencies>
     </Link>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
     <ClCompile>
+      <AdditionalIncludeDirectories>$(ProjectDir)..\..\third_party\glfw-3.4\include;$(ProjectDir)..\..\third_party\glew-2.1.0\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <RuntimeLibrary>MultiThreaded$(RuntimeDebugSuffix)</RuntimeLibrary>
       <PrecompiledHeader>Use</PrecompiledHeader>
       <AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions>
       <WarningLevel>Level3</WarningLevel>
       <Optimization>MaxSpeed</Optimization>
       <FunctionLevelLinking>true</FunctionLevelLinking>
       <IntrinsicFunctions>true</IntrinsicFunctions>
-      <PreprocessorDefinitions>WIN32;NDEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <PreprocessorDefinitions>GLEW_STATIC;_GLFW_WIN32;_CRT_SECURE_NO_WARNINGS;WIN32;NDEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <SDLCheck>true</SDLCheck>
     </ClCompile>
     <Link>
@@ -132,18 +141,20 @@
       <OptimizeReferences>true</OptimizeReferences>
       <GenerateDebugInformation>true</GenerateDebugInformation>
       <AdditionalLibraryDirectories>.\Dependencies;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
-      <AdditionalDependencies>ws2_32.lib;windowscodecs.lib;opengl32.lib;kernel32.lib;user32.lib;gdi32.lib;winspool.lib;comdlg32.lib;advapi32.lib;shell32.lib;ole32.lib;oleaut32.lib;uuid.lib;odbc32.lib;odbccp32.lib;%(AdditionalDependencies);freeglut.lib;glew32.lib;</AdditionalDependencies>
+      <AdditionalDependencies>ws2_32.lib;windowscodecs.lib;opengl32.lib;kernel32.lib;user32.lib;gdi32.lib;winspool.lib;comdlg32.lib;advapi32.lib;shell32.lib;ole32.lib;oleaut32.lib;uuid.lib;odbc32.lib;odbccp32.lib;%(AdditionalDependencies);</AdditionalDependencies>
     </Link>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
     <ClCompile>
+      <AdditionalIncludeDirectories>$(ProjectDir)..\..\third_party\glfw-3.4\include;$(ProjectDir)..\..\third_party\glew-2.1.0\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <RuntimeLibrary>MultiThreaded$(RuntimeDebugSuffix)</RuntimeLibrary>
       <PrecompiledHeader>Use</PrecompiledHeader>
       <AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions>
       <WarningLevel>Level3</WarningLevel>
       <Optimization>MaxSpeed</Optimization>
       <FunctionLevelLinking>true</FunctionLevelLinking>
       <IntrinsicFunctions>true</IntrinsicFunctions>
-      <PreprocessorDefinitions>NDEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <PreprocessorDefinitions>GLEW_STATIC;_GLFW_WIN32;_CRT_SECURE_NO_WARNINGS;NDEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <SDLCheck>true</SDLCheck>
     </ClCompile>
     <Link>
@@ -151,7 +162,7 @@
       <EnableCOMDATFolding>true</EnableCOMDATFolding>
       <OptimizeReferences>true</OptimizeReferences>
       <GenerateDebugInformation>true</GenerateDebugInformation>
-      <AdditionalDependencies>ws2_32.lib;windowscodecs.lib;opengl32.lib;kernel32.lib;user32.lib;gdi32.lib;winspool.lib;comdlg32.lib;advapi32.lib;shell32.lib;ole32.lib;oleaut32.lib;uuid.lib;odbc32.lib;odbccp32.lib;%(AdditionalDependencies);freeglut.lib;glew32.lib;</AdditionalDependencies>
+      <AdditionalDependencies>ws2_32.lib;windowscodecs.lib;opengl32.lib;kernel32.lib;user32.lib;gdi32.lib;winspool.lib;comdlg32.lib;advapi32.lib;shell32.lib;ole32.lib;oleaut32.lib;uuid.lib;odbc32.lib;odbccp32.lib;%(AdditionalDependencies);</AdditionalDependencies>
       <AdditionalLibraryDirectories>.\Dependencies\x64;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
     </Link>
   </ItemDefinitionGroup>
@@ -221,7 +232,125 @@
     <TutorialAsset Include="$(ProjectDir)Assets\**\*" />
     <MonitorAsset Include="$(ProjectDir)Monitor\**\*" />
   </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="..\..\third_party\glfw-3.4\src\context.c">
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <CompileAs>CompileAsC</CompileAs>
+      <ObjectFileName>$(IntDir)vendor_%(Filename).obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\third_party\glfw-3.4\src\init.c">
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <CompileAs>CompileAsC</CompileAs>
+      <ObjectFileName>$(IntDir)vendor_%(Filename).obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\third_party\glfw-3.4\src\input.c">
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <CompileAs>CompileAsC</CompileAs>
+      <ObjectFileName>$(IntDir)vendor_%(Filename).obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\third_party\glfw-3.4\src\monitor.c">
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <CompileAs>CompileAsC</CompileAs>
+      <ObjectFileName>$(IntDir)vendor_%(Filename).obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\third_party\glfw-3.4\src\platform.c">
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <CompileAs>CompileAsC</CompileAs>
+      <ObjectFileName>$(IntDir)vendor_%(Filename).obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\third_party\glfw-3.4\src\vulkan.c">
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <CompileAs>CompileAsC</CompileAs>
+      <ObjectFileName>$(IntDir)vendor_%(Filename).obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\third_party\glfw-3.4\src\window.c">
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <CompileAs>CompileAsC</CompileAs>
+      <ObjectFileName>$(IntDir)vendor_%(Filename).obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\third_party\glfw-3.4\src\egl_context.c">
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <CompileAs>CompileAsC</CompileAs>
+      <ObjectFileName>$(IntDir)vendor_%(Filename).obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\third_party\glfw-3.4\src\osmesa_context.c">
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <CompileAs>CompileAsC</CompileAs>
+      <ObjectFileName>$(IntDir)vendor_%(Filename).obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\third_party\glfw-3.4\src\null_init.c">
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <CompileAs>CompileAsC</CompileAs>
+      <ObjectFileName>$(IntDir)vendor_%(Filename).obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\third_party\glfw-3.4\src\null_monitor.c">
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <CompileAs>CompileAsC</CompileAs>
+      <ObjectFileName>$(IntDir)vendor_%(Filename).obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\third_party\glfw-3.4\src\null_window.c">
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <CompileAs>CompileAsC</CompileAs>
+      <ObjectFileName>$(IntDir)vendor_%(Filename).obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\third_party\glfw-3.4\src\null_joystick.c">
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <CompileAs>CompileAsC</CompileAs>
+      <ObjectFileName>$(IntDir)vendor_%(Filename).obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\third_party\glfw-3.4\src\win32_module.c">
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <CompileAs>CompileAsC</CompileAs>
+      <ObjectFileName>$(IntDir)vendor_%(Filename).obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\third_party\glfw-3.4\src\win32_time.c">
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <CompileAs>CompileAsC</CompileAs>
+      <ObjectFileName>$(IntDir)vendor_%(Filename).obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\third_party\glfw-3.4\src\win32_thread.c">
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <CompileAs>CompileAsC</CompileAs>
+      <ObjectFileName>$(IntDir)vendor_%(Filename).obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\third_party\glfw-3.4\src\win32_init.c">
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <CompileAs>CompileAsC</CompileAs>
+      <ObjectFileName>$(IntDir)vendor_%(Filename).obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\third_party\glfw-3.4\src\win32_joystick.c">
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <CompileAs>CompileAsC</CompileAs>
+      <ObjectFileName>$(IntDir)vendor_%(Filename).obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\third_party\glfw-3.4\src\win32_monitor.c">
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <CompileAs>CompileAsC</CompileAs>
+      <ObjectFileName>$(IntDir)vendor_%(Filename).obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\third_party\glfw-3.4\src\win32_window.c">
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <CompileAs>CompileAsC</CompileAs>
+      <ObjectFileName>$(IntDir)vendor_%(Filename).obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\third_party\glfw-3.4\src\wgl_context.c">
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <CompileAs>CompileAsC</CompileAs>
+      <ObjectFileName>$(IntDir)vendor_%(Filename).obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\third_party\glew-2.1.0\src\glew.c">
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <CompileAs>CompileAsC</CompileAs>
+      <ObjectFileName>$(IntDir)vendor_%(Filename).obj</ObjectFileName>
+    </ClCompile>
+  </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <Target Name="CopyDependencyLicenses" AfterTargets="Build">
+    <MakeDir Directories="$(OutDir)licenses" />
+    <Copy SourceFiles="$(ProjectDir)..\..\third_party\glfw-3.4\LICENSE.md" DestinationFiles="$(OutDir)licenses\GLFW.txt" SkipUnchangedFiles="true" />
+    <Copy SourceFiles="$(ProjectDir)..\..\third_party\glew-2.1.0\LICENSE.txt" DestinationFiles="$(OutDir)licenses\GLEW.txt" SkipUnchangedFiles="true" />
+    <Copy SourceFiles="$(ProjectDir)..\..\third_party\README.md" DestinationFiles="$(OutDir)licenses\README.md" SkipUnchangedFiles="true" />
+  </Target>
   <Target Name="CopyTutorialAssets" AfterTargets="Build">
     <Copy SourceFiles="@(TutorialAsset)" DestinationFiles="@(TutorialAsset->'$(OutDir)Assets\%(RecursiveDir)%(Filename)%(Extension)')" SkipUnchangedFiles="true" />
   </Target>
