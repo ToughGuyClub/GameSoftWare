@@ -25,6 +25,7 @@ add_executable(SimpleGame
     "${GAME_DIR}/GameActors.cpp"
     "${GAME_DIR}/CharacterAwareness.cpp"
     "${GAME_DIR}/TutorialContacts.cpp"
+    "${GAME_DIR}/TutorialExpedition.cpp"
     "${GAME_DIR}/NpcBehavior.cpp"
     "${GAME_DIR}/VillageInteraction.cpp"
     "${GAME_DIR}/VillageActors.cpp"

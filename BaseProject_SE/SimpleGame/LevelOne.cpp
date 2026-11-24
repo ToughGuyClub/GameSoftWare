@@ -306,6 +306,23 @@ void TutorialLevel::KeyDown(unsigned char key)
         SelectInteraction();
         Interact();
     }
+    if (k == 'q')
+    {
+        if (health >= growth.MaxHealth())
+        {
+            notice = "체력이 이미 가득 찼습니다.";
+        }
+        else if (expedition.UseMedicine())
+        {
+            health = (std::min)(growth.MaxHealth(), health + 35.f);
+            notice = "회복약 사용 · 체력 최대 35 회복";
+        }
+        else
+        {
+            notice = "회복약이 없습니다. 보급품을 찾거나 의무병에게 구입하세요.";
+        }
+        noticeTime = 3;
+    }
 }
 
 void TutorialLevel::KeyUp(unsigned char key)
@@ -365,6 +382,7 @@ void TutorialLevel::Update(float dt)
     UpdateContacts(dt);
     UpdateNpcs(dt);
     UpdateCombat(dt);
+    UpdateExploration();
     scene.Update(dt);
     // 씬의 부모 삭제로 함께 제거되는 자식도 비소유 목록에서 먼저 정리한다.
     auto removeDestroyed = [](auto& actors)
@@ -443,18 +461,24 @@ void TutorialLevel::Interact()
         }
         return;
     }
+    if (!expedition.Collect(o.kind == Kind::Medicine))
+    {
+        notice = "가방이 가득 찼습니다. 회복약을 사용하거나 의뢰에 부품을 전달하세요.";
+        noticeTime = 3;
+        return;
+    }
     o.Destroy();
     objects.erase(objects.begin() + selected);
     ++pickups;
     if (o.kind == Kind::Medicine)
     {
-        health = (std::min)(growth.MaxHealth(), health + 35.f);
-        notice = "회복 보급품 획득 · 체력 최대 35 회복";
+        notice = "회복약 획득 · Q 사용 · 보유 " + std::to_string(expedition.Medicine());
         noticeTime = 3;
     }
     else
     {
         AddExperience(10);
+        notice = "부품 획득 · 보유 " + std::to_string(expedition.Scrap()) + " · 관리자 의뢰에 사용";
     }
     selected = -1;
     CheckTraining();
@@ -600,6 +624,7 @@ void TutorialLevel::DamageZombie(Zombie& z, float damage, ActorId attacker)
         if (attacker == playerActor->Id() || worldTime - z.lastPlayerHit <= 8)
         {
             ++kills;
+            expedition.RecordKill(z.Position());
             AddExperience(20);
             bool medicine = kills % 3 == 0;
             if (objects.size() < static_cast<size_t>(WorldLayout::Count + 512))

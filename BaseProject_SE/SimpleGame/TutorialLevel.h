@@ -1,6 +1,7 @@
 #pragma once
 #include "Renderer.h"
 #include "PlayerProgress.h"
+#include "ExpeditionProgress.h"
 #include "WorldLayout.h"
 #include "GameActors.h"
 #include "SceneGraph.h"
@@ -58,6 +59,7 @@ private:
     std::array<ActorId, VillageLayout::Count> villageAdministrators{};
     WorldLayout layout;
     PlayerProgress growth;
+    ExpeditionProgress expedition;
     ContactSystem contacts;
     std::uint64_t monitorWorldRevision = 0;
     std::vector<Object*> objects;
@@ -102,6 +104,9 @@ private:
     Vec2 Navigate(Vec2 from, Vec2 destination, CharacterNavigation& navigation, float speed, float dt,
                   bool avoidRefuges = false) const;
     void TalkToNpc(NpcActor& npc);
+    void UpdateExploration();
+    void TalkContracts(NpcActor& npc);
+    std::string ContractObjective(int village) const;
     void ReportDefeat(const ContactBody& victim);
     void DamageZombie(Zombie& zombie, float damage, ActorId attacker);
     void SelectInteraction();

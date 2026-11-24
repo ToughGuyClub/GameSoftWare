@@ -414,6 +414,7 @@ void TutorialLevel::TalkToNpc(NpcActor& npc)
         dialogue.push_back(
             "감염자를 처치해 경험치를 모으세요. 레벨업마다 포인트 3개를 얻고, C에서 공격력·체력·이동 속도에 직접 배분할 수 있어요.");
     }
+    TalkContracts(npc);
     dialogueLine = 0;
     ClearInput();
 }

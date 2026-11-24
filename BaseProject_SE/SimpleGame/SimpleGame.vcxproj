@@ -187,6 +187,7 @@
     <ClInclude Include="RendererShaders.h" />
     <ClInclude Include="TutorialLevel.h" />
     <ClInclude Include="PlayerProgress.h" />
+    <ClInclude Include="ExpeditionProgress.h" />
     <ClInclude Include="WorldLayout.h" />
     <ClInclude Include="RuntimeCache.h" />
     <ClInclude Include="stdafx.h" />
@@ -202,6 +203,7 @@
     <ClCompile Include="GameActors.cpp" />
     <ClCompile Include="CharacterAwareness.cpp" />
     <ClCompile Include="TutorialContacts.cpp" />
+    <ClCompile Include="TutorialExpedition.cpp" />
     <ClCompile Include="NpcBehavior.cpp" />
     <ClCompile Include="VillageInteraction.cpp" />
     <ClCompile Include="VillageActors.cpp" />

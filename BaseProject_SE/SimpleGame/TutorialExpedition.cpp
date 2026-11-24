@@ -1,0 +1,76 @@
+#include "stdafx.h"
+#include "TutorialLevel.h"
+
+void TutorialLevel::UpdateExploration()
+{
+    int village = VillageLayout::VillageAt(PlayerPosition());
+    if (expedition.Discover(village))
+    {
+        AddExperience(25);
+        notice = std::string(VillageLayout::Villages()[village].name) + " 발견 · 경험치 +25 · 관리자에게 의뢰 받기";
+        noticeTime = 5;
+    }
+}
+
+std::string TutorialLevel::ContractObjective(int village) const
+{
+    const auto& quest = expedition.Quest(village);
+    switch (quest.stage)
+    {
+    case ExpeditionProgress::Stage::Available:
+        return "관리자에게 E 대화로 의뢰 수락";
+    case ExpeditionProgress::Stage::Hunt:
+        return "마을 반경 32칸 감염자 " + std::to_string(quest.kills) + "/5 처치 후 관리자에게 보고";
+    case ExpeditionProgress::Stage::Supplies:
+        return "부품 " + std::to_string(expedition.Scrap()) + "/3개를 모아 관리자에게 전달";
+    case ExpeditionProgress::Stage::Delivery:
+        return std::string(VillageLayout::Villages()[expedition.DeliveryTarget(village)].name) + " 관리자에게 서신 전달";
+    case ExpeditionProgress::Stage::Complete:
+        return "지역 의뢰 완료 · 다른 마을 탐험";
+    }
+    return {};
+}
+
+void TutorialLevel::TalkContracts(NpcActor& npc)
+{
+    if (npc.behavior.Role() != NpcRole::Administrator)
+    {
+        return;
+    }
+    const int village = npc.behavior.Village();
+    for (int origin = 0; origin < VillageLayout::Count; ++origin)
+    {
+        int reward = expedition.Deliver(origin, village);
+        if (reward > 0)
+        {
+            AddExperience(reward);
+            dialogue.push_back(std::string(VillageLayout::Villages()[origin].name) +
+                               "의 서신을 직접 받았습니다. 연락로 확보에 감사드립니다. 경험치 +100, 크레딧 +40.");
+            npc.lastExchange = std::string("플레이어가 전달한 ") + VillageLayout::Villages()[origin].name + "의 서신";
+        }
+    }
+    // 관리자와 만난 경우에만 본 마을의 의뢰를 수락하거나 한 단계를 보고한다.
+    if (expedition.Accept(village))
+    {
+        dialogue.push_back("첫 의뢰를 맡아 주세요. 이 마을 중심에서 32칸 이내 감염자 5마리를 처치한 뒤 돌아오세요. 경험치 60, 크레딧 20을 지급합니다.");
+    }
+    else
+    {
+        int reward = expedition.Report(village);
+        if (reward > 0)
+        {
+            AddExperience(reward);
+            if (expedition.Quest(village).stage == ExpeditionProgress::Stage::Supplies)
+            {
+                dialogue.push_back("토벌 보고를 확인했습니다. 경험치 +60, 크레딧 +20. 다음으로 감염자가 떨어뜨린 부품 3개를 가져오세요.");
+            }
+            else
+            {
+                dialogue.push_back("부품 3개를 받았습니다. 경험치 +60, 크레딧 +25. 이제 이 서신을 다음 마을 관리자에게 직접 전해 주세요.");
+            }
+        }
+    }
+    dialogue.push_back("현재 의뢰 · " + ContractObjective(village));
+    dialogue.push_back("이 마을 평판 " + std::to_string(expedition.Reputation(village)) +
+                       " · 보유 크레딧 " + std::to_string(expedition.Credits()));
+}
