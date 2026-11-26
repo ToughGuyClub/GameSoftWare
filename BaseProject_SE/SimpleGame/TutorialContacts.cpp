@@ -346,8 +346,12 @@ void TutorialLevel::TalkToNpc(NpcActor& npc)
         break;
     case NpcRole::Medic:
         dialogue.push_back("의무실과 광장을 오갑니다. 다친 상태로 가까이 오면 직접 확인하고 치료하겠습니다.");
+        dialogue.push_back("대화를 마친 뒤 가까이서 F를 누르면 회복약을 구매합니다. 가격 " +
+                           std::to_string(expedition.MedicinePrice(npc.behavior.Village())) +
+                           " 크레딧. 마을 평판 30 이상이면 할인해 드립니다.");
         break;
     case NpcRole::Engineer:
+        dialogue.push_back("대화를 마친 뒤 가까이서 F를 누르면 부품 3개로 회복약 하나를 제작합니다.");
         dialogue.push_back(
             "작업 중 보급 부품을 정비하고 광장에서 관리자에게 넘깁니다. 그 부품으로 경비의 탄약을 보충하거나 다른 마을과 교역합니다.");
         break;

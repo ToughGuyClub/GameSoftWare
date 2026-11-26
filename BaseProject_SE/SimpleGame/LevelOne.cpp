@@ -6,7 +6,6 @@
 
 namespace
 {
-    const Vec2 Camp(0, 0);
     uint32_t Variation(uint32_t seed, uint32_t index)
     {
         uint32_t value = seed ^ (index * 374761393u);
@@ -234,8 +233,9 @@ void TutorialLevel::KeyDown(unsigned char key)
         if (k == 'r')
         {
             health = growth.MaxHealth();
-            playerActor->SetPosition(Camp);
-            camera = Camp;
+            Vec2 home = VillageLayout::Villages()[expedition.Home()].center;
+            playerActor->SetPosition(home);
+            camera = home;
             for (Bolt* b : bolts)
             {
                 b->Destroy();
@@ -322,6 +322,14 @@ void TutorialLevel::KeyDown(unsigned char key)
             notice = "회복약이 없습니다. 보급품을 찾거나 의무병에게 구입하세요.";
         }
         noticeTime = 3;
+    }
+    if (k == 'f')
+    {
+        UseVillageService();
+    }
+    if (k == 'r')
+    {
+        RestAtVillage();
     }
 }
 

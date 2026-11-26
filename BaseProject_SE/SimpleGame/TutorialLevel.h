@@ -106,6 +106,8 @@ private:
     void TalkToNpc(NpcActor& npc);
     void UpdateExploration();
     void TalkContracts(NpcActor& npc);
+    void UseVillageService();
+    void RestAtVillage();
     std::string ContractObjective(int village) const;
     void ReportDefeat(const ContactBody& victim);
     void DamageZombie(Zombie& zombie, float damage, ActorId attacker);

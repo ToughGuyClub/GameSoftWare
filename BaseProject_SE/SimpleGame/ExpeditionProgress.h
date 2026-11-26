@@ -94,13 +94,17 @@ public:
         --medicine;
         return true;
     }
-    bool BuyMedicine()
+    int MedicinePrice(int village) const
     {
-        if (credits < 8 || medicine + scrap >= Capacity)
+        return Reputation(village) >= 30 ? 6 : 8;
+    }
+    bool BuyMedicine(int village = 0)
+    {
+        if (!ValidVillage(village) || credits < MedicinePrice(village) || medicine + scrap >= Capacity)
         {
             return false;
         }
-        credits -= 8;
+        credits -= MedicinePrice(village);
         ++medicine;
         return true;
     }

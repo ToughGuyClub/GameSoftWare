@@ -1,6 +1,15 @@
 #include "stdafx.h"
 #include "VillageInteraction.h"
 
+void VillageInteraction::ReceivePlayerSupplies()
+{
+    if (role == NpcRole::Administrator)
+    {
+        stock = (std::min)(120, stock + 3);
+        receivedSupplies += 3;
+    }
+}
+
 bool VillageHelpRequest::Valid(float now) const
 {
     return village >= 0 && village < VillageLayout::Count && issuer != 0 && issuedAt <= now && now < expiresAt &&

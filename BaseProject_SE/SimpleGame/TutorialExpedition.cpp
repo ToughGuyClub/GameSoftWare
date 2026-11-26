@@ -66,6 +66,7 @@ void TutorialLevel::TalkContracts(NpcActor& npc)
             }
             else
             {
+                npc.interaction.ReceivePlayerSupplies();
                 dialogue.push_back("부품 3개를 받았습니다. 경험치 +60, 크레딧 +25. 이제 이 서신을 다음 마을 관리자에게 직접 전해 주세요.");
             }
         }
@@ -73,4 +74,58 @@ void TutorialLevel::TalkContracts(NpcActor& npc)
     dialogue.push_back("현재 의뢰 · " + ContractObjective(village));
     dialogue.push_back("이 마을 평판 " + std::to_string(expedition.Reputation(village)) +
                        " · 보유 크레딧 " + std::to_string(expedition.Credits()));
+}
+
+void TutorialLevel::UseVillageService()
+{
+    SelectInteraction();
+    NpcActor* npc = selected >= 0 ? dynamic_cast<NpcActor*>(objects[selected]) : nullptr;
+    noticeTime = 3;
+    if (!npc || !npc->ActiveInHierarchy() || npc->hp <= 0)
+    {
+        notice = "가까운 의무병에게 F 구매 · 정비공에게 F 제작";
+        return;
+    }
+    if (npc->behavior.Role() == NpcRole::Medic)
+    {
+        int village = npc->behavior.Village();
+        int price = expedition.MedicinePrice(village);
+        notice = expedition.BuyMedicine(village)
+                     ? "회복약 구매 · 크레딧 -" + std::to_string(price) + " · Q 사용"
+                     : "구매 실패 · 가방 여유와 크레딧 " + std::to_string(price) + "개가 필요합니다.";
+    }
+    else if (npc->behavior.Role() == NpcRole::Engineer)
+    {
+        notice = expedition.CraftMedicine() ? "회복약 제작 · 부품 3개 사용 · Q 사용"
+                                           : "제작에 부품 3개가 필요합니다. 감염자 전리품을 회수하세요.";
+    }
+    else
+    {
+        notice = "E로 소식과 의뢰 확인 · 의무병에게 회복약 구매 · 정비공에게 제작";
+    }
+}
+
+void TutorialLevel::RestAtVillage()
+{
+    int village = VillageLayout::VillageAt(PlayerPosition());
+    noticeTime = 4;
+    if (village < 0 || Length(PlayerPosition() - VillageLayout::Villages()[village].center) > 3.5f)
+    {
+        notice = "마을 중앙 광장 3.5칸 이내에서 R로 휴식하고 부활 거점을 지정하세요.";
+        return;
+    }
+    for (const auto& memory : playerActor->awareness.Memories())
+    {
+        if (memory.kind == CharacterKind::Zombie && memory.alive && memory.visible &&
+            worldTime - memory.observedAt < 1 && Length(memory.position - PlayerPosition()) < 8)
+        {
+            notice = "가까운 감염자가 보입니다. 위협이 사라진 뒤 휴식하세요.";
+            return;
+        }
+    }
+    expedition.Discover(village);
+    expedition.SetHome(village);
+    health = growth.MaxHealth();
+    ClearInput();
+    notice = std::string(VillageLayout::Villages()[village].name) + " 휴식 완료 · 체력 회복 · 부활 거점 지정";
 }

@@ -37,6 +37,10 @@ int main()
     Require(progress.Deliver(0, 2) == 0, "Wrong recipient rejected");
     Require(progress.Deliver(0, 1) == 100 && progress.Deliver(0, 1) == 0, "Delivery rewarded once");
     Require(progress.CompletedCount() == 1 && progress.Reputation(0) == 30, "Reputation follows completed work");
+    int beforePurchase = progress.Credits();
+    Require(progress.MedicinePrice(0) == 6 && progress.MedicinePrice(2) == 8, "Reputation discount is local");
+    Require(progress.BuyMedicine(0) && progress.Credits() == beforePurchase - 6, "Discounted purchase charged once");
+    Require(!progress.BuyMedicine(-1), "Invalid shop rejected");
     progress.SetHome(4);
     Require(progress.Home() == 0, "Undiscovered home rejected");
     progress.Discover(4);

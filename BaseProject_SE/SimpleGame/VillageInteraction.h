@@ -24,6 +24,7 @@ public:
     // 호출자는 실제 근접 대화가 성립한 NPC 쌍만 전달해야 한다.
     bool Meet(VillageInteraction& other);
     bool ConsumeRound();
+    void ReceivePlayerSupplies();
     const Requests& KnownRequests() const;
     int Ammo() const;
     int Stock() const;
