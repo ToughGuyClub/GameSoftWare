@@ -15,6 +15,9 @@ void TutorialLevel::Reset(bool freshMap)
     villageAdministrators.fill(0);
     growth = PlayerProgress();
     expedition = ExpeditionProgress();
+    collectedSupplies.clear();
+    autosaveTime = 0;
+    lastSaveSucceeded = true;
     camera = {};
     facing = {0, 1};
     mouse = {640, 300};
@@ -33,8 +36,16 @@ void TutorialLevel::Reset(bool freshMap)
     layout.Initialize(freshMap);
     BuildScene();
     BuildWorld();
-    UpdateExploration();
     notice = "마을 테스트 · 다섯 마을에 관리자 포함 20명씩 생활합니다. E 대화 · M 지도 · H 안내";
+    if (!freshMap && LoadProgress())
+    {
+        notice = "탐험 기록 불러옴 · J 일지 · Q 회복약 · F 구매/제작 · R 광장 휴식";
+    }
+    UpdateExploration();
+    if (freshMap)
+    {
+        SaveProgress();
+    }
     noticeTime = 8;
 }
 

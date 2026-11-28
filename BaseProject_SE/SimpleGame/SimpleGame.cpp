@@ -316,6 +316,7 @@ int main()
         }
         nextFrame = now + .016;
     }
+    level.SaveProgress();
     monitor.Stop();
     // GPU resources must be released before destroying the current GL context.
     renderer.Shutdown();

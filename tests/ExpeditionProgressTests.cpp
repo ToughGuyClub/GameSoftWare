@@ -1,4 +1,5 @@
 #include "ExpeditionProgress.h"
+#include "ExpeditionSave.h"
 #include <iostream>
 #include <stdexcept>
 
@@ -57,5 +58,36 @@ int main()
     {
     }
     Require(!progress.UseMedicine(), "Medicine never becomes negative");
+    ExpeditionSave save;
+    save.seed = 42;
+    save.expedition = progress;
+    save.growth.AddExperience(180);
+    save.growth.Allocate(PlayerProgress::Stat::Vitality);
+    save.position = {12, -3};
+    save.health = 118;
+    save.collected = {18, 30};
+    ExpeditionSave loaded;
+    const auto bytes = save.Encode();
+    Require(loaded.Decode(bytes, 42), "Valid save round trip");
+    Require(loaded.growth.TotalExperience() == 180 && loaded.growth.AvailablePoints() == 5 &&
+            loaded.growth.MaxHealth() == 120, "XP and manual allocation restored");
+    Require(loaded.expedition.CompletedCount() == 1 && loaded.expedition.Home() == 4 &&
+            loaded.collected == save.collected, "Quest rewards, home and consumed supplies persist");
+    Require(!loaded.Decode(bytes, 43), "Save is bound to its map seed");
+    for (size_t length = 0; length < bytes.size(); ++length)
+    {
+        std::vector<unsigned char> truncated(bytes.begin(), bytes.begin() + length);
+        Require(!loaded.Decode(truncated, 42), "Truncated save rejected");
+    }
+    Require(loaded.growth.TotalExperience() == 180, "Failed load preserves previous state");
+    auto trailing = bytes;
+    trailing.push_back(0);
+    Require(!loaded.Decode(trailing, 42), "Unexpected trailing data rejected");
+    PlayerProgress growth;
+    Require(!growth.Restore(0, 1, 0, 0), "Save cannot grant unearned points");
+    Require(!growth.Restore(-1, 0, 0, 0), "Negative saved XP rejected");
+    Require(growth.Restore(107000, 57, 0, 0) && growth.AtLevelCap() && growth.TotalExperience() == 107000,
+            "Large cap-reaching reward round trips");
     std::cout << "PASS: discovery, local contracts, single rewards, inventory, services, respawn home\n";
+    std::cout << "PASS: save round trip, truncation, wrong seed, invalid points, level cap\n";
 }

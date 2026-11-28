@@ -188,6 +188,7 @@
     <ClInclude Include="TutorialLevel.h" />
     <ClInclude Include="PlayerProgress.h" />
     <ClInclude Include="ExpeditionProgress.h" />
+    <ClInclude Include="ExpeditionSave.h" />
     <ClInclude Include="WorldLayout.h" />
     <ClInclude Include="RuntimeCache.h" />
     <ClInclude Include="stdafx.h" />

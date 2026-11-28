@@ -207,6 +207,10 @@ void TutorialLevel::KeyDown(unsigned char key)
         else
         {
             paused = !paused;
+            if (paused)
+            {
+                SaveProgress();
+            }
         }
         confirmNewMap = false;
         ClearInput();
@@ -410,6 +414,11 @@ void TutorialLevel::Update(float dt)
     SelectInteraction();
     CheckTraining();
     scene.FlushDestroyed();
+    autosaveTime += dt;
+    if (autosaveTime >= 30)
+    {
+        SaveProgress();
+    }
 }
 
 void TutorialLevel::SelectInteraction()
@@ -474,6 +483,10 @@ void TutorialLevel::Interact()
         notice = "가방이 가득 찼습니다. 회복약을 사용하거나 의뢰에 부품을 전달하세요.";
         noticeTime = 3;
         return;
+    }
+    if (o.Parent() != dynamicRoot)
+    {
+        collectedSupplies.insert(SupplyKey(o));
     }
     o.Destroy();
     objects.erase(objects.begin() + selected);

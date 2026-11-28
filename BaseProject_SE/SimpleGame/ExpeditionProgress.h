@@ -1,5 +1,6 @@
 #pragma once
 #include "VillageLayout.h"
+#include "RuntimeCache.h"
 #include <algorithm>
 #include <array>
 
@@ -180,6 +181,53 @@ public:
         {
             return quest.stage == Stage::Complete;
         }));
+    }
+
+    void Write(RuntimeCache::Writer& writer) const
+    {
+        writer.Put(medicine);
+        writer.Put(scrap);
+        writer.Put(credits);
+        writer.Put(home);
+        for (int i = 0; i < VillageLayout::Count; ++i)
+        {
+            writer.Put(static_cast<int>(discovered[i]));
+            writer.Put(reputation[i]);
+            writer.Put(static_cast<int>(contracts[i].stage));
+            writer.Put(contracts[i].kills);
+        }
+    }
+    bool Read(RuntimeCache::Reader& reader)
+    {
+        ExpeditionProgress restored;
+        if (!reader.Get(restored.medicine) || !reader.Get(restored.scrap) || !reader.Get(restored.credits) ||
+            !reader.Get(restored.home) || restored.medicine < 0 || restored.medicine > Capacity ||
+            restored.scrap < 0 || restored.scrap > Capacity || restored.medicine + restored.scrap > Capacity ||
+            restored.credits < 0 || restored.credits > 1000000 || !ValidVillage(restored.home))
+        {
+            return false;
+        }
+        for (int i = 0; i < VillageLayout::Count; ++i)
+        {
+            int visited = 0, stage = 0;
+            Contract& quest = restored.contracts[i];
+            if (!reader.Get(visited) || !reader.Get(restored.reputation[i]) || !reader.Get(stage) ||
+                !reader.Get(quest.kills) || visited < 0 || visited > 1 || stage < 0 || stage > 4 ||
+                restored.reputation[i] < 0 || restored.reputation[i] > 100 || quest.kills < 0 ||
+                quest.kills > HuntGoal || (stage > 0 && !visited) || (stage == 0 && quest.kills != 0) ||
+                (stage >= 2 && quest.kills != HuntGoal))
+            {
+                return false;
+            }
+            restored.discovered[i] = visited != 0;
+            quest.stage = static_cast<Stage>(stage);
+        }
+        if (!restored.Discovered(restored.home))
+        {
+            return false;
+        }
+        *this = restored;
+        return true;
     }
 
 private:

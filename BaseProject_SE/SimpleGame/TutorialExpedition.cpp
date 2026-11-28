@@ -1,5 +1,7 @@
 #include "stdafx.h"
 #include "TutorialLevel.h"
+#include "ExpeditionSave.h"
+#include <iostream>
 
 void TutorialLevel::UpdateExploration()
 {
@@ -128,4 +130,74 @@ void TutorialLevel::RestAtVillage()
     health = growth.MaxHealth();
     ClearInput();
     notice = std::string(VillageLayout::Villages()[village].name) + " 휴식 완료 · 체력 회복 · 부활 거점 지정";
+    SaveProgress();
+}
+
+int TutorialLevel::SupplyKey(const Object& object) const
+{
+    Vec2 p = object.Position();
+    return WorldLayout::Index(static_cast<int>(std::round(p.x)), static_cast<int>(std::round(p.y))) * 2 +
+           (object.kind == Kind::Medicine ? 0 : 1);
+}
+
+bool TutorialLevel::SaveProgress()
+{
+    ExpeditionSave save;
+    save.seed = layout.Seed();
+    save.growth = growth;
+    save.expedition = expedition;
+    save.position = PlayerPosition();
+    save.health = health;
+    save.worldTime = worldTime;
+    save.travelled = travelled;
+    save.kills = kills;
+    save.pickups = pickups;
+    save.collected = collectedSupplies;
+    lastSaveSucceeded = RuntimeCache::Save(L"expedition.save", 1, save.Encode());
+    autosaveTime = 0;
+    if (!lastSaveSucceeded)
+    {
+        notice = "탐험 기록 저장 실패 · 실행 파일 옆 Cache 폴더 쓰기 권한을 확인하세요.";
+        noticeTime = 8;
+        std::cerr << notice << std::endl;
+    }
+    return lastSaveSucceeded;
+}
+
+bool TutorialLevel::LoadProgress()
+{
+    std::vector<unsigned char> bytes;
+    ExpeditionSave save;
+    if (!RuntimeCache::Load(L"expedition.save", 1, bytes) || !save.Decode(bytes, layout.Seed()))
+    {
+        return false;
+    }
+    growth = save.growth;
+    expedition = save.expedition;
+    health = save.health;
+    worldTime = elapsed = save.worldTime;
+    travelled = save.travelled;
+    kills = save.kills;
+    pickups = save.pickups;
+    collectedSupplies = std::move(save.collected);
+    Vec2 position = CanStand(save.position) ? save.position : VillageLayout::Villages()[expedition.Home()].center;
+    playerActor->SetPosition(position);
+    camera = position;
+    // 고정 보급품만 재생성을 막는다. 사냥 전리품은 적과 함께 새 시뮬레이션에서 생성된다.
+    for (Object* object : objects)
+    {
+        if ((object->kind == Kind::Medicine || object->kind == Kind::Cell) &&
+            collectedSupplies.count(SupplyKey(*object)) != 0)
+        {
+            object->Destroy();
+        }
+    }
+    objects.erase(std::remove_if(objects.begin(), objects.end(), [](const Object* object)
+    {
+        return object->PendingDestroy();
+    }), objects.end());
+    scene.FlushDestroyed();
+    SelectInteraction();
+    CheckTraining();
+    return true;
 }

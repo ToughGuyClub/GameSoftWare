@@ -8,6 +8,7 @@
 #include "MonitorSnapshot.h"
 #include <array>
 #include <map>
+#include <set>
 
 class TutorialLevel
 {
@@ -39,6 +40,7 @@ public:
     void MouseMove(Vec2 point);
     void MouseButton(bool down);
     void ClearInput();
+    bool SaveProgress();
     Monitoring::Snapshot CaptureMonitorSnapshot() const;
 
 private:
@@ -60,6 +62,9 @@ private:
     WorldLayout layout;
     PlayerProgress growth;
     ExpeditionProgress expedition;
+    std::set<int> collectedSupplies;
+    float autosaveTime = 0;
+    bool lastSaveSucceeded = true;
     ContactSystem contacts;
     std::uint64_t monitorWorldRevision = 0;
     std::vector<Object*> objects;
@@ -108,6 +113,8 @@ private:
     void TalkContracts(NpcActor& npc);
     void UseVillageService();
     void RestAtVillage();
+    bool LoadProgress();
+    int SupplyKey(const Object& object) const;
     std::string ContractObjective(int village) const;
     void ReportDefeat(const ContactBody& victim);
     void DamageZombie(Zombie& zombie, float damage, ActorId attacker);

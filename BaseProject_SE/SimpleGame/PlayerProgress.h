@@ -103,6 +103,29 @@ public:
         return true;
     }
 
+    bool Restore(int total, int attackRank, int vitalityRank, int mobilityRank)
+    {
+        if (total < 0 || total > 120000 || attackRank < 0 || vitalityRank < 0 || mobilityRank < 0 ||
+            attackRank > 57 || vitalityRank > 57 || mobilityRank > 57)
+        {
+            return false;
+        }
+        PlayerProgress restored;
+        restored.AddExperience(total);
+        int spent = attackRank + vitalityRank + mobilityRank;
+        if (spent > restored.points)
+        {
+            return false;
+        }
+        restored.totalExperience = total;
+        restored.attack = attackRank;
+        restored.vitality = vitalityRank;
+        restored.mobility = mobilityRank;
+        restored.points -= spent;
+        *this = restored;
+        return true;
+    }
+
 private:
     int level = 1, experience = 0, totalExperience = 0, points = 0;
     int attack = 0, vitality = 0, mobility = 0;
