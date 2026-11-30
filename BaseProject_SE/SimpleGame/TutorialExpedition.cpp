@@ -26,7 +26,8 @@ std::string TutorialLevel::ContractObjective(int village) const
     case ExpeditionProgress::Stage::Supplies:
         return "부품 " + std::to_string(expedition.Scrap()) + "/3개를 모아 관리자에게 전달";
     case ExpeditionProgress::Stage::Delivery:
-        return std::string(VillageLayout::Villages()[expedition.DeliveryTarget(village)].name) + " 관리자에게 서신 전달";
+        return std::string(VillageLayout::Villages()[expedition.DeliveryTarget(village)].name) +
+               " 관리자에게 서신 전달";
     case ExpeditionProgress::Stage::Complete:
         return "지역 의뢰 완료 · 다른 마을 탐험";
     }
@@ -54,7 +55,8 @@ void TutorialLevel::TalkContracts(NpcActor& npc)
     // 관리자와 만난 경우에만 본 마을의 의뢰를 수락하거나 한 단계를 보고한다.
     if (expedition.Accept(village))
     {
-        dialogue.push_back("첫 의뢰를 맡아 주세요. 이 마을 중심에서 32칸 이내 감염자 5마리를 처치한 뒤 돌아오세요. 경험치 60, 크레딧 20을 지급합니다.");
+        dialogue.push_back(
+            "첫 의뢰를 맡아 주세요. 이 마을 중심에서 32칸 이내 감염자 5마리를 처치한 뒤 돌아오세요. 경험치 60, 크레딧 20을 지급합니다.");
     }
     else
     {
@@ -64,18 +66,20 @@ void TutorialLevel::TalkContracts(NpcActor& npc)
             AddExperience(reward);
             if (expedition.Quest(village).stage == ExpeditionProgress::Stage::Supplies)
             {
-                dialogue.push_back("토벌 보고를 확인했습니다. 경험치 +60, 크레딧 +20. 다음으로 감염자가 떨어뜨린 부품 3개를 가져오세요.");
+                dialogue.push_back(
+                    "토벌 보고를 확인했습니다. 경험치 +60, 크레딧 +20. 다음으로 감염자가 떨어뜨린 부품 3개를 가져오세요.");
             }
             else
             {
                 npc.interaction.ReceivePlayerSupplies();
-                dialogue.push_back("부품 3개를 받았습니다. 경험치 +60, 크레딧 +25. 이제 이 서신을 다음 마을 관리자에게 직접 전해 주세요.");
+                dialogue.push_back(
+                    "부품 3개를 받았습니다. 경험치 +60, 크레딧 +25. 이제 이 서신을 다음 마을 관리자에게 직접 전해 주세요.");
             }
         }
     }
     dialogue.push_back("현재 의뢰 · " + ContractObjective(village));
-    dialogue.push_back("이 마을 평판 " + std::to_string(expedition.Reputation(village)) +
-                       " · 보유 크레딧 " + std::to_string(expedition.Credits()));
+    dialogue.push_back("이 마을 평판 " + std::to_string(expedition.Reputation(village)) + " · 보유 크레딧 " +
+                       std::to_string(expedition.Credits()));
 }
 
 void TutorialLevel::UseVillageService()
@@ -99,7 +103,7 @@ void TutorialLevel::UseVillageService()
     else if (npc->behavior.Role() == NpcRole::Engineer)
     {
         notice = expedition.CraftMedicine() ? "회복약 제작 · 부품 3개 사용 · Q 사용"
-                                           : "제작에 부품 3개가 필요합니다. 감염자 전리품을 회수하세요.";
+                                            : "제작에 부품 3개가 필요합니다. 감염자 전리품을 회수하세요.";
     }
     else
     {
@@ -192,10 +196,12 @@ bool TutorialLevel::LoadProgress()
             object->Destroy();
         }
     }
-    objects.erase(std::remove_if(objects.begin(), objects.end(), [](const Object* object)
-    {
-        return object->PendingDestroy();
-    }), objects.end());
+    objects.erase(std::remove_if(objects.begin(), objects.end(),
+                                 [](const Object* object)
+                                 {
+                                     return object->PendingDestroy();
+                                 }),
+                  objects.end());
     scene.FlushDestroyed();
     SelectInteraction();
     CheckTraining();

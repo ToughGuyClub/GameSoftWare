@@ -44,17 +44,17 @@ void TutorialLevel::DrawHud(Renderer& r)
            growth.AvailablePoints() > 0 ? Amber : Muted);
 
     r.Rect(826, 20, 428, 164, Panel);
-    r.Text(846, 50, trainingComplete ? "훈련 완료 · 자유 사냥" : "성장의 첫걸음", trainingComplete ? Cyan : Amber,
-           true);
-    r.Text(846, 80, Objective(), Pale);
+    r.Text(846, 50, trainingComplete ? VillageLayout::Villages()[trackedVillage].name : "성장의 첫걸음",
+           trainingComplete ? Cyan : Amber, true);
+    r.WrappedText(846, 78, 382, Objective(), Pale);
     bool done[] = {travelled >= 120, pickups > 0, kills > 0, growth.Level() >= 3, growth.SpentPoints() >= 6};
     for (int i = 0; i < 5; ++i)
     {
-        r.Rect(846 + i * 77.f, 96, 67, 5, done[i] ? Cyan : Color(.22f, .27f, .28f));
+        r.Rect(846 + i * 77.f, 110, 67, 5, done[i] ? Cyan : Color(.22f, .27f, .28f));
     }
-    r.Text(846, 124, "이동 · 획득 · 전투 · 레벨 3 · 배분 6점", Muted);
+    r.Text(846, 139, "J 탐험 일지 · 1~5 마을 추적", Muted);
     int seconds = static_cast<int>(elapsed);
-    r.Text(846, 151,
+    r.Text(846, 169,
            "경과 " + std::to_string(seconds / 60) + "분 " + std::to_string(seconds % 60) + "초   공세 " +
                std::to_string(wave),
            Muted);
@@ -66,11 +66,15 @@ void TutorialLevel::DrawHud(Renderer& r)
         r.Rect(310, 241, 660, 65, Panel);
         r.WrappedText(330, 268, 620, notice, Amber);
     }
-    bool freeInput = !paused && !help && !statsOpen && dialogue.empty() && health > 0;
+    r.Text(24, 240,
+           "회복약 " + std::to_string(expedition.Medicine()) + " · 부품 " + std::to_string(expedition.Scrap()) +
+               " · 크레딧 " + std::to_string(expedition.Credits()),
+           Pale);
+    bool freeInput = !paused && !help && !statsOpen && !journalOpen && dialogue.empty() && health > 0;
     if (freeInput)
     {
         Vec2 targetWorld;
-        if (!trainingComplete && growth.AvailablePoints() == 0 && Target(targetWorld))
+        if (Target(targetWorld))
         {
             Vec2 target = Screen(targetWorld);
             Vec2 marker((std::max)(45.f, (std::min)(1235.f, target.x)),
@@ -95,9 +99,10 @@ void TutorialLevel::DrawHud(Renderer& r)
         }
     }
     r.Rect(24, 746, 1230, 34, Panel);
-    r.Text(40, 769,
-           "WASD 이동 · 마우스 조준 · 클릭 / Space 공격 · E 대화·획득 · C 능력치 · M 지도 · H 안내 · Esc 일시정지",
-           Pale);
+    r.Text(
+        40, 769,
+        "WASD 이동 · 클릭/Space 공격 · E 대화·획득 · Q 회복약 · F 구매·제작 · R 휴식 · J 일지 · C 능력치 · M 지도 · H 안내",
+        Pale);
 }
 
 void TutorialLevel::DrawOverlays(Renderer& r)
@@ -105,21 +110,25 @@ void TutorialLevel::DrawOverlays(Renderer& r)
     if (help)
     {
         r.Rect(280, 240, 720, 368, Panel);
-        r.Text(306, 278, "마을 생활 테스트 안내", Amber, true);
+        r.Text(306, 278, "폐허 탐험 안내", Amber, true);
         r.WrappedText(
             306, 315, 660,
-            "네 마을에는 최고관리자·경비병·의무병·정비공·연락원이 한 명씩 있습니다. 이름 아래 행동을 확인하고 E로 대화하세요. 연락원은 마을 사이를 왕복합니다.",
+            "다섯 마을에 주민이 20명씩 생활합니다. E로 관리자에게 토벌·부품 보급·서신 전달 의뢰를 받으세요. J 일지에서 1~5로 추적할 마을을 선택합니다.",
             Pale);
         r.WrappedText(
             306, 390, 660,
-            "각 마을 광장에서는 체력이 회복됩니다. 의무병은 가까이 보이는 부상자를 치료합니다. 경비병은 입구를 순찰하며, 정비공은 작업대와 장치를 점검합니다.",
+            "Q 회복약 사용. 의무병 옆 F 구매, 정비공 옆 F 제작. 부품 3개로 회복약을 만듭니다. 마을 평판 30 이상이면 회복약 가격이 할인됩니다.",
             Pale);
         r.WrappedText(
             306, 465, 660,
-            "외곽의 감염자를 처치해 경험치를 얻고 C에서 능력치를 배분하세요. 사망하면 R로 중앙 마을에서 재도전합니다. NPC와 플레이어 간 살상 전투는 다음 단계입니다.",
+            "광장 중앙에서 R로 쉬면 부활 거점이 지정됩니다. 사망 후 R로 그곳에서 재도전하세요. 경험치와 수동 배분은 보존됩니다. 소식은 가까이 만나야 전달됩니다.",
             Pale);
         r.Text(306, 570, "H / Esc 닫기 · M 전체 지도 · 새 맵: Esc → N 두 번", Muted);
         r.Text(306, 600, "F8 브라우저 모니터 · F9 백그라운드 진행 켜기/끄기", Muted);
+    }
+    if (journalOpen)
+    {
+        DrawJournal(r);
     }
     if (statsOpen)
     {
@@ -136,7 +145,7 @@ void TutorialLevel::DrawOverlays(Renderer& r)
     {
         r.Rect(0, 0, 1280, 800, Color(.12f, 0, 0, .72f));
         r.Text(505, 356, "전투 불능", Color(1, .5f, .4f), true);
-        r.Text(370, 401, "R 광장에서 재도전 · 경험치와 능력치는 유지됩니다", Pale);
+        r.Text(370, 401, "R 지정 거점에서 재도전 · 경험치와 능력치 보존", Pale);
     }
     if (paused)
     {
@@ -149,9 +158,12 @@ void TutorialLevel::DrawOverlays(Renderer& r)
                layout.CacheSaved() && modelCacheSaved ? "맵 캐시 준비 / Ashfall 모델 로드 완료"
                                                       : "맵 캐시 또는 모델 로드 실패 · 폴더 확인",
                Muted);
-        r.WrappedText(354, 478, 590,
-                      "성장치는 이번 실행 동안 유지됩니다. 앱을 다시 실행하면 같은 맵에서 새 캐릭터로 시작합니다.",
-                      Pale);
+        r.WrappedText(
+            354, 478, 590,
+            "30초마다, 휴식·일시정지·정상 종료 시 탐험 기록을 저장합니다. 성장·의뢰·가방·거점을 복원하며 NPC와 몬스터의 생활은 재실행 시 초기화됩니다.",
+            Pale);
+        r.Text(354, 622, lastSaveSucceeded ? "탐험 기록 저장 완료" : "저장 실패 · Cache 폴더 권한 확인",
+               lastSaveSucceeded ? Cyan : Amber);
         const auto metrics = scene.Stats(ScenePass::World);
         r.Text(354, 655,
                "씬 액터 " + std::to_string(scene.Size()) + " / 방문 " + std::to_string(metrics.visited) + " / 그리기 " +
@@ -190,4 +202,37 @@ void TutorialLevel::DrawStats(Renderer& r)
     }
     r.Text(306, 578, "숫자 키를 누를 때마다 1점 적용 · C / Esc 닫기", Pale);
     r.Text(306, 607, "누적 배분 " + std::to_string(growth.SpentPoints()) + "점 / 훈련 목표 6점", Cyan);
+}
+
+void TutorialLevel::DrawJournal(Renderer& r)
+{
+    r.Rect(0, 0, 1280, 800, Color(0, 0, 0, .7f));
+    r.Rect(120, 100, 1040, 610, Panel);
+    r.Rect(120, 100, 1040, 3, Cyan);
+    r.Text(150, 143, "탐험 일지 · 일시정지", Pale, true);
+    r.Text(150, 176,
+           "발견 " + std::to_string(expedition.DiscoveredCount()) + "/5 · 지역 의뢰 완료 " +
+               std::to_string(expedition.CompletedCount()) + "/5 · 부활 거점 " +
+               VillageLayout::Villages()[expedition.Home()].name,
+           Cyan);
+    r.Text(150, 209,
+           "가방 " + std::to_string(expedition.Medicine() + expedition.Scrap()) + "/30 · 회복약 " +
+               std::to_string(expedition.Medicine()) + " · 부품 " + std::to_string(expedition.Scrap()) + " · 크레딧 " +
+               std::to_string(expedition.Credits()),
+           Pale);
+    for (int i = 0; i < VillageLayout::Count; ++i)
+    {
+        float y = 230.f + i * 70;
+        r.Rect(145, y, 990, 64, i == trackedVillage ? Color(.12f, .23f, .25f) : Color(.06f, .1f, .12f));
+        std::string name = "[" + std::to_string(i + 1) + "] " + VillageLayout::Villages()[i].name;
+        r.Text(160, y + 24, name + (expedition.Discovered(i) ? " · 발견" : " · 미방문"), Pale);
+        r.Text(945, y + 24, "평판 " + std::to_string(expedition.Reputation(i)), Cyan);
+        r.Text(175, y + 51, ContractObjective(i), i == trackedVillage ? Amber : Muted);
+    }
+    r.WrappedText(
+        150, 609, 970,
+        "토벌은 수락 후 해당 마을 중심 반경 32칸의 처치만 집계합니다. 보상과 서신 전달은 관리자에게 직접 E로 보고하세요.",
+        Muted);
+    r.Text(150, 663, "의무병 F 구매 · 정비공 F 제작(부품 3) · 평판 30부터 회복약 할인", Pale);
+    r.Text(150, 694, "1~5 추적할 마을 선택 · J / Esc 닫기", Amber);
 }

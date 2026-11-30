@@ -21,7 +21,7 @@ void TutorialLevel::Draw(Renderer& r)
     Vec2 target;
     bool hasTarget = Target(target);
     targetActor->SetPosition(target);
-    targetActor->SetVisible(hasTarget && !trainingComplete && growth.AvailablePoints() == 0);
+    targetActor->SetVisible(hasTarget && !journalOpen);
     minimapActor->SetVisible(showMap);
     r.Begin(worldTime);
     const auto worldStart = std::chrono::steady_clock::now();
@@ -84,8 +84,9 @@ void TutorialLevel::DrawMinimapContents(Renderer& r)
     for (int i = 0; i < VillageLayout::Count; ++i)
     {
         Vec2 p = point(VillageLayout::Villages()[i].center);
-        r.Rect(p.x - 4, p.y - 3, 8, 6, Color(.46f, .63f, .5f));
-        r.Text(p.x + 5, p.y - 4, labels[i], Color(.72f, .77f, .61f));
+        Color color = expedition.Discovered(i) ? Color(.46f, .73f, .5f) : Color(.4f, .43f, .45f);
+        r.Rect(p.x - 4, p.y - 3, 8, 6, color);
+        r.Text(p.x + 5, p.y - 4, expedition.Discovered(i) ? labels[i] : "?", color);
     }
     for (const CharacterMemory& memory : playerActor->awareness.Memories())
     {

@@ -124,8 +124,7 @@ public:
         credits = (std::min)(1000000, credits + 2);
         for (int i = 0; i < VillageLayout::Count; ++i)
         {
-            if (Length(position - VillageLayout::Villages()[i].center) <= 32 &&
-                contracts[i].stage == Stage::Hunt)
+            if (Length(position - VillageLayout::Villages()[i].center) <= 32 && contracts[i].stage == Stage::Hunt)
             {
                 contracts[i].kills = (std::min)(HuntGoal, contracts[i].kills + 1);
             }
@@ -165,8 +164,7 @@ public:
     }
     int Deliver(int origin, int recipient)
     {
-        if (!ValidVillage(origin) || recipient != DeliveryTarget(origin) ||
-            contracts[origin].stage != Stage::Delivery)
+        if (!ValidVillage(origin) || recipient != DeliveryTarget(origin) || contracts[origin].stage != Stage::Delivery)
         {
             return 0;
         }
@@ -177,10 +175,11 @@ public:
     }
     int CompletedCount() const
     {
-        return static_cast<int>(std::count_if(contracts.begin(), contracts.end(), [](const Contract& quest)
-        {
-            return quest.stage == Stage::Complete;
-        }));
+        return static_cast<int>(std::count_if(contracts.begin(), contracts.end(),
+                                              [](const Contract& quest)
+                                              {
+                                                  return quest.stage == Stage::Complete;
+                                              }));
     }
 
     void Write(RuntimeCache::Writer& writer) const
@@ -201,9 +200,9 @@ public:
     {
         ExpeditionProgress restored;
         if (!reader.Get(restored.medicine) || !reader.Get(restored.scrap) || !reader.Get(restored.credits) ||
-            !reader.Get(restored.home) || restored.medicine < 0 || restored.medicine > Capacity ||
-            restored.scrap < 0 || restored.scrap > Capacity || restored.medicine + restored.scrap > Capacity ||
-            restored.credits < 0 || restored.credits > 1000000 || !ValidVillage(restored.home))
+            !reader.Get(restored.home) || restored.medicine < 0 || restored.medicine > Capacity || restored.scrap < 0 ||
+            restored.scrap > Capacity || restored.medicine + restored.scrap > Capacity || restored.credits < 0 ||
+            restored.credits > 1000000 || !ValidVillage(restored.home))
         {
             return false;
         }

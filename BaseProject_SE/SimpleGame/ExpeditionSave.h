@@ -44,8 +44,8 @@ struct ExpeditionSave
         RuntimeCache::Reader reader(bytes);
         ExpeditionSave restored;
         int total = 0, attack = 0, vitality = 0, mobility = 0, count = 0;
-        if (!reader.Get(restored.seed) || restored.seed != expectedSeed || !reader.Get(total) ||
-            !reader.Get(attack) || !reader.Get(vitality) || !reader.Get(mobility) ||
+        if (!reader.Get(restored.seed) || restored.seed != expectedSeed || !reader.Get(total) || !reader.Get(attack) ||
+            !reader.Get(vitality) || !reader.Get(mobility) ||
             !restored.growth.Restore(total, attack, vitality, mobility) || !restored.expedition.Read(reader) ||
             !reader.Get(restored.position.x) || !reader.Get(restored.position.y) || !reader.Get(restored.health) ||
             !reader.Get(restored.worldTime) || !reader.Get(restored.travelled) || !reader.Get(restored.kills) ||

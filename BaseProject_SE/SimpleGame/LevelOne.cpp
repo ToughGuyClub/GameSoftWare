@@ -196,7 +196,11 @@ void TutorialLevel::KeyDown(unsigned char key)
     keys[k] = true;
     if (k == 27)
     {
-        if (statsOpen)
+        if (journalOpen)
+        {
+            journalOpen = false;
+        }
+        else if (statsOpen)
         {
             statsOpen = false;
         }
@@ -268,6 +272,21 @@ void TutorialLevel::KeyDown(unsigned char key)
         {
             dialogue.clear();
             ClearInput();
+        }
+        return;
+    }
+    if (k == 'j')
+    {
+        journalOpen = !journalOpen;
+        statsOpen = help = false;
+        ClearInput();
+        return;
+    }
+    if (journalOpen)
+    {
+        if (k >= '1' && k <= '5')
+        {
+            trackedVillage = k - '1';
         }
         return;
     }
@@ -345,7 +364,7 @@ void TutorialLevel::KeyUp(unsigned char key)
 void TutorialLevel::Update(float dt)
 {
     distanceFieldBuilds = 0;
-    if (paused || health <= 0 || help || statsOpen || !dialogue.empty())
+    if (paused || health <= 0 || help || statsOpen || journalOpen || !dialogue.empty())
     {
         return;
     }
@@ -541,6 +560,18 @@ void TutorialLevel::CheckTraining()
 
 bool TutorialLevel::Target(Vec2& position) const
 {
+    const auto& quest = expedition.Quest(trackedVillage);
+    if (quest.stage == ExpeditionProgress::Stage::Delivery)
+    {
+        position = VillageLayout::Villages()[expedition.DeliveryTarget(trackedVillage)].center;
+        return true;
+    }
+    if (trainingComplete || quest.stage != ExpeditionProgress::Stage::Available)
+    {
+        // 지도는 마을의 공용 위치를 안내한다. NPC의 현재 위치는 접촉 정보로만 표시한다.
+        position = VillageLayout::Villages()[trackedVillage].center;
+        return true;
+    }
     if (pickups == 0)
     {
         for (const Object* oPtr : objects)
@@ -566,7 +597,7 @@ std::string TutorialLevel::Objective() const
 {
     if (trainingComplete)
     {
-        return "훈련 완료 · 자유 전투와 성장";
+        return ContractObjective(trackedVillage);
     }
     if (travelled < 120)
     {
@@ -593,7 +624,7 @@ std::string TutorialLevel::Objective() const
 
 void TutorialLevel::MouseButton(bool down)
 {
-    if (paused || health <= 0 || !dialogue.empty() || help || statsOpen)
+    if (paused || health <= 0 || !dialogue.empty() || help || statsOpen || journalOpen)
     {
         trigger = false;
         return;

@@ -81,6 +81,8 @@ private:
     int kills = 0, pickups = 0, wave = 1, nextSpawn = 0;
     bool moving = false, paused = false, help = false, showMap = true, trigger = false, mouseAim = false;
     bool statsOpen = false, trainingComplete = false, modelsPrepared = false, modelCacheSaved = true;
+    bool journalOpen = false;
+    int trackedVillage = 0;
     bool confirmNewMap = false;
     std::string notice;
     std::string frameTimingText = "FPS 측정 중...";
@@ -131,6 +133,7 @@ private:
     Vec2 Screen(Vec2 world, float z = 0) const;
     void DrawHud(Renderer& r);
     void DrawStats(Renderer& r);
+    void DrawJournal(Renderer& r);
     void DrawOverlays(Renderer& r);
     void DrawMinimap(Renderer& r);
     void DrawMinimapContents(Renderer& r);

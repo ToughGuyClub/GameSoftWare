@@ -32,6 +32,8 @@ void TutorialLevel::Reset(bool freshMap)
     speaker.clear();
     dialogueLine = 0;
     selected = -1;
+    journalOpen = false;
+    trackedVillage = 0;
     keys.fill(false);
     layout.Initialize(freshMap);
     BuildScene();

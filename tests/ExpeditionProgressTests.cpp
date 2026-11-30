@@ -70,9 +70,11 @@ int main()
     const auto bytes = save.Encode();
     Require(loaded.Decode(bytes, 42), "Valid save round trip");
     Require(loaded.growth.TotalExperience() == 180 && loaded.growth.AvailablePoints() == 5 &&
-            loaded.growth.MaxHealth() == 120, "XP and manual allocation restored");
+                loaded.growth.MaxHealth() == 120,
+            "XP and manual allocation restored");
     Require(loaded.expedition.CompletedCount() == 1 && loaded.expedition.Home() == 4 &&
-            loaded.collected == save.collected, "Quest rewards, home and consumed supplies persist");
+                loaded.collected == save.collected,
+            "Quest rewards, home and consumed supplies persist");
     Require(!loaded.Decode(bytes, 43), "Save is bound to its map seed");
     for (size_t length = 0; length < bytes.size(); ++length)
     {
