@@ -73,7 +73,7 @@ std::string Monitoring::Serialize(const Snapshot& s)
       << ",\"capturedAtUnixMs\":" << s.capturedAtUnixMs << ",\"worldTimeSeconds\":";
     json.Number(s.worldTime);
     o << ",\"simulationState\":" << Quote(s.simulationState)
-      << ",\"capabilities\":{\"npcHealth\":false,\"worldTravel\":false,\"readOnly\":true}"
+      << ",\"capabilities\":{\"npcHealth\":true,\"expedition\":true,\"worldTravel\":false,\"readOnly\":true}"
       << ",\"map\":{\"seed\":" << s.seed << ",\"side\":" << s.mapSide
       << ",\"coordinates\":\"world-tile-xy\",\"halfExtent\":";
     json.Number(s.mapHalfExtent);
@@ -96,7 +96,11 @@ std::string Monitoring::Serialize(const Snapshot& s)
     o << ",\"maxHealth\":";
     json.Number(s.playerMaxHealth);
     o << ",\"level\":" << s.playerLevel << ",\"experience\":" << s.playerExperience
-      << ",\"availablePoints\":" << s.playerPoints << "},\"villages\":[";
+      << ",\"availablePoints\":" << s.playerPoints
+      << ",\"expedition\":{\"medicine\":" << s.playerMedicine << ",\"scrap\":" << s.playerScrap
+      << ",\"credits\":" << s.playerCredits << ",\"completedContracts\":" << s.completedContracts
+      << ",\"homeVillageId\":" << Quote(s.homeVillageId) << ",\"saveSucceeded\":" << s.saveSucceeded
+      << "}},\"villages\":[";
     bool first = true;
     for (const auto& v : s.villages)
     {
@@ -119,7 +123,10 @@ std::string Monitoring::Serialize(const Snapshot& s)
           << ",\"inactive\":" << v.inactive << ",\"monstersInside\":" << v.monstersInside
           << ",\"monstersNearby\":" << v.monstersNearby << ",\"alertedResidents\":" << v.alertedResidents
           << ",\"supplies\":" << v.supplies << ",\"receivedSupplies\":" << v.receivedSupplies
-          << ",\"sentSupplies\":" << v.sentSupplies << ",\"supportingGuards\":" << v.supportingGuards << '}';
+          << ",\"sentSupplies\":" << v.sentSupplies << ",\"supportingGuards\":" << v.supportingGuards
+          << ",\"expedition\":{\"discovered\":" << v.discovered << ",\"reputation\":" << v.playerReputation
+          << ",\"stage\":" << v.questStage << ",\"kills\":" << v.questKills
+          << ",\"objective\":" << Quote(v.questObjective) << "}}";
     }
     o << "],\"npcs\":[";
     first = true;
@@ -137,7 +144,11 @@ std::string Monitoring::Serialize(const Snapshot& s)
         json.Point(n.position);
         o << ",\"destination\":";
         json.Point(n.destination);
-        o << ",\"active\":" << n.active << ",\"moving\":" << n.moving << ",\"health\":null,\"sightRadius\":";
+        o << ",\"active\":" << n.active << ",\"moving\":" << n.moving << ",\"health\":";
+        json.Number(n.health);
+        o << ",\"maxHealth\":";
+        json.Number(n.maxHealth);
+        o << ",\"sightRadius\":";
         json.Number(n.sightRadius);
         o << ",\"visibleCharacters\":" << n.visibleCharacters << ",\"knownThreats\":" << n.knownThreats
           << ",\"ammunition\":" << n.ammunition << ",\"defeatedMonsters\":" << n.defeatedMonsters

@@ -5,8 +5,9 @@ void VillageInteraction::ReceivePlayerSupplies()
 {
     if (role == NpcRole::Administrator)
     {
-        stock = (std::min)(120, stock + 3);
-        receivedSupplies += 3;
+        int received = (std::min)(3, 36 - stock);
+        stock += received;
+        receivedSupplies += received;
     }
 }
 

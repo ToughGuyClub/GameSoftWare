@@ -88,6 +88,7 @@ Monitoring::Snapshot TutorialLevel::CaptureMonitorSnapshot() const
                              : health <= 0       ? "player_dead"
                              : help              ? "help"
                              : statsOpen         ? "stats"
+                             : journalOpen       ? "journal"
                              : !dialogue.empty() ? "dialogue"
                                                  : "running";
     result.playerId = std::to_string(playerActor->Id());
@@ -97,6 +98,12 @@ Monitoring::Snapshot TutorialLevel::CaptureMonitorSnapshot() const
     result.playerLevel = growth.Level();
     result.playerExperience = growth.Experience();
     result.playerPoints = growth.AvailablePoints();
+    result.playerMedicine = expedition.Medicine();
+    result.playerScrap = expedition.Scrap();
+    result.playerCredits = expedition.Credits();
+    result.completedContracts = expedition.CompletedCount();
+    result.homeVillageId = VillageId(expedition.Home());
+    result.saveSucceeded = lastSaveSucceeded;
     result.villages.reserve(VillageLayout::Count);
     for (int i = 0; i < VillageLayout::Count; ++i)
     {
@@ -107,6 +114,11 @@ Monitoring::Snapshot TutorialLevel::CaptureMonitorSnapshot() const
         village.extent = VillageLayout::Extent;
         village.watchRadius = 16;
         village.administratorId = std::to_string(villageAdministrators[i]);
+        village.discovered = expedition.Discovered(i);
+        village.playerReputation = expedition.Reputation(i);
+        village.questStage = static_cast<int>(expedition.Quest(i).stage);
+        village.questKills = expedition.Quest(i).kills;
+        village.questObjective = ContractObjective(i);
         result.villages.push_back(std::move(village));
     }
     for (const NpcActor* actor : npcs)
@@ -131,6 +143,8 @@ Monitoring::Snapshot TutorialLevel::CaptureMonitorSnapshot() const
         npc.active = actor->ActiveInHierarchy();
         npc.moving = actor->moving;
         npc.sightRadius = actor->awareness.Profile().sightRadius;
+        npc.health = actor->hp;
+        npc.maxHealth = NpcActor::MaxHealth;
         npc.ammunition = actor->interaction.Ammo();
         npc.defeatedMonsters = actor->defeatedMonsters;
         npc.cargo = actor->interaction.Cargo();

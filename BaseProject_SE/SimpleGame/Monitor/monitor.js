@@ -126,7 +126,7 @@ if (typeof document !== "undefined")
     {
         const $ = id => document.getElementById(id);
         const stateNames = {running: "시뮬레이션 진행 중", paused: "게임 일시정지", unfocused: "포커스 이탈 · 정지",
-            player_dead: "플레이어 전투 불능", help: "도움말 · 정지", stats: "능력치 창 · 정지", dialogue: "대화 · 정지"};
+            player_dead: "플레이어 전투 불능", help: "도움말 · 정지", stats: "능력치 창 · 정지", journal: "탐험 일지 · 정지", dialogue: "대화 · 정지"};
         const villageStates = {quiet: ["평온", ""], watch: ["경계", "warn"], danger: ["내부 위협", "danger"], unmanaged: ["관리자 부재", "muted"]};
         let snapshot = null;
         let selectedId = "";
@@ -194,6 +194,11 @@ if (typeof document !== "undefined")
                 {
                     card.append(node("p", `마을 분위기 ${village.mood.label} · ${number(village.mood.score)} / 100`, "village-admin"));
                 }
+                if (village.expedition)
+                {
+                    const quest = village.expedition;
+                    card.append(node("p", `${quest.discovered ? "방문 완료" : "미방문"} · 평판 ${number(quest.reputation)} · ${quest.objective}`, "village-admin"));
+                }
                 const counts = node("div", undefined, "village-counts");
                 for (const [label, value] of [["소속", village.residents], ["체류", village.present], ["방문", village.visitors], ["외출", village.away], ["비활성", village.inactive], ["내부 몹", village.monstersInside], ["주변 몹", village.monstersNearby], ["경계 주민", village.alertedResidents], ["보급품", village.supplies], ["수입", village.receivedSupplies], ["수출", village.sentSupplies], ["지원 배정", village.supportingGuards]])
                 {
@@ -241,6 +246,7 @@ if (typeof document !== "undefined")
                 const activity = node("td");
                 const warning = ["cautious", "retreating", "defending", "attacking"].includes(npc.activity);
                 activity.append(badge(npc.active ? npc.activityLabel : "비활성", !npc.active ? "muted" : warning ? "warn" : ""));
+                if (Number.isFinite(npc.health)) activity.append(node("small", `체력 ${number(npc.health)} / ${number(npc.maxHealth)}`));
                 if (npc.role === "guard") activity.append(node("small", `탄약 ${number(npc.ammunition)} · 처치 ${number(npc.defeatedMonsters)}`));
                 if (npc.role === "courier") activity.append(node("small", `보급품 ${number(npc.cargo)} · 배송 ${number(npc.deliveries)}회`));
                 const position = node("td", coords(npc.position), "coordinate");
@@ -392,6 +398,10 @@ if (typeof document !== "undefined")
             $("performance-sub").textContent = `${number(snapshot.performance.frameMs, 2)} ms · 월드 ${snapshot.performance.worldDrawCalls} / UI ${snapshot.performance.uiDrawCalls} / 후처리 ${snapshot.performance.postDrawCalls}`;
             $("map-caption").textContent = `액터 ${number(snapshot.totals.actors)} · 제출 ${number(snapshot.performance.submittedActors)}`;
             $("identity").textContent = `world.snapshot / v1 · ${snapshot.worldId} · ${snapshot.instanceId} · 맵 #${snapshot.worldRevision}`;
+            const progress = snapshot.player.expedition;
+            $("expedition-status").textContent = progress
+                ? `회복약 ${number(progress.medicine)} · 부품 ${number(progress.scrap)} · 크레딧 ${number(progress.credits)} · 완료 의뢰 ${number(progress.completedContracts)}/5 · 거점 ${villageName(progress.homeVillageId)} · ${progress.saveSucceeded ? "저장 상태 정상" : "저장 실패"}`
+                : "이 스냅샷에는 탐험 기록이 없습니다.";
             $("download").disabled = false;
             renderVillages(); renderNpcs(); renderMemories(); renderEvents(); drawMap(); updateConnection();
         }

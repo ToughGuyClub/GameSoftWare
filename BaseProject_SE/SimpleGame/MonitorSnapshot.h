@@ -26,6 +26,7 @@ namespace Monitoring
         Position position, destination;
         bool active = false, moving = false;
         float sightRadius = 0;
+        float health = 0, maxHealth = 0;
         int visibleCharacters = 0, knownThreats = 0;
         int ammunition = 0, defeatedMonsters = 0, cargo = 0, deliveries = 0, helpRequests = 0;
         std::string supportVillageId, lastExchange;
@@ -49,6 +50,9 @@ namespace Monitoring
         bool administratorActive = false, administratorPresent = false;
         int supplies = 0, receivedSupplies = 0, sentSupplies = 0, supportingGuards = 0;
         int moodScore = 100;
+        bool discovered = false;
+        int playerReputation = 0, questStage = 0, questKills = 0;
+        std::string questObjective;
     };
 
     struct Frame
@@ -71,6 +75,9 @@ namespace Monitoring
         Position playerPosition;
         float playerHealth = 0, playerMaxHealth = 0;
         int playerLevel = 1, playerExperience = 0, playerPoints = 0;
+        int playerMedicine = 0, playerScrap = 0, playerCredits = 0, completedContracts = 0;
+        std::string homeVillageId;
+        bool saveSucceeded = true;
         std::vector<Village> villages;
         std::vector<Npc> npcs;
         std::vector<Monster> monsters;

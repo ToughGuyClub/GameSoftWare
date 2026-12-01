@@ -26,6 +26,10 @@
             <article><span>살아 있는 몹</span><strong id="total-monsters">—</strong><small id="monster-sub">비활성·사망 개체 제외</small></article>
             <article><span>프레임 / 드로우콜</span><strong id="performance">—</strong><small id="performance-sub">FPS · 프레임당 호출</small></article>
         </section>
+        <section class="panel" aria-label="플레이어 탐험 기록">
+            <h3>플레이어 탐험 기록</h3>
+            <p id="expedition-status">탐험 정보를 기다리고 있습니다.</p>
+        </section>
         <section class="overview">
             <article class="panel map-panel">
                 <div class="section-heading"><div><span class="eyebrow">실시간 위치</span><h3>월드 배치</h3></div><span id="map-caption" class="subtle">월드 타일 좌표</span></div>
@@ -48,7 +52,7 @@
                 <div class="section-heading"><div><span class="eyebrow">캐릭터의 지식</span><h3 id="selected-name">NPC를 선택하세요</h3></div><span class="badge muted">개별 기억</span></div>
                 <p id="selected-description" class="subtle">이름을 누르면 그 NPC가 직접 보거나 전해 들은 정보가 표시됩니다.</p>
                 <div id="memories" class="memory-list"><p class="empty">선택한 NPC가 없습니다.</p></div>
-                <p class="footnote">기억의 좌표는 관측 당시 위치입니다. NPC 체력·상호 살상은 아직 구현되지 않아 체력 수치를 제공하지 않습니다.</p>
+                <p class="footnote">기억의 좌표는 관측 당시 위치입니다. NPC 체력은 현재 스냅샷 기준이며 사망 개체는 다음 갱신에서 목록에서 제거됩니다.</p>
             </article>
             <article class="panel">
                 <div class="section-heading"><div><span class="eyebrow">관측 기록</span><h3>최근 변화</h3></div><span class="subtle">이 창에서 관측 · 최대 60건</span></div>

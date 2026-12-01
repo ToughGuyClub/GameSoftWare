@@ -23,6 +23,8 @@ int main()
     snapshot.frame.fps = std::numeric_limits<double>::infinity();
     Monitoring::Npc npc;
     npc.id = "18446744073709551615";
+    npc.health = 42;
+    npc.maxHealth = 60;
     npc.name = "한글 \"이름\"\\\n\t";
     npc.name.push_back('\1');
     snapshot.npcs.push_back(npc);
@@ -46,7 +48,10 @@ int main()
     assert(json.find("한글 \\\"이름\\\"\\\\\\u000a\\u0009\\u0001") != std::string::npos);
     assert(json.find("\"x\":1.25,\"y\":-2.5") != std::string::npos);
     assert(json.find("\"fps\":null") != std::string::npos);
-    assert(json.find("\"health\":null") != std::string::npos);
+    assert(json.find("\"health\":42,\"maxHealth\":60") != std::string::npos);
+    assert(json.find("\"npcHealth\":true") != std::string::npos);
+    assert(json.find("\"completedContracts\":0") != std::string::npos);
+    assert(json.find("\"saveSucceeded\":true") != std::string::npos);
     assert(json.find("\"informantName\":\"연락원\"") != std::string::npos);
     assert(json.find("\"visible\":false") != std::string::npos);
     assert(json.find("\"mood\":{\"score\":42,\"label\":\"불안\"}") != std::string::npos);

@@ -22,6 +22,22 @@ test("한글과 64비트 Actor ID 문자열을 보존한다", () =>
     assert.equal(snapshot.npcs[0].name, "알파");
 });
 
+test("탐험 확장 필드를 보존하며 이전 v1 스냅샷도 읽는다", () =>
+{
+    const snapshot = sample();
+    snapshot.player.expedition = {medicine: 2, scrap: 3, credits: 18, completedContracts: 1,
+        homeVillageId: "village-0", saveSucceeded: false};
+    snapshot.villages[0].expedition = {discovered: true, reputation: 30, stage: 4, kills: 5,
+        objective: "지역 의뢰 완료"};
+    snapshot.npcs[0].health = 42;
+    snapshot.npcs[0].maxHealth = 60;
+    const decoded = model.validate(JSON.parse(JSON.stringify(snapshot)));
+    assert.equal(decoded.player.expedition.saveSucceeded, false);
+    assert.equal(decoded.villages[0].expedition.objective, "지역 의뢰 완료");
+    assert.equal(decoded.npcs[0].health, 42);
+    assert.equal(model.validate(sample()).player.expedition, undefined);
+});
+
 test("같은 실행의 중복·역순 메시지를 무시하고 재시작을 받아들인다", () =>
 {
     const previous = sample(), next = sample();

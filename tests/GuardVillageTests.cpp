@@ -171,6 +171,18 @@ int main()
         CheckGuardDuty();
         CheckCourierLeavesPlayer();
         CheckSupplyConservation();
+        VillageInteraction administrator(NpcRole::Administrator, 0);
+        for (int i = 0; i < 50; ++i)
+        {
+            administrator.ReceivePlayerSupplies();
+        }
+        Require(administrator.Stock() == 36 && administrator.ReceivedSupplies() == 18,
+                "Player donations respect the same warehouse capacity as NPC trade");
+        VillageInteraction engineer(NpcRole::Engineer, 0);
+        engineer.Work(20, true);
+        engineer.Meet(administrator);
+        Require(engineer.Cargo() == 1 && administrator.Stock() == 36,
+                "A full warehouse cannot create negative transfers");
         CheckRequestsAndPhysicalContacts();
         std::cout << "PASS: guard knowledge, ammunition, support missions, physical trade and request expiry\n";
         return 0;
